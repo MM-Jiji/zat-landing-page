@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Bathroom and sanitary illustration</title>
+  <desc id="desc">Soft bathroom forms with faucet, sink and fixtures.</desc>
+  <rect width="800" height="600" rx="40" fill="#f5f2eb"/>
+  <ellipse cx="250" cy="400" rx="160" ry="110" fill="#ffffff" stroke="#18422E" stroke-width="18"/>
+  <rect x="410" y="180" width="210" height="80" rx="36" fill="#B89758"/>
+  <path d="M565 240v90c0 26-20 48-46 48H458" stroke="#18422E" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <rect x="522" y="300" width="46" height="120" rx="22" fill="#18422E"/>
+  <circle cx="250" cy="365" r="28" fill="#18422E"/>
+  <circle cx="250" cy="365" r="10" fill="#f5f2eb"/>
+  <path d="M122 400h256" stroke="#18422E" stroke-opacity="0.3" stroke-width="12" stroke-linecap="round"/>
+  <path d="M150 160c48-34 110-46 176-28" stroke="#245c41" stroke-width="16" fill="none" stroke-linecap="round"/>
+</svg>

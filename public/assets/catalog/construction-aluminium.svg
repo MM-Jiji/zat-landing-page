@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Aluminium systems illustration</title>
+  <desc id="desc">Modern curtain wall and sliding frame composition.</desc>
+  <rect width="800" height="600" rx="40" fill="#f5f2eb"/>
+  <rect x="90" y="110" width="500" height="360" rx="28" fill="#18422E"/>
+  <rect x="120" y="140" width="200" height="300" rx="18" fill="#ffffff" fill-opacity="0.78"/>
+  <rect x="330" y="140" width="230" height="300" rx="18" fill="#B89758" fill-opacity="0.4"/>
+  <rect x="650" y="130" width="50" height="330" rx="18" fill="#245c41"/>
+  <path d="M120 290h440" stroke="#18422E" stroke-opacity="0.35" stroke-width="14"/>
+  <path d="M230 140v300M440 140v300M550 140v300" stroke="#18422E" stroke-opacity="0.25" stroke-width="10"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">SUV illustration</title>
+  <desc id="desc">Premium SUV silhouette with wheels and motion accents.</desc>
+  <rect width="800" height="600" rx="40" fill="#18422E"/>
+  <path d="M120 360c40-80 140-120 250-120h110c80 0 140 20 190 70l55 50v85H120z" fill="#f5f2eb"/>
+  <path d="M245 250h145c52 0 88 16 120 48l40 40H200z" fill="#B89758"/>
+  <circle cx="250" cy="430" r="68" fill="#ffffff"/>
+  <circle cx="250" cy="430" r="36" fill="#18422E"/>
+  <circle cx="580" cy="430" r="68" fill="#ffffff"/>
+  <circle cx="580" cy="430" r="36" fill="#18422E"/>
+  <path d="M160 330h510" stroke="#ffffff" stroke-opacity="0.4" stroke-width="12" stroke-linecap="round"/>
+</svg>

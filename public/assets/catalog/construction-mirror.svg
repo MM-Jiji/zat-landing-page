@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Mirror illustration</title>
+  <desc id="desc">Soft mirror arch with reflective accents.</desc>
+  <rect width="800" height="600" rx="40" fill="#ffffff"/>
+  <path d="M240 480V250c0-97 72-170 160-170s160 73 160 170v230" fill="#f5f2eb" stroke="#18422E" stroke-width="18"/>
+  <path d="M280 465V255c0-75 55-130 120-130s120 55 120 130v210" fill="#d9d2c4" stroke="#B89758" stroke-width="10" opacity="0.85"/>
+  <path d="M330 220c35-30 85-36 130-14" stroke="#ffffff" stroke-opacity="0.7" stroke-width="16" fill="none" stroke-linecap="round"/>
+  <circle cx="400" cy="135" r="18" fill="#B89758"/>
+</svg>
