@@ -12,16 +12,13 @@ export function App() {
   const parsedRoute = parseRoute(pathname)
   const language: Language = "en"
 
-  useEffect(() => {
-    if (!parsedRoute) {
-      window.history.replaceState({}, "", ensureLanguagePath(pathname, language))
-      return
-    }
+  const canonicalPath = parsedRoute ? switchLanguagePath(pathname, language) : ensureLanguagePath(pathname, language)
 
-    if (parsedRoute.language !== language) {
-      window.history.replaceState({}, "", switchLanguagePath(pathname, language))
+  useEffect(() => {
+    if (window.location.pathname !== canonicalPath) {
+      window.history.replaceState({}, "", canonicalPath)
     }
-  }, [language, parsedRoute, pathname])
+  }, [canonicalPath])
 
   const handleLanguageChange = (nextLanguage: Language) => {
     window.location.assign(switchLanguagePath(window.location.pathname, nextLanguage))
