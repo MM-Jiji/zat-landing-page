@@ -174,16 +174,8 @@ export function ensureLanguagePath(pathname: string, language: Language) {
 
 export function switchLanguagePath(pathname: string, language: Language) {
   const parsed = parseRoute(pathname)
-  if (!parsed) {
+  if (!parsed || parsed.kind === "home") {
     return `/${language}`
-  }
-
-  if (parsed.kind === "home") {
-    return `/${language}`
-  }
-
-  if (parsed.kind === "catalog") {
-    return pathForState({ ...parsed, language })
   }
 
   return pathForState({ ...parsed, language })

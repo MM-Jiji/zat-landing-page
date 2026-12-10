@@ -290,7 +290,7 @@ export const categories: CatalogCategory[] = [
     summary: text(
       "Glass accessories, railings, cladding, ceilings, lighting, and decorative panels.",
       "Glass accessories, railings, cladding, ceilings, lighting, and decorative panels.",
-      "Cam aksesuarları, korkuluklar, kaplamalar, tavanlar, aydınlatma ve декоратив paneller."
+      "Cam aksesuarları, korkuluklar, kaplamalar, tavanlar, aydınlatma ve decorative paneller."
     ),
   },
   {
@@ -474,7 +474,7 @@ export const collections: CatalogCollection[] = [
     summary: text(
       "Ceilings, lighting, wall panels, and decorative surfaces.",
       "Ceilings, lighting, wall panels, and decorative surfaces.",
-      "Tavanlar, aydınlatma, duvar panelleri ve декоратив yüzeyler."
+      "Tavanlar, aydınlatma, duvar panelleri ve decorative yüzeyler."
     ),
   },
   {

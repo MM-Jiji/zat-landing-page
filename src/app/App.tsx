@@ -54,6 +54,8 @@ export function App() {
       <ProductPage
         language={language}
         verticalSlug={parsedRoute.verticalSlug}
+        categorySlug={parsedRoute.categorySlug}
+        collectionSlug={parsedRoute.collectionSlug}
         productSlug={parsedRoute.productSlug}
       />
     )

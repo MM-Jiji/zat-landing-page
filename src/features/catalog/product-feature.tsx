@@ -2,7 +2,6 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { cn } from "@/lib/utils"
 import {
   getCategory,
   getCollection,
@@ -10,20 +9,31 @@ import {
   getRelatedProducts,
   getVertical,
   localize,
+  type CategorySlug,
+  type CollectionSlug,
   type Language,
   type ProductSlug,
   type VerticalSlug,
 } from "@/shared/site-data"
 import { pathForState } from "@/shared/navigation"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
+import { ProductCard } from "@/shared/product-card"
 
 type ProductPageFeatureProps = {
   language: Language
   verticalSlug: VerticalSlug
+  categorySlug?: CategorySlug
+  collectionSlug?: CollectionSlug
   productSlug: ProductSlug
 }
 
-export function ProductPageFeature({ language, verticalSlug, productSlug }: ProductPageFeatureProps) {
+export function ProductPageFeature({
+  language,
+  verticalSlug,
+  categorySlug,
+  collectionSlug,
+  productSlug,
+}: ProductPageFeatureProps) {
   const product = getProduct(productSlug)
   const vertical = getVertical(verticalSlug)
 
@@ -45,6 +55,37 @@ export function ProductPageFeature({ language, verticalSlug, productSlug }: Prod
           </CardHeader>
           <CardContent>
             <a href={pathForState({ kind: "catalog", language })} className={buttonVariants({ variant: "outline" })}>
+              {language === "fr" ? "Retour au catalogue" : language === "tr" ? "Kataloğa dön" : "Back to catalog"}
+            </a>
+          </CardContent>
+        </Card>
+      </section>
+    )
+  }
+
+  const routeMatches =
+    product.verticalSlug === verticalSlug &&
+    (!categorySlug || product.categorySlug === categorySlug) &&
+    (!collectionSlug || product.collectionSlug === collectionSlug)
+
+  if (!routeMatches) {
+    return (
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <Card className="border-border/70">
+          <CardHeader>
+            <CardTitle>
+              {language === "fr" ? "Produit introuvable" : language === "tr" ? "Ürün bulunamadı" : "Product not found"}
+            </CardTitle>
+            <CardDescription>
+              {language === "fr"
+                ? "Le produit ne correspond pas à l'URL demandée."
+                : language === "tr"
+                  ? "Ürün istenen URL ile eşleşmiyor."
+                  : "The product does not match the requested URL."}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <a href={pathForState({ kind: "catalog", language, verticalSlug })} className={buttonVariants({ variant: "outline" })}>
               {language === "fr" ? "Retour au catalogue" : language === "tr" ? "Kataloğa dön" : "Back to catalog"}
             </a>
           </CardContent>
@@ -136,31 +177,19 @@ export function ProductPageFeature({ language, verticalSlug, productSlug }: Prod
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {relatedProducts.map((related) => (
-            <Card key={related.slug} className="overflow-hidden border-border/70">
-              <div className="aspect-4/3 overflow-hidden bg-muted/30">
-                <img src={related.image} alt={localize(related.title, language)} className="h-full w-full object-cover" />
-              </div>
-              <CardHeader>
-                <Badge variant="outline" className="w-fit">{localize(related.status, language)}</Badge>
-                <CardTitle>{localize(related.title, language)}</CardTitle>
-                <CardDescription className="leading-7">{localize(related.excerpt, language)}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <a
-                  href={pathForState({
-                    kind: "product",
-                    language,
-                    verticalSlug: related.verticalSlug,
-                    categorySlug: related.categorySlug,
-                    collectionSlug: related.collectionSlug,
-                    productSlug: related.slug,
-                  })}
-                  className={cn(buttonVariants({ variant: "outline" }))}
-                >
-                  {language === "fr" ? "Voir le produit" : language === "tr" ? "Ürünü gör" : "View product"}
-                </a>
-              </CardContent>
-            </Card>
+            <ProductCard
+              key={related.slug}
+              language={language}
+              product={related}
+              href={pathForState({
+                kind: "product",
+                language,
+                verticalSlug: related.verticalSlug,
+                categorySlug: related.categorySlug,
+                collectionSlug: related.collectionSlug,
+                productSlug: related.slug,
+              })}
+            />
           ))}
         </div>
       </section>

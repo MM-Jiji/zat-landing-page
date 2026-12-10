@@ -14,6 +14,7 @@ import {
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
+import { ProductCard } from "@/shared/product-card"
 
 type HomePageFeatureProps = {
   language: Language
@@ -68,7 +69,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         </div>
 
         <div className="relative">
-          <div className="absolute inset-0 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_top_left,_rgba(24,66,46,0.16),_transparent_45%),radial-gradient(circle_at_bottom_right,_rgba(184,151,88,0.16),_transparent_42%)]" />
+          <div className="absolute inset-0 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_top_left,rgba(24,66,46,0.16),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(184,151,88,0.16),transparent_42%)]" />
           <Card className="overflow-hidden rounded-[2rem] border-border/70 bg-background/90 shadow-[0_30px_80px_-30px_rgba(24,66,46,0.28)]">
             <CardContent className="space-y-6 p-6 sm:p-8">
               <div className="overflow-hidden rounded-[1.5rem] border border-border/60 bg-muted/30">
@@ -249,33 +250,19 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         </div>
         <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {featuredProducts.map((product) => (
-            <Card key={product.slug} className="overflow-hidden border-border/70">
-              <div className="aspect-[4/3] overflow-hidden bg-muted/30">
-                <img src={product.image} alt={localize(product.title, language)} className="h-full w-full object-cover" />
-              </div>
-              <CardHeader>
-                <Badge variant="secondary" className="w-fit">
-                  {localize(verticals.find((vertical) => vertical.slug === product.verticalSlug)!.label, language)}
-                </Badge>
-                <CardTitle>{localize(product.title, language)}</CardTitle>
-                <CardDescription className="leading-7">{localize(product.excerpt, language)}</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <a
-                  href={pathForState({
-                    kind: "product",
-                    language,
-                    verticalSlug: product.verticalSlug,
-                    categorySlug: product.categorySlug,
-                    collectionSlug: product.collectionSlug,
-                    productSlug: product.slug,
-                  })}
-                  className={buttonVariants({ variant: "outline" })}
-                >
-                  {language === "fr" ? "Voir le produit" : language === "tr" ? "Ürünü gör" : "View product"}
-                </a>
-              </CardContent>
-            </Card>
+            <ProductCard
+              key={product.slug}
+              language={language}
+              product={product}
+              href={pathForState({
+                kind: "product",
+                language,
+                verticalSlug: product.verticalSlug,
+                categorySlug: product.categorySlug,
+                collectionSlug: product.collectionSlug,
+                productSlug: product.slug,
+              })}
+            />
           ))}
         </div>
       </section>

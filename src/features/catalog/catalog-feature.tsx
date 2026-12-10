@@ -18,6 +18,7 @@ import {
 } from "@/shared/site-data"
 import { pathForState } from "@/shared/navigation"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
+import { ProductCard } from "@/shared/product-card"
 
 type CatalogPageFeatureProps = {
   language: Language
@@ -224,31 +225,19 @@ export function CatalogPageFeature({
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {productsForCollection.map((product) => (
-              <Card key={product.slug} className="overflow-hidden border-border/70">
-                <div className="aspect-4/3 overflow-hidden bg-muted/30">
-                  <img src={product.image} alt={localize(product.title, language)} className="h-full w-full object-cover" />
-                </div>
-                <CardHeader>
-                  <Badge variant="outline" className="w-fit">{localize(product.status, language)}</Badge>
-                  <CardTitle>{localize(product.title, language)}</CardTitle>
-                  <CardDescription className="leading-7">{localize(product.excerpt, language)}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <a
-                    href={pathForState({
-                      kind: "product",
-                      language,
-                      verticalSlug: vertical.slug,
-                      categorySlug: categorySlug!,
-                      collectionSlug,
-                      productSlug: product.slug,
-                    })}
-                    className={buttonVariants({ variant: "outline" })}
-                  >
-                    {language === "fr" ? "Voir le produit" : language === "tr" ? "Ürünü gör" : "View product"}
-                  </a>
-                </CardContent>
-              </Card>
+              <ProductCard
+                key={product.slug}
+                language={language}
+                product={product}
+                href={pathForState({
+                  kind: "product",
+                  language,
+                  verticalSlug: vertical.slug,
+                  categorySlug: categorySlug!,
+                  collectionSlug,
+                  productSlug: product.slug,
+                })}
+              />
             ))}
           </div>
         </section>
@@ -272,31 +261,19 @@ export function CatalogPageFeature({
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {visibleProducts.map((product) => (
-              <Card key={product.slug} className="overflow-hidden border-border/70">
-                <div className="aspect-4/3 overflow-hidden bg-muted/30">
-                  <img src={product.image} alt={localize(product.title, language)} className="h-full w-full object-cover" />
-                </div>
-                <CardHeader>
-                  <Badge variant="outline" className="w-fit">{localize(product.status, language)}</Badge>
-                  <CardTitle>{localize(product.title, language)}</CardTitle>
-                  <CardDescription className="leading-7">{localize(product.excerpt, language)}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <a
-                    href={pathForState({
-                      kind: "product",
-                      language,
-                      verticalSlug: vertical.slug,
-                      categorySlug,
-                      collectionSlug: product.collectionSlug,
-                      productSlug: product.slug,
-                    })}
-                    className={buttonVariants({ variant: "outline" })}
-                  >
-                    {language === "fr" ? "Voir le produit" : language === "tr" ? "Ürünü gör" : "View product"}
-                  </a>
-                </CardContent>
-              </Card>
+              <ProductCard
+                key={product.slug}
+                language={language}
+                product={product}
+                href={pathForState({
+                  kind: "product",
+                  language,
+                  verticalSlug: vertical.slug,
+                  categorySlug: categorySlug!,
+                  collectionSlug: product.collectionSlug,
+                  productSlug: product.slug,
+                })}
+              />
             ))}
           </div>
         </section>
@@ -318,16 +295,19 @@ export function CatalogPageFeature({
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {visibleProducts.map((product) => (
-              <Card key={product.slug} className="overflow-hidden border-border/70">
-                <div className="aspect-4/3 overflow-hidden bg-muted/30">
-                  <img src={product.image} alt={localize(product.title, language)} className="h-full w-full object-cover" />
-                </div>
-                <CardHeader>
-                  <Badge variant="outline" className="w-fit">{localize(product.status, language)}</Badge>
-                  <CardTitle>{localize(product.title, language)}</CardTitle>
-                  <CardDescription className="leading-7">{localize(product.excerpt, language)}</CardDescription>
-                </CardHeader>
-              </Card>
+              <ProductCard
+                key={product.slug}
+                language={language}
+                product={product}
+                href={pathForState({
+                  kind: "product",
+                  language,
+                  verticalSlug: vertical.slug,
+                  categorySlug: categorySlug!,
+                  collectionSlug: product.collectionSlug,
+                  productSlug: product.slug,
+                })}
+              />
             ))}
           </div>
         </section>
