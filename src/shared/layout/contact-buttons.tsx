@@ -10,6 +10,8 @@ type ContactButtonsProps = {
 }
 
 export function ContactButtons({ language, product, className }: ContactButtonsProps) {
+  const emailLabel = language === "tr" ? "E-posta" : language === "fr" ? "E-mail" : "Email"
+
   return (
     <div className={cn("flex flex-wrap gap-3", className)}>
       <a href={buildWhatsAppHref(language, product)} className={buttonVariants({ size: "lg" })}>
@@ -19,7 +21,7 @@ export function ContactButtons({ language, product, className }: ContactButtonsP
         href={buildMailtoHref(language, product)}
         className={buttonVariants({ variant: "outline", size: "lg" })}
       >
-        Email
+        {emailLabel}
       </a>
     </div>
   )

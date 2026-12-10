@@ -22,9 +22,6 @@ export function ProductCard({ language, product, href, showExcerpt = true }: Pro
       <CardHeader>
         <div className="flex flex-wrap gap-2">
           {category ? <Badge variant="secondary">{localize(category.label, language)}</Badge> : null}
-          <Badge variant="outline" className="w-fit">
-            {localize(product.status, language)}
-          </Badge>
         </div>
         <CardTitle>{localize(product.title, language)}</CardTitle>
         {showExcerpt ? <CardDescription className="leading-7">{localize(product.excerpt, language)}</CardDescription> : null}
