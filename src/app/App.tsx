@@ -23,11 +23,13 @@ export function App() {
     }
   }, [language, parsedRoute, pathname])
 
-  const handleLanguageChange = () => {}
+  const handleLanguageChange = (nextLanguage: Language) => {
+    window.location.assign(switchLanguagePath(window.location.pathname, nextLanguage))
+  }
 
-  const homeHref = `/${language}`
+  const homeHref = "/"
   const catalogHref = pathForState({ kind: "catalog", language })
-  const contactHref = `${homeHref}#contact-${language}`
+  const contactHref = "/#contact"
 
   const page = (() => {
     if (!parsedRoute || parsedRoute.kind === "home") {

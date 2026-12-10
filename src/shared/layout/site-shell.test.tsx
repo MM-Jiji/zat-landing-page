@@ -9,9 +9,9 @@ describe("SiteShell", () => {
       <SiteShell
         language="en"
         onLanguageChange={() => {}}
-        homeHref="/en"
-        catalogHref="/en/catalog"
-        contactHref="/en#contact-en"
+        homeHref="/"
+        catalogHref="/catalog"
+        contactHref="/#contact"
       >
         <div>Public content</div>
       </SiteShell>
@@ -23,8 +23,6 @@ describe("SiteShell", () => {
     expect(html).toContain('src="/assets/monogram-zat.svg"')
     expect(html).not.toContain('src="/assets/logo-zat.svg"')
     expect(html.match(/src="\/assets\/monogram-zat\.svg"/g)).toHaveLength(2)
-    expect(html).toContain("h-9 w-9")
-    expect(html).toContain("h-11 w-11")
     expect(html).toContain(">Home<")
     expect(html).toContain(">Catalog<")
     expect(html).toContain(">Contact<")

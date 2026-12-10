@@ -46,7 +46,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               {localize(siteCopy.heroPrimaryCta, language)}
             </a>
             <a
-              href={`#contact-${language}`}
+              href="#contact"
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               {localize(siteCopy.heroSecondaryCta, language)}
@@ -220,7 +220,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Separator className="mb-10" />
-        <div id={`contact-${language}`} className="grid gap-8 rounded-[2rem] border border-border/70 bg-muted/30 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div id="contact" className="grid gap-8 rounded-[2rem] border border-border/70 bg-muted/30 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <p className="text-sm uppercase tracking-[0.28em] text-primary">{localize(siteCopy.contactHeadline, language)}</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">{localize(siteCopy.tagline, language)}</h2>
