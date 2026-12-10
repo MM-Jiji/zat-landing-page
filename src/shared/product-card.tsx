@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
-import { buildWhatsAppHref } from "./contact"
+import { buildMailtoHref, buildWhatsAppHref } from "./contact"
 import { getCategory, localize, type CatalogProduct, type Language } from "./site-data"
 
 type ProductCardProps = {
@@ -36,6 +36,9 @@ export function ProductCard({ language, product, href, showExcerpt = true }: Pro
           </a>
           <a href={buildWhatsAppHref(language, product)} className={buttonVariants()}>
             WhatsApp
+          </a>
+          <a href={buildMailtoHref(language, product)} className={buttonVariants({ variant: "outline" })}>
+            Email
           </a>
         </div>
       </CardContent>

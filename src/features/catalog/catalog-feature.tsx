@@ -233,7 +233,7 @@ export function CatalogPageFeature({
                   kind: "product",
                   language,
                   verticalSlug: vertical.slug,
-                  categorySlug: categorySlug!,
+                  categorySlug: product.categorySlug,
                   collectionSlug,
                   productSlug: product.slug,
                 })}
@@ -269,7 +269,7 @@ export function CatalogPageFeature({
                   kind: "product",
                   language,
                   verticalSlug: vertical.slug,
-                  categorySlug: categorySlug!,
+                  categorySlug: product.categorySlug,
                   collectionSlug: product.collectionSlug,
                   productSlug: product.slug,
                 })}
@@ -303,7 +303,7 @@ export function CatalogPageFeature({
                   kind: "product",
                   language,
                   verticalSlug: vertical.slug,
-                  categorySlug: categorySlug!,
+                  categorySlug: product.categorySlug,
                   collectionSlug: product.collectionSlug,
                   productSlug: product.slug,
                 })}
