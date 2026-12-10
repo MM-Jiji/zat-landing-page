@@ -23,6 +23,8 @@ describe("SiteShell", () => {
     expect(html).toContain('src="/assets/monogram-zat.svg"')
     expect(html).not.toContain('src="/assets/logo-zat.svg"')
     expect(html.match(/src="\/assets\/monogram-zat\.svg"/g)).toHaveLength(2)
+    expect(html).toContain("h-8 w-6")
+    expect(html).toContain("h-10 w-8")
     expect(html).toContain(">Home<")
     expect(html).toContain(">Catalog<")
     expect(html).toContain(">Contact<")
