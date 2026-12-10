@@ -9,11 +9,11 @@ import {
 } from "./navigation"
 
 describe("navigation", () => {
-  it("parses the home route in a supported language", () => {
-    expect(parseRoute("/fr")).toEqual({ kind: "home", language: "fr" })
+  it("parses legacy locale-prefixed routes as English", () => {
+    expect(parseRoute("/fr")).toEqual({ kind: "home", language: "en" })
   })
 
-  it("builds catalog and product paths", () => {
+  it("builds catalog and product paths without locale prefixes", () => {
     expect(
       pathForState({
         kind: "product",
@@ -23,20 +23,20 @@ describe("navigation", () => {
         collectionSlug: "premium-suv",
         productSlug: "toyota-land-cruiser-2021",
       })
-    ).toBe("/en/catalog/vehicles/suv-crossovers/premium-suv/toyota-land-cruiser-2021")
+    ).toBe("/catalog/vehicles/suv-crossovers/premium-suv/toyota-land-cruiser-2021")
   })
 
-  it("detects language from browser preferences when the URL is not localized", () => {
-    expect(detectPreferredLanguage("/", ["fr-FR", "en-US"], null)).toBe("fr")
+  it("defaults to English regardless of browser preferences", () => {
+    expect(detectPreferredLanguage("/", ["fr-FR", "en-US"], null)).toBe("en")
   })
 
-  it("keeps a localized path when switching language", () => {
+  it("strips locale prefixes when switching language", () => {
     expect(switchLanguagePath("/fr/catalog/vehicles/suv-crossovers", "tr")).toBe(
-      "/tr/catalog/vehicles/suv-crossovers"
+      "/catalog/vehicles/suv-crossovers"
     )
   })
 
-  it("adds a language prefix to bare paths", () => {
-    expect(ensureLanguagePath("/catalog", "en")).toBe("/en/catalog")
+  it("leaves bare paths language-free", () => {
+    expect(ensureLanguagePath("/catalog", "en")).toBe("/catalog")
   })
 })

@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import { languages, type Language } from "../site-data"
+import { type ChangeEvent } from "react"
+
+import { type Language } from "../site-data"
 
 type LanguageSwitcherProps = {
   language: Language
@@ -8,20 +8,23 @@ type LanguageSwitcherProps = {
 }
 
 export function LanguageSwitcher({ language, onLanguageChange }: LanguageSwitcherProps) {
+  const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    onLanguageChange(event.target.value as Language)
+  }
+
   return (
-    <div className="inline-flex items-center gap-1 rounded-full border border-border bg-background p-1 shadow-sm">
-      {languages.map((item) => (
-        <Button
-          key={item}
-          type="button"
-          variant={language === item ? "default" : "ghost"}
-          size="xs"
-          className={cn("rounded-full px-3", language === item && "shadow-none")}
-          onClick={() => onLanguageChange(item)}
-        >
-          {item.toUpperCase()}
-        </Button>
-      ))}
+    <div className="relative inline-flex items-center">
+      <select
+        aria-label="Language"
+        className="h-8 appearance-none rounded-full border border-border bg-background py-0 pl-4 pr-9 text-sm font-medium tracking-[0.12em] text-foreground shadow-sm outline-none transition focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+        value={language}
+        onChange={handleChange}
+      >
+        <option value="en">EN</option>
+      </select>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-muted-foreground">
+        ▾
+      </span>
     </div>
   )
 }

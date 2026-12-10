@@ -4,7 +4,6 @@ import { Separator } from "@/components/ui/separator"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import {
-  getFeaturedProducts,
   localize,
   processSteps,
   servicePillars,
@@ -14,14 +13,12 @@ import {
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
-import { ProductCard } from "@/shared/product-card"
 
 type HomePageFeatureProps = {
   language: Language
 }
 
 export function HomePageFeature({ language }: HomePageFeatureProps) {
-  const featuredProducts = getFeaturedProducts()
 
   return (
     <div className="space-y-20 pb-20">
@@ -46,7 +43,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               {localize(siteCopy.heroPrimaryCta, language)}
             </a>
             <a
-              href={`#contact-${language}`}
+              href="#contact"
               className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               {localize(siteCopy.heroSecondaryCta, language)}
@@ -220,50 +217,13 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Separator className="mb-10" />
-        <div id={`contact-${language}`} className="grid gap-8 rounded-[2rem] border border-border/70 bg-muted/30 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div id="contact" className="grid gap-8 rounded-[2rem] border border-border/70 bg-muted/30 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <p className="text-sm uppercase tracking-[0.28em] text-primary">{localize(siteCopy.contactHeadline, language)}</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">{localize(siteCopy.tagline, language)}</h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">{localize(siteCopy.contactBody, language)}</p>
           </div>
           <ContactButtons language={language} />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
-          <div>
-            <p className="text-sm uppercase tracking-[0.28em] text-primary">
-              {language === "fr" ? "Produits vedettes" : language === "tr" ? "Öne çıkan ürünler" : "Featured products"}
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {language === "fr"
-                ? "Quelques points d'entrée rapides vers le catalogue"
-                : language === "tr"
-                  ? "Kataloğa hızlı giriş noktaları"
-                  : "Quick entry points into the catalog"}
-            </h2>
-          </div>
-          <a href={pathForState({ kind: "catalog", language })} className={buttonVariants({ variant: "outline" })}>
-            {language === "fr" ? "Tout voir" : language === "tr" ? "Tümünü gör" : "See all"}
-          </a>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {featuredProducts.map((product) => (
-            <ProductCard
-              key={product.slug}
-              language={language}
-              product={product}
-              href={pathForState({
-                kind: "product",
-                language,
-                verticalSlug: product.verticalSlug,
-                categorySlug: product.categorySlug,
-                collectionSlug: product.collectionSlug,
-                productSlug: product.slug,
-              })}
-            />
-          ))}
         </div>
       </section>
     </div>
