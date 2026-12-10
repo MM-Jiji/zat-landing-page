@@ -31,13 +31,13 @@ export function SiteShell({
             <img
               src="/assets/monogram-zat.svg"
               alt="ZAT.SOURCING"
-              className="h-8 w-6 shrink-0 object-contain"
+              className="h-9 w-7 shrink-0 object-contain"
             />
             <div className="leading-tight">
-              <div className="text-sm font-semibold tracking-[0.24em] text-primary">
+              <div className="text-base font-semibold tracking-[0.2em] text-primary">
                 {siteCopy.brandName.en}
               </div>
-              <div className="text-xs text-muted-foreground">
+              <div className="text-sm font-medium text-muted-foreground">
                 {siteCopy.tagline.en}
               </div>
             </div>
@@ -67,12 +67,12 @@ export function SiteShell({
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img src="/assets/monogram-zat.svg" alt="ZAT.SOURCING" className="h-10 w-8 object-contain" />
+              <img src="/assets/monogram-zat.svg" alt="ZAT.SOURCING" className="h-11 w-9 object-contain" />
               <div>
-                <div className="text-sm font-semibold tracking-[0.2em] text-primary">
+                <div className="text-base font-semibold tracking-[0.18em] text-primary">
                   {siteCopy.brandName.en}
                 </div>
-                <p className="text-sm text-muted-foreground">{siteCopy.slogan.en}</p>
+                <p className="text-sm font-medium text-muted-foreground">{siteCopy.slogan.en}</p>
               </div>
             </div>
             <p className="max-w-xl text-sm leading-7 text-muted-foreground">
