@@ -47,13 +47,13 @@ export function SiteShell({
             <a href={homeHref} className={buttonVariants({ variant: "ghost", size: "sm" })}>
               Home
             </a>
-            <a href={"#"} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a href={`${homeHref}#about`} className={buttonVariants({ variant: "ghost", size: "sm" })}>
               About
             </a>
-            <a href={"#"} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a href={`${homeHref}#services`} className={buttonVariants({ variant: "ghost", size: "sm" })}>
               Services
             </a>
-            <a href={"#"} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a href={`${homeHref}#process`} className={buttonVariants({ variant: "ghost", size: "sm" })}>
               Our Process
             </a>
             <a href={catalogHref} className={buttonVariants({ variant: "ghost", size: "sm" })}>

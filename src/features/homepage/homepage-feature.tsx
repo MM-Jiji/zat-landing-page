@@ -22,7 +22,24 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
 
   return (
     <div className="space-y-20 pb-20">
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
+      <section
+        id="about"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-14 sm:px-6 lg:px-8 lg:pt-20"
+      >
+        <div className="max-w-3xl space-y-4">
+          <p className="text-sm uppercase tracking-[0.28em] text-primary">
+            {localize(siteCopy.slogan, language)}
+          </p>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            {localize(siteCopy.bridgeHeadline, language)}
+          </h2>
+          <p className="text-lg leading-8 text-muted-foreground">
+            {localize(siteCopy.bridgeBody, language)}
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
         <div className="flex flex-col justify-center gap-6">
           <Badge variant="secondary" className="w-fit px-4 py-1 text-xs uppercase tracking-[0.28em]">
             {localize(siteCopy.heroEyebrow, language)}
@@ -99,6 +116,70 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         </div>
       </section>
 
+      <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
+          <div>
+            <p className="text-sm uppercase tracking-[0.28em] text-primary">
+              {localize(siteCopy.servicesHeadline, language)}
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+              {language === "fr"
+                ? "Les piliers qui structurent l'offre ZAT.SOURCING"
+                : language === "tr"
+                  ? "ZAT.SOURCING teklifini şekillendiren sütunlar"
+                  : "The pillars that shape the ZAT.SOURCING offer"}
+            </h2>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {servicePillars.map((pillar) => (
+            <Card key={localize(pillar.title, language)} className="border-border/70">
+              <CardHeader>
+                <CardTitle className="text-lg">{localize(pillar.title, language)}</CardTitle>
+                <CardDescription className="leading-7">{localize(pillar.body, language)}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section id="process" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+          <div>
+            <p className="text-sm uppercase tracking-[0.28em] text-primary">
+              {localize(siteCopy.processHeadline, language)}
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+              {language === "fr"
+                ? "Une chaîne claire du choix produit à la coordination export"
+                : language === "tr"
+                  ? "Ürün seçiminden ihracat koordinasyonuna net akış"
+                  : "A clear chain from product choice to export coordination"}
+            </h2>
+            <p className="mt-4 max-w-2xl text-muted-foreground">
+              {language === "fr"
+                ? "Chaque étape est pensée pour réduire le bruit et garder le contact direct avec l'équipe."
+                : language === "tr"
+                  ? "Her adım, gürültüyü azaltmak ve ekip ile doğrudan iletişimi korumak için tasarlanmıştır."
+                  : "Each step is designed to reduce noise and keep the contact path direct."}
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {processSteps.map((step) => (
+              <Card key={step.step} className="border-border/70">
+                <CardHeader>
+                  <div className="text-xs font-semibold uppercase tracking-[0.26em] text-primary">
+                    {String(step.step).padStart(2, "0")}
+                  </div>
+                  <CardTitle className="text-lg">{localize(step.title, language)}</CardTitle>
+                  <CardDescription className="leading-7">{localize(step.body, language)}</CardDescription>
+                </CardHeader>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
           <div>
@@ -151,73 +232,9 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div>
-            <p className="text-sm uppercase tracking-[0.28em] text-primary">
-              {localize(siteCopy.processHeadline, language)}
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {language === "fr"
-                ? "Une chaîne claire du choix produit à la coordination export"
-                : language === "tr"
-                  ? "Ürün seçiminden ihracat koordinasyonuna net akış"
-                  : "A clear chain from product choice to export coordination"}
-            </h2>
-            <p className="mt-4 max-w-2xl text-muted-foreground">
-              {language === "fr"
-                ? "Chaque étape est pensée pour réduire le bruit et garder le contact direct avec l'équipe."
-                : language === "tr"
-                  ? "Her adım, gürültüyü azaltmak ve ekip ile doğrudan iletişimi korumak için tasarlanmıştır."
-                  : "Each step is designed to reduce noise and keep the contact path direct."}
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {processSteps.map((step) => (
-              <Card key={step.step} className="border-border/70">
-                <CardHeader>
-                  <div className="text-xs font-semibold uppercase tracking-[0.26em] text-primary">
-                    {String(step.step).padStart(2, "0")}
-                  </div>
-                  <CardTitle className="text-lg">{localize(step.title, language)}</CardTitle>
-                  <CardDescription className="leading-7">{localize(step.body, language)}</CardDescription>
-                </CardHeader>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
-          <div>
-            <p className="text-sm uppercase tracking-[0.28em] text-primary">
-              {localize(siteCopy.servicesHeadline, language)}
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {language === "fr"
-                ? "Les piliers qui structurent l'offre ZAT.SOURCING"
-                : language === "tr"
-                  ? "ZAT.SOURCING teklifini şekillendiren sütunlar"
-                  : "The pillars that shape the ZAT.SOURCING offer"}
-            </h2>
-          </div>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {servicePillars.map((pillar) => (
-            <Card key={localize(pillar.title, language)} className="border-border/70">
-              <CardHeader>
-                <CardTitle className="text-lg">{localize(pillar.title, language)}</CardTitle>
-                <CardDescription className="leading-7">{localize(pillar.body, language)}</CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
         <Separator className="mb-10" />
-        <div id="contact" className="grid gap-8 rounded-[2rem] border border-border/70 bg-muted/30 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="grid gap-8 rounded-[2rem] border border-border/70 bg-muted/30 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
           <div>
             <p className="text-sm uppercase tracking-[0.28em] text-primary">{localize(siteCopy.contactHeadline, language)}</p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight">{localize(siteCopy.tagline, language)}</h2>
