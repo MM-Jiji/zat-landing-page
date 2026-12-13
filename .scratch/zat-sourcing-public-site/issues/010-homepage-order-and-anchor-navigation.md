@@ -1,12 +1,12 @@
 ---
 title: Reorder the homepage around the navbar and wire section anchors
 labels:
-  - ready-for-agent
+  - done
 ---
 
 # Reorder the homepage around the navbar and wire section anchors
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Problem Statement
 
