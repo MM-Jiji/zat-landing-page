@@ -2,14 +2,12 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 import {
   localize,
   processSteps,
   servicePillars,
   siteCopy,
   type Language,
-  verticals,
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
@@ -22,23 +20,6 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
 
   return (
     <div className="space-y-20 pb-20">
-      <section
-        id="about"
-        className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-14 sm:px-6 lg:px-8 lg:pt-20"
-      >
-        <div className="max-w-3xl space-y-4">
-          <p className="text-sm uppercase tracking-[0.28em] text-primary">
-            {localize(siteCopy.slogan, language)}
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            {localize(siteCopy.bridgeHeadline, language)}
-          </h1>
-          <p className="text-lg leading-8 text-muted-foreground">
-            {localize(siteCopy.bridgeBody, language)}
-          </p>
-        </div>
-      </section>
-
       <section className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
         <div className="flex flex-col justify-center gap-6">
           <Badge variant="secondary" className="w-fit px-4 py-1 text-xs uppercase tracking-[0.28em]">
@@ -110,6 +91,23 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         </div>
       </section>
 
+      <section
+        id="about"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-14 sm:px-6 lg:px-8 lg:pt-20"
+      >
+        <div className="max-w-3xl space-y-4">
+          <p className="text-sm uppercase tracking-[0.28em] text-primary">
+            {localize(siteCopy.slogan, language)}
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            {localize(siteCopy.bridgeHeadline, language)}
+          </h1>
+          <p className="text-lg leading-8 text-muted-foreground">
+            {localize(siteCopy.bridgeBody, language)}
+          </p>
+        </div>
+      </section>
+
       <section id="services" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
         <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
           <div>
@@ -159,54 +157,6 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               </Card>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
-          <div>
-            <p className="text-sm uppercase tracking-[0.28em] text-primary">
-              {localize(siteCopy.catalogHeadline, language)}
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              {localize(siteCopy.catalogSectionTitle, language)}
-            </h2>
-          </div>
-          <a href={pathForState({ kind: "catalog", language })} className={cn(buttonVariants({ variant: "outline" }))}>
-            {localize(siteCopy.catalogCta, language)}
-          </a>
-        </div>
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          {verticals.map((vertical) => (
-            <Card key={vertical.slug} className="group overflow-hidden border-border/70 transition-transform duration-200 hover:-translate-y-1">
-              <CardHeader className="space-y-4 p-0">
-                <div className="overflow-hidden bg-muted/30">
-                  <img
-                    src={vertical.image}
-                    alt={localize(vertical.label, language)}
-                    className="h-64 w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="space-y-3 px-6 pt-1">
-                  <Badge variant="outline" className="w-fit">
-                    {localize(vertical.label, language)}
-                  </Badge>
-                  <CardTitle className="text-2xl">{localize(vertical.label, language)}</CardTitle>
-                  <CardDescription className="text-base leading-7">
-                    {localize(vertical.summary, language)}
-                  </CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent className="px-6 pb-6 pt-4">
-                <a
-                  href={pathForState({ kind: "catalog", language, verticalSlug: vertical.slug })}
-                  className={buttonVariants({ size: "lg" })}
-                >
-                  {localize(siteCopy.exploreCta, language)}
-                </a>
-              </CardContent>
-            </Card>
-          ))}
         </div>
       </section>
 
