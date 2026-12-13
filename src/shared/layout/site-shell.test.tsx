@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest"
 import { SiteShell } from "./site-shell"
 
 describe("SiteShell", () => {
-  it("renders the monogram and an English-only public shell with a select-style language control", () => {
+  it("renders the monogram, the skip link, and a public shell with a select-style language control", () => {
     const html = renderToStaticMarkup(
       <SiteShell
         language="en"
@@ -16,13 +16,19 @@ describe("SiteShell", () => {
       </SiteShell>
     )
 
+    expect(html).toContain("Skip to content")
     expect(html).toContain("<select")
+    expect(html).toContain("Open navigation menu")
     expect(html).toContain('option value="en"')
+    expect(html).toContain('option value="fr"')
+    expect(html).toContain('option value="tr"')
     expect(html).toContain(">EN<")
+    expect(html).toContain(">FR<")
+    expect(html).toContain(">TR<")
     expect(html).toContain('src="/assets/monogram-zat.svg"')
     expect(html).not.toContain('src="/assets/logo-zat.svg"')
     expect(html.match(/src="\/assets\/monogram-zat\.svg"/g)).toHaveLength(2)
-    expect(html).toContain("h-9 w-7")
+    expect(html).toContain("h-10 w-8")
     expect(html).toContain("h-11 w-9")
     expect(html).toContain(">Home<")
     expect(html).toContain(">Catalog<")

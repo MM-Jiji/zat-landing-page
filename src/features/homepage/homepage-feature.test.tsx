@@ -75,12 +75,12 @@ describe("HomePageFeature", () => {
     expect(html).toMatch(/<h2[^>]*>A bridge between markets/)
   })
 
-  it("gives the Home zone a distinguishing landing treatment the about block does not share", () => {
+  it("gives the Home zone the committed forest-and-gold treatment", () => {
     const html = renderHomepage()
 
-    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*bg-muted[^"]*"/)
-    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*border-b[^"]*"/)
-    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*scroll-mt[^"]*"/)
-    expect(html).not.toMatch(/<section id="about"[^>]*class="[^"]*bg-muted/)
+    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*border-b-\[3px\][^"]*"/)
+    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*text-\[#f4f4f2\][^"]*"/)
+    expect(html).toMatch(/<div class="relative isolate overflow-hidden bg-brand-forest"/)
+    expect(html).not.toMatch(/<section id="about"[^>]*class="[^"]*bg-brand-forest/)
   })
 })

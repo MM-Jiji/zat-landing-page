@@ -1,12 +1,3 @@
-import { Badge } from "@/components/ui/badge"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 import { buttonVariants } from "@/components/ui/button"
 import {
   localize,
@@ -25,248 +16,278 @@ type HomePageFeatureProps = {
 
 export function HomePageFeature({ language }: HomePageFeatureProps) {
   return (
-    <div className="space-y-20 pb-20">
+    <div className="bg-background text-foreground">
       <section
         id="home"
-        className="scroll-mt-24 border-b border-border/60 bg-muted/40 bg-[radial-gradient(circle_at_top_left,rgba(24,66,46,0.10),transparent_50%),radial-gradient(circle_at_bottom_right,rgba(184,151,88,0.10),transparent_45%)]"
+        className="scroll-mt-28 border-b-[3px] border-brand-gold text-[#f4f4f2]"
       >
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:py-28">
-          <div className="flex flex-col justify-center gap-6">
-            <Badge
-              variant="secondary"
-              className="w-fit px-4 py-1 text-xs tracking-[0.28em] uppercase"
-            >
-              {localize(siteCopy.heroEyebrow, language)}
-            </Badge>
-            <div className="space-y-4">
-              <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-                {localize(siteCopy.heroHeadline, language)}
-              </h1>
-              <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
-                {localize(siteCopy.heroBody, language)}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={pathForState({ kind: "catalog", language })}
-                className={buttonVariants({ size: "lg" })}
-              >
-                {localize(siteCopy.heroPrimaryCta, language)}
-              </a>
-              <a
-                href="#contact"
-                className={buttonVariants({ variant: "outline", size: "lg" })}
-              >
-                {localize(siteCopy.heroSecondaryCta, language)}
-              </a>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {siteCopy.heroStats.map((stat, index) => (
-                <Card key={index} className="border-border/70 bg-muted/30">
-                  <CardContent className="p-4">
-                    <div className="text-xs font-medium tracking-[0.2em] text-primary">
-                      {String(index + 1).padStart(2, "0")}
-                    </div>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {localize(stat, language)}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
+        <div className="relative isolate overflow-hidden bg-brand-forest">
+          <img
+            src="/assets/hero.webp"
+            alt=""
+            width="872"
+            height="873"
+            fetchPriority="high"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
+          />
+          {/* <div className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(8,22,18,0.92)_0%,rgba(18,53,44,0.78)_42%,rgba(18,53,44,0.62)_100%)]" /> */}
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(196,162,101,0.22),transparent_36%),radial-gradient(circle_at_right_center,rgba(244,244,242,0.08),transparent_32%)]" />
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:min-h-176 lg:px-8 lg:py-24 xl:min-h-192">
+            <div className="flex max-w-3xl flex-col justify-end gap-6 rounded-[2rem] border border-brand-gold/30 bg-[rgba(18,53,44,0.56)] p-6 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.7)] backdrop-blur-[2px] sm:p-8 lg:mt-auto lg:max-w-2xl lg:p-10">
+              <div className="space-y-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
+                  {localize(siteCopy.heroEyebrow, language)}
+                </p>
+                <h1 className="max-w-3xl font-heading text-5xl leading-[0.98] tracking-[-0.04em] text-balance sm:text-6xl lg:text-7xl">
+                  {localize(siteCopy.heroHeadline, language)}
+                </h1>
+                <p className="max-w-2xl text-base leading-8 text-[#f4f4f2]/82 sm:text-lg">
+                  {localize(siteCopy.heroBody, language)}
+                </p>
+              </div>
 
-          <div className="relative">
-            <div className="absolute inset-0 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_top_left,rgba(24,66,46,0.16),transparent_45%),radial-gradient(circle_at_bottom_right,rgba(184,151,88,0.16),transparent_42%)]" />
-            <Card className="overflow-hidden rounded-[2rem] border-border/70 bg-background/90 shadow-[0_30px_80px_-30px_rgba(24,66,46,0.28)]">
-              <CardContent className="space-y-6 p-6 sm:p-8">
-                <div className="overflow-hidden rounded-[1.5rem] border border-border/60 bg-muted/30">
-                  <img
-                    src="/assets/catalog/hero-showcase.svg"
-                    alt="ZAT.SOURCING showcase"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-border/60 bg-muted/40 p-4">
-                    <div className="text-sm font-medium">
-                      {localize(siteCopy.brandName, language)}
-                    </div>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {localize(siteCopy.slogan, language)}
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-border/60 bg-muted/40 p-4">
-                    <div className="text-sm font-medium">
-                      {localize(siteCopy.tagline, language)}
-                    </div>
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {localize(siteCopy.showcaseBody, language)}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={pathForState({ kind: "catalog", language })}
+                  className={buttonVariants({
+                    size: "lg",
+                    className:
+                      "bg-brand-gold text-primary-foreground shadow-[0_18px_35px_-24px_rgba(196,162,101,0.9)] hover:bg-[#d1b27a]",
+                  })}
+                >
+                  {localize(siteCopy.heroPrimaryCta, language)}
+                </a>
+                <a
+                  href="#contact"
+                  className={buttonVariants({
+                    variant: "outline",
+                    size: "lg",
+                    className:
+                      "border-brand-gold/60 bg-transparent text-[#f4f4f2] hover:bg-brand-gold/10 hover:text-[#f4f4f2]",
+                  })}
+                >
+                  {localize(siteCopy.heroSecondaryCta, language)}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <section
         id="about"
-        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8"
+        className="scroll-mt-28 border-b border-brand-gold/35 bg-background"
       >
-        <div className="max-w-3xl space-y-4">
-          <p className="text-sm tracking-[0.28em] text-primary uppercase">
-            {localize(siteCopy.slogan, language)}
-          </p>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            {localize(siteCopy.bridgeHeadline, language)}
-          </h2>
-          <p className="text-lg leading-8 text-muted-foreground">
-            {localize(siteCopy.bridgeBody, language)}
-          </p>
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_0.92fr] lg:px-8 lg:py-24">
+          <div className="space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
+              {localize(siteCopy.slogan, language)}
+            </p>
+            <h2 className="max-w-3xl font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
+              {localize(siteCopy.bridgeHeadline, language)}
+            </h2>
+            <p className="max-w-2xl text-lg leading-8 text-foreground/78">
+              {localize(siteCopy.bridgeBody, language)}
+            </p>
+            <div className="rounded-[1.5rem] border border-brand-gold/35 bg-brand-forest p-6 text-[#f4f4f2] shadow-[0_16px_42px_-30px_rgba(18,53,44,0.65)]">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+                {localize(siteCopy.tagline, language)}
+              </p>
+              <p className="mt-4 text-sm leading-7 text-[#f4f4f2]/82">
+                {localize(siteCopy.showcaseBody, language)}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-4">
+            <div className="flex items-center justify-center rounded-[1.5rem] border border-brand-gold/35 bg-[#ffffff] p-6 shadow-[0_16px_42px_-30px_rgba(18,53,44,0.45)]">
+              <img
+                src="/assets/logo-zat.webp"
+                alt="ZAT.SOURCING"
+                width="1774"
+                height="887"
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full max-w-md object-contain"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       <section
         id="catalog"
-        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8"
+        className="scroll-mt-28 border-b border-brand-gold/35 bg-background"
       >
-        <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
-          <div>
-            <p className="text-sm tracking-[0.28em] text-primary uppercase">
-              {localize(siteCopy.catalogHeadline, language)}
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 border-b-[3px] border-brand-gold pb-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
+                {localize(siteCopy.catalogHeadline, language)}
+              </p>
+              <h2 className="font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
+                {localize(siteCopy.catalogSectionTitle, language)}
+              </h2>
+            </div>
+            <p className="max-w-xl text-sm leading-7 text-foreground/72">
+              {localize(siteCopy.showcaseBody, language)}
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {localize(siteCopy.catalogSectionTitle, language)}
-            </h2>
           </div>
-        </div>
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          {verticals.map((vertical) => (
-            <Card
-              key={vertical.slug}
-              className="overflow-hidden border-border/70"
-            >
-              <div className="aspect-video overflow-hidden bg-muted/30">
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+            {verticals.map((vertical, index) => (
+              <article
+                key={vertical.slug}
+                className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
+              >
                 <img
                   src={vertical.image}
                   alt={localize(vertical.label, language)}
-                  className="h-full w-full object-cover"
+                  loading="lazy"
+                  fetchPriority="low"
+                  decoding="async"
+                  className="aspect-4/3 w-full object-cover"
                 />
-              </div>
-              <CardHeader>
-                <CardTitle className="text-lg">
-                  {localize(vertical.label, language)}
-                </CardTitle>
-                <CardDescription className="leading-7">
-                  {localize(vertical.summary, language)}
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <a
-                  href={pathForState({
-                    kind: "catalog",
-                    language,
-                    verticalSlug: vertical.slug,
-                  })}
-                  className={buttonVariants({ variant: "outline" })}
-                >
-                  {localize(siteCopy.catalogSeeMoreCta, language)}
-                </a>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section
-        id="services"
-        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8"
-      >
-        <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
-          <div>
-            <p className="text-sm tracking-[0.28em] text-primary uppercase">
-              {localize(siteCopy.servicesHeadline, language)}
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {localize(siteCopy.servicesSectionTitle, language)}
-            </h2>
-          </div>
-        </div>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {servicePillars.map((pillar) => (
-            <Card
-              key={localize(pillar.title, language)}
-              className="border-border/70"
-            >
-              <CardHeader>
-                <CardTitle className="text-lg">
-                  {localize(pillar.title, language)}
-                </CardTitle>
-                <CardDescription className="leading-7">
-                  {localize(pillar.body, language)}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section
-        id="process"
-        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8"
-      >
-        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-          <div>
-            <p className="text-sm tracking-[0.28em] text-primary uppercase">
-              {localize(siteCopy.processHeadline, language)}
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {localize(siteCopy.processSectionTitle, language)}
-            </h2>
-            <p className="mt-4 max-w-2xl text-muted-foreground">
-              {localize(siteCopy.processBody, language)}
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {processSteps.map((step) => (
-              <Card key={step.step} className="border-border/70">
-                <CardHeader>
-                  <div className="text-xs font-semibold tracking-[0.26em] text-primary uppercase">
-                    {String(step.step).padStart(2, "0")}
+                <div className="grid gap-5 p-6 sm:p-7">
+                  <div className="space-y-3">
+                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-heading text-2xl leading-tight tracking-[-0.03em] text-foreground">
+                      {localize(vertical.label, language)}
+                    </h3>
+                    <p className="text-sm leading-7 text-foreground/75">
+                      {localize(vertical.summary, language)}
+                    </p>
                   </div>
-                  <CardTitle className="text-lg">
-                    {localize(step.title, language)}
-                  </CardTitle>
-                  <CardDescription className="leading-7">
-                    {localize(step.body, language)}
-                  </CardDescription>
-                </CardHeader>
-              </Card>
+                  <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
+                    <a
+                      href={pathForState({
+                        kind: "catalog",
+                        language,
+                        verticalSlug: vertical.slug,
+                      })}
+                      className={buttonVariants({
+                        size: "sm",
+                        className:
+                          "bg-brand-forest text-[#f4f4f2] hover:bg-[#21483f]",
+                      })}
+                    >
+                      {localize(siteCopy.catalogSeeMoreCta, language)}
+                    </a>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
+                      Public pricing hidden
+                    </p>
+                  </footer>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       <section
-        id="contact"
-        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8"
+        id="services"
+        className="scroll-mt-28 border-b border-brand-gold/35 bg-background"
       >
-        <Separator className="mb-10" />
-        <div className="grid gap-8 rounded-[2rem] border border-border/70 bg-muted/30 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-center">
-          <div>
-            <p className="text-sm tracking-[0.28em] text-primary uppercase">
-              {localize(siteCopy.contactHeadline, language)}
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
+          <div className="space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
+              {localize(siteCopy.servicesHeadline, language)}
             </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-              {localize(siteCopy.tagline, language)}
+            <h2 className="max-w-2xl font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
+              {localize(siteCopy.servicesSectionTitle, language)}
             </h2>
-            <p className="mt-4 max-w-2xl text-muted-foreground">
-              {localize(siteCopy.contactBody, language)}
+            <p className="max-w-xl text-lg leading-8 text-foreground/78">
+              {localize(siteCopy.processBody, language)}
             </p>
           </div>
-          <ContactButtons language={language} />
+
+          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {servicePillars.map((pillar, index) => (
+              <article
+                key={localize(pillar.title, language)}
+                className="rounded-[1.5rem] border border-brand-gold/35 bg-card p-5 shadow-[0_12px_30px_-22px_rgba(18,53,44,0.55)]"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-3 font-heading text-xl leading-tight tracking-[-0.02em] text-foreground">
+                  {localize(pillar.title, language)}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-foreground/75">
+                  {localize(pillar.body, language)}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="process"
+        className="scroll-mt-28 border-b border-brand-gold/35 bg-brand-forest text-[#f4f4f2]"
+      >
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.78fr_1.22fr] lg:px-8 lg:py-24">
+          <div className="space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
+              {localize(siteCopy.processHeadline, language)}
+            </p>
+            <h2 className="max-w-2xl font-heading text-4xl leading-tight tracking-[-0.03em] text-balance sm:text-5xl">
+              {localize(siteCopy.processSectionTitle, language)}
+            </h2>
+            <p className="max-w-xl text-lg leading-8 text-[#f4f4f2]/82">
+              {localize(siteCopy.processBody, language)}
+            </p>
+          </div>
+
+          <ol className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {processSteps.map((step) => (
+              <li
+                key={step.step}
+                className="flex h-full flex-col rounded-[1.25rem] border border-brand-gold/35 bg-[rgba(255,255,255,0.04)] p-6 shadow-[0_16px_42px_-34px_rgba(0,0,0,0.55)]"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-brand-gold bg-brand-gold text-sm font-semibold text-foreground">
+                    {String(step.step).padStart(2, "0")}
+                  </span>
+                  <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+                    Step {String(step.step).padStart(2, "0")}
+                  </p>
+                </div>
+                <h3 className="mt-4 font-heading text-xl leading-tight text-[#f4f4f2]">
+                  {localize(step.title, language)}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-[#f4f4f2]/80">
+                  {localize(step.body, language)}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="contact"
+        className="scroll-mt-28 bg-background"
+      >
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="grid gap-8 rounded-[2rem] border-[3px] border-brand-gold bg-brand-forest p-6 text-[#f4f4f2] shadow-[0_30px_80px_-40px_rgba(18,53,44,0.7)] lg:grid-cols-[1fr_auto] lg:items-center lg:p-8">
+            <div className="max-w-2xl space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
+                {localize(siteCopy.contactHeadline, language)}
+              </p>
+              <h2 className="font-heading text-4xl leading-tight tracking-[-0.03em] text-balance sm:text-5xl">
+                {localize(siteCopy.tagline, language)}
+              </h2>
+              <p className="max-w-2xl text-lg leading-8 text-[#f4f4f2]/82">
+                {localize(siteCopy.contactBody, language)}
+              </p>
+            </div>
+            <ContactButtons language={language} className="lg:justify-end" />
+          </div>
         </div>
       </section>
     </div>
