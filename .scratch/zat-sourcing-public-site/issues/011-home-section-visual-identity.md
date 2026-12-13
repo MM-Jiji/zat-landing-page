@@ -1,12 +1,12 @@
 ---
 title: Give the Home hero a distinct visual identity from the About block
 labels:
-  - ready-for-agent
+  - done
 ---
 
 # Give the Home hero a distinct visual identity from the About block
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Problem Statement
 
