@@ -21,6 +21,8 @@ export function LanguageSwitcher({ language, onLanguageChange }: LanguageSwitche
         onChange={handleChange}
       >
         <option value="en">EN</option>
+        <option value="en">TUR</option>
+        <option value="en">FR</option>
       </select>
       <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-muted-foreground">
         ▾
