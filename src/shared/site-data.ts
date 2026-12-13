@@ -99,14 +99,22 @@ export type SiteCopy = {
   heroBody: LocalizedText
   heroPrimaryCta: LocalizedText
   heroSecondaryCta: LocalizedText
+  heroStats: LocalizedText[]
+  showcaseBody: LocalizedText
   bridgeHeadline: LocalizedText
   bridgeBody: LocalizedText
   contactHeadline: LocalizedText
   contactBody: LocalizedText
   processHeadline: LocalizedText
+  processSectionTitle: LocalizedText
+  processBody: LocalizedText
   servicesHeadline: LocalizedText
+  servicesSectionTitle: LocalizedText
   catalogHeadline: LocalizedText
   catalogBody: LocalizedText
+  catalogSectionTitle: LocalizedText
+  catalogCta: LocalizedText
+  exploreCta: LocalizedText
 }
 
 export type ProcessStep = {
@@ -161,6 +169,20 @@ export const siteCopy: SiteCopy = {
   ),
   heroPrimaryCta: text("Explore the catalog", "Explore the catalog", "Kataloğu keşfet"),
   heroSecondaryCta: text("Contact us", "Contact us", "Bize ulaşın"),
+  heroStats: [
+    text(
+      "Bridge Turquie-Afrique",
+      "Turkey-Africa bridge",
+      "Türkiye-Afrika köprüsü"
+    ),
+    text("Zéro prix public", "No public pricing", "Açık fiyat yok"),
+    text("WhatsApp + email", "WhatsApp + email", "WhatsApp + e-posta"),
+  ],
+  showcaseBody: text(
+    "Le site présente les deux verticales commerciales et les mène vers une prise de contact qualifiée.",
+    "The site presents both commercial verticals and routes visitors toward qualified contact.",
+    "Site, iki ticari dikeyi sunar ve nitelikli iletişime yönlendirir."
+  ),
   bridgeHeadline: text(
     "Un pont entre les marchés",
     "A bridge between markets",
@@ -186,10 +208,25 @@ export const siteCopy: SiteCopy = {
     "Export process in five steps",
     "İhracat süreci beş adımda"
   ),
+  processSectionTitle: text(
+    "Une chaîne claire du choix produit à la coordination export",
+    "A clear chain from product choice to export coordination",
+    "Ürün seçiminden ihracat koordinasyonuna net akış"
+  ),
+  processBody: text(
+    "Chaque étape est pensée pour réduire le bruit et garder le contact direct avec l'équipe.",
+    "Each step is designed to reduce noise and keep the contact path direct.",
+    "Her adım, gürültüyü azaltmak ve ekip ile doğrudan iletişimi korumak için tasarlanmıştır."
+  ),
   servicesHeadline: text(
     "Six service pillars",
     "Six service pillars",
     "Altı hizmet sütunu"
+  ),
+  servicesSectionTitle: text(
+    "Les piliers qui structurent l'offre ZAT.SOURCING",
+    "The pillars that shape the ZAT.SOURCING offer",
+    "ZAT.SOURCING teklifini şekillendiren sütunlar"
   ),
   catalogHeadline: text(
     "Catalog by vertical",
@@ -201,6 +238,13 @@ export const siteCopy: SiteCopy = {
     "Start with the business line, drill into categories and collections, and open a product detail page when something fits your project.",
     "İş hattından başlayın, kategorilere ve koleksiyonlara inin ve projenize uyan bir ürün için detay sayfasını açın."
   ),
+  catalogSectionTitle: text(
+    "Choisissez une verticale pour commencer",
+    "Choose a vertical to start",
+    "Başlamak için bir dikey seçin"
+  ),
+  catalogCta: text("Voir le catalogue", "View catalog", "Kataloğu gör"),
+  exploreCta: text("Explorer", "Explore", "İncele"),
 }
 
 export const verticals: CatalogVertical[] = [

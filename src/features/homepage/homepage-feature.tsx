@@ -30,9 +30,9 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
           <p className="text-sm uppercase tracking-[0.28em] text-primary">
             {localize(siteCopy.slogan, language)}
           </p>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             {localize(siteCopy.bridgeHeadline, language)}
-          </h2>
+          </h1>
           <p className="text-lg leading-8 text-muted-foreground">
             {localize(siteCopy.bridgeBody, language)}
           </p>
@@ -45,9 +45,9 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
             {localize(siteCopy.heroEyebrow, language)}
           </Badge>
           <div className="space-y-4">
-            <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h2 className="max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {localize(siteCopy.heroHeadline, language)}
-            </h1>
+            </h2>
             <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
               {localize(siteCopy.heroBody, language)}
             </p>
@@ -67,15 +67,13 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
             </a>
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
-            {[
-              ["01", language === "fr" ? "Bridge Turquie-Afrique" : language === "tr" ? "Türkiye-Afrika köprüsü" : "Turkey-Africa bridge"],
-              ["02", language === "fr" ? "Zéro prix public" : language === "tr" ? "Açık fiyat yok" : "No public pricing"],
-              ["03", language === "fr" ? "WhatsApp + email" : language === "tr" ? "WhatsApp + e-posta" : "WhatsApp + email"],
-            ].map(([number, label]) => (
+            {["01", "02", "03"].map((number, index) => (
               <Card key={number} className="border-border/70 bg-muted/30">
                 <CardContent className="p-4">
                   <div className="text-xs font-medium tracking-[0.2em] text-primary">{number}</div>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{label}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {localize(siteCopy.heroStats[index], language)}
+                  </p>
                 </CardContent>
               </Card>
             ))}
@@ -103,11 +101,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                 <div className="rounded-2xl border border-border/60 bg-muted/40 p-4">
                   <div className="text-sm font-medium">{localize(siteCopy.tagline, language)}</div>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    {language === "fr"
-                      ? "Le site présente les deux verticales commerciales et les mène vers une prise de contact qualifiée."
-                      : language === "tr"
-                        ? "Site, iki ticari dikeyi sunar ve nitelikli iletişime yönlendirir."
-                        : "The site presents both commercial verticals and routes visitors toward qualified contact."}
+                    {localize(siteCopy.showcaseBody, language)}
                   </p>
                 </div>
               </div>
@@ -123,11 +117,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               {localize(siteCopy.servicesHeadline, language)}
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {language === "fr"
-                ? "Les piliers qui structurent l'offre ZAT.SOURCING"
-                : language === "tr"
-                  ? "ZAT.SOURCING teklifini şekillendiren sütunlar"
-                  : "The pillars that shape the ZAT.SOURCING offer"}
+              {localize(siteCopy.servicesSectionTitle, language)}
             </h2>
           </div>
         </div>
@@ -150,18 +140,10 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               {localize(siteCopy.processHeadline, language)}
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {language === "fr"
-                ? "Une chaîne claire du choix produit à la coordination export"
-                : language === "tr"
-                  ? "Ürün seçiminden ihracat koordinasyonuna net akış"
-                  : "A clear chain from product choice to export coordination"}
+              {localize(siteCopy.processSectionTitle, language)}
             </h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">
-              {language === "fr"
-                ? "Chaque étape est pensée pour réduire le bruit et garder le contact direct avec l'équipe."
-                : language === "tr"
-                  ? "Her adım, gürültüyü azaltmak ve ekip ile doğrudan iletişimi korumak için tasarlanmıştır."
-                  : "Each step is designed to reduce noise and keep the contact path direct."}
+              {localize(siteCopy.processBody, language)}
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -187,15 +169,11 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               {localize(siteCopy.catalogHeadline, language)}
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              {language === "fr"
-                ? "Choisissez une verticale pour commencer"
-                : language === "tr"
-                  ? "Başlamak için bir dikey seçin"
-                  : "Choose a vertical to start"}
+              {localize(siteCopy.catalogSectionTitle, language)}
             </h2>
           </div>
           <a href={pathForState({ kind: "catalog", language })} className={cn(buttonVariants({ variant: "outline" }))}>
-            {language === "fr" ? "Voir le catalogue" : language === "tr" ? "Kataloğu gör" : "View catalog"}
+            {localize(siteCopy.catalogCta, language)}
           </a>
         </div>
         <div className="mt-6 grid gap-4 lg:grid-cols-2">
@@ -224,7 +202,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                   href={pathForState({ kind: "catalog", language, verticalSlug: vertical.slug })}
                   className={buttonVariants({ size: "lg" })}
                 >
-                  {language === "fr" ? "Explorer" : language === "tr" ? "İncele" : "Explore"}
+                  {localize(siteCopy.exploreCta, language)}
                 </a>
               </CardContent>
             </Card>
