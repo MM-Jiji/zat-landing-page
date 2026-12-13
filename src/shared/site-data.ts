@@ -103,6 +103,9 @@ export type SiteCopy = {
   showcaseBody: LocalizedText
   bridgeHeadline: LocalizedText
   bridgeBody: LocalizedText
+  catalogHeadline: LocalizedText
+  catalogSectionTitle: LocalizedText
+  catalogSeeMoreCta: LocalizedText
   contactHeadline: LocalizedText
   contactBody: LocalizedText
   processHeadline: LocalizedText
@@ -188,6 +191,17 @@ export const siteCopy: SiteCopy = {
     "ZAT.SOURCING supports businesses seeking products and reliable supplier connections in Turkey and across international markets. We coordinate sourcing, commercial communication and export processes according to each client's requirements.",
     "ZAT.SOURCING, Türkiye'de ve uluslararası pazarlarda ürün ve güvenilir tedarikçi bağlantıları arayan işletmeleri destekler. Tedarik, ticari iletişim ve ihracat süreçlerini her müşterinin gereksinimlerine göre koordine eder."
   ),
+  catalogHeadline: text(
+    "Deux verticales commerciales",
+    "Two commercial verticals",
+    "İki ticari dikey"
+  ),
+  catalogSectionTitle: text(
+    "Aperçu du catalogue ZAT.SOURCING",
+    "A preview of the ZAT.SOURCING catalog",
+    "ZAT.SOURCING katalog önizlemesi"
+  ),
+  catalogSeeMoreCta: text("Voir plus", "See more", "Daha fazla"),
   contactHeadline: text(
     "Talk to ZAT.SOURCING",
     "Talk to ZAT.SOURCING",

@@ -1,7 +1,11 @@
 import { useEffect } from "react"
 
 import { SiteShell } from "@/shared/layout/site-shell"
-import { ensureLanguagePath, parseRoute, pathForState, switchLanguagePath } from "@/shared/navigation"
+import {
+  ensureLanguagePath,
+  parseRoute,
+  switchLanguagePath,
+} from "@/shared/navigation"
 import { type Language } from "@/shared/site-data"
 import { CatalogPage } from "@/pages/catalog-page"
 import { HomePage } from "@/pages/home-page"
@@ -12,7 +16,9 @@ export function App() {
   const parsedRoute = parseRoute(pathname)
   const language: Language = "en"
 
-  const canonicalPath = parsedRoute ? switchLanguagePath(pathname, language) : ensureLanguagePath(pathname, language)
+  const canonicalPath = parsedRoute
+    ? switchLanguagePath(pathname, language)
+    : ensureLanguagePath(pathname, language)
 
   useEffect(() => {
     if (window.location.pathname !== canonicalPath) {
@@ -21,11 +27,12 @@ export function App() {
   }, [canonicalPath])
 
   const handleLanguageChange = (nextLanguage: Language) => {
-    window.location.assign(switchLanguagePath(window.location.pathname, nextLanguage))
+    window.location.assign(
+      switchLanguagePath(window.location.pathname, nextLanguage)
+    )
   }
 
   const homeHref = "/"
-  const catalogHref = pathForState({ kind: "catalog", language })
   const contactHref = "/#contact"
 
   const page = (() => {
@@ -60,7 +67,6 @@ export function App() {
       language={language}
       onLanguageChange={handleLanguageChange}
       homeHref={homeHref}
-      catalogHref={catalogHref}
       contactHref={contactHref}
     >
       {page}

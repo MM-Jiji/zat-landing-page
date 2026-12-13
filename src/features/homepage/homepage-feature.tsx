@@ -14,6 +14,7 @@ import {
   servicePillars,
   siteCopy,
   type Language,
+  verticals,
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
@@ -124,6 +125,58 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
           <p className="text-lg leading-8 text-muted-foreground">
             {localize(siteCopy.bridgeBody, language)}
           </p>
+        </div>
+      </section>
+
+      <section
+        id="catalog"
+        className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="flex items-end justify-between gap-4 border-b border-border/60 pb-5">
+          <div>
+            <p className="text-sm tracking-[0.28em] text-primary uppercase">
+              {localize(siteCopy.catalogHeadline, language)}
+            </p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+              {localize(siteCopy.catalogSectionTitle, language)}
+            </h2>
+          </div>
+        </div>
+        <div className="mt-6 grid gap-4 lg:grid-cols-2">
+          {verticals.map((vertical) => (
+            <Card
+              key={vertical.slug}
+              className="overflow-hidden border-border/70"
+            >
+              <div className="aspect-[16/9] overflow-hidden bg-muted/30">
+                <img
+                  src={vertical.image}
+                  alt={localize(vertical.label, language)}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <CardHeader>
+                <CardTitle className="text-lg">
+                  {localize(vertical.label, language)}
+                </CardTitle>
+                <CardDescription className="leading-7">
+                  {localize(vertical.summary, language)}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <a
+                  href={pathForState({
+                    kind: "catalog",
+                    language,
+                    verticalSlug: vertical.slug,
+                  })}
+                  className={buttonVariants({ variant: "outline" })}
+                >
+                  {localize(siteCopy.catalogSeeMoreCta, language)}
+                </a>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       </section>
 
