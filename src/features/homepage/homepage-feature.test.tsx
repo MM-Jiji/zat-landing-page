@@ -9,41 +9,63 @@ function renderHomepage(language: Language = "en") {
 }
 
 describe("HomePageFeature", () => {
-  it("opens with the bridge-between-markets detail block before the hero content", () => {
+  it("opens with the Home hero before the about block", () => {
     const html = renderHomepage()
 
+    expect(html).toContain("Modern sourcing from Turkey")
     expect(html).toContain("A bridge between markets")
-    expect(html).toContain(
-      "ZAT.SOURCING supports businesses seeking products and reliable supplier connections in Turkey and across international markets."
-    )
-    expect(html.indexOf("A bridge between markets")).toBeGreaterThanOrEqual(0)
-    expect(html.indexOf("A bridge between markets")).toBeLessThan(
-      html.indexOf("Modern sourcing from Turkey")
+    expect(html.indexOf("Modern sourcing from Turkey")).toBeGreaterThanOrEqual(0)
+    expect(html.indexOf("Modern sourcing from Turkey")).toBeLessThan(
+      html.indexOf("A bridge between markets")
     )
   })
 
   it("exposes stable anchors for the in-page navigation destinations", () => {
     const html = renderHomepage()
 
+    expect(html).toContain('id="home"')
     expect(html).toContain('id="about"')
     expect(html).toContain('id="services"')
     expect(html).toContain('id="process"')
     expect(html).toContain('id="contact"')
   })
 
-  it("renders the sections in navbar order: intro, services, process, catalog, contact", () => {
+  it("renders the sections in navbar order: home, about, services, process, contact", () => {
     const html = renderHomepage()
 
     const positions = [
-      html.indexOf("A bridge between markets"),
-      html.indexOf("Six service pillars"),
-      html.indexOf("Export process in five steps"),
-      html.indexOf("Catalog by vertical"),
-      html.indexOf("Talk to ZAT.SOURCING"),
+      html.indexOf('id="home"'),
+      html.indexOf('id="about"'),
+      html.indexOf('id="services"'),
+      html.indexOf('id="process"'),
+      html.indexOf('id="contact"'),
     ]
 
     expect(positions.every((position) => position >= 0)).toBe(true)
     const sorted = [...positions].sort((a, b) => a - b)
     expect(positions).toEqual(sorted)
+  })
+
+  it("keeps the catalog-by-vertical block off the homepage", () => {
+    const html = renderHomepage()
+
+    expect(html).not.toContain("Catalog by vertical")
+    expect(html).not.toContain("Choose a vertical to start")
+  })
+
+  it("uses the hero headline as the page's single h1 and the about headline as h2", () => {
+    const html = renderHomepage()
+
+    expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
+    expect(html).toMatch(/<h1[^>]*>Modern sourcing from Turkey/)
+    expect(html).toMatch(/<h2[^>]*>A bridge between markets/)
+  })
+
+  it("gives the Home zone a distinguishing landing treatment the about block does not share", () => {
+    const html = renderHomepage()
+
+    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*bg-muted\/40[^"]*"/)
+    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*border-b[^"]*"/)
+    expect(html).not.toMatch(/<section id="about"[^>]*class="[^"]*bg-muted/)
   })
 })
