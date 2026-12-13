@@ -64,8 +64,9 @@ describe("HomePageFeature", () => {
   it("gives the Home zone a distinguishing landing treatment the about block does not share", () => {
     const html = renderHomepage()
 
-    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*bg-muted\/40[^"]*"/)
+    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*bg-muted[^"]*"/)
     expect(html).toMatch(/<section id="home"[^>]*class="[^"]*border-b[^"]*"/)
+    expect(html).toMatch(/<section id="home"[^>]*class="[^"]*scroll-mt[^"]*"/)
     expect(html).not.toMatch(/<section id="about"[^>]*class="[^"]*bg-muted/)
   })
 })

@@ -60,14 +60,14 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               </a>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              {["01", "02", "03"].map((number, index) => (
-                <Card key={number} className="border-border/70 bg-muted/30">
+              {siteCopy.heroStats.map((stat, index) => (
+                <Card key={index} className="border-border/70 bg-muted/30">
                   <CardContent className="p-4">
                     <div className="text-xs font-medium tracking-[0.2em] text-primary">
-                      {number}
+                      {String(index + 1).padStart(2, "0")}
                     </div>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {localize(siteCopy.heroStats[index], language)}
+                      {localize(stat, language)}
                     </p>
                   </CardContent>
                 </Card>
