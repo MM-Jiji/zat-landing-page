@@ -110,11 +110,6 @@ export type SiteCopy = {
   processBody: LocalizedText
   servicesHeadline: LocalizedText
   servicesSectionTitle: LocalizedText
-  catalogHeadline: LocalizedText
-  catalogBody: LocalizedText
-  catalogSectionTitle: LocalizedText
-  catalogCta: LocalizedText
-  exploreCta: LocalizedText
 }
 
 export type ProcessStep = {
@@ -228,23 +223,6 @@ export const siteCopy: SiteCopy = {
     "The pillars that shape the ZAT.SOURCING offer",
     "ZAT.SOURCING teklifini şekillendiren sütunlar"
   ),
-  catalogHeadline: text(
-    "Catalog by vertical",
-    "Catalog by vertical",
-    "Dikeylere göre katalog"
-  ),
-  catalogBody: text(
-    "Start with the business line, drill into categories and collections, and open a product detail page when something fits your project.",
-    "Start with the business line, drill into categories and collections, and open a product detail page when something fits your project.",
-    "İş hattından başlayın, kategorilere ve koleksiyonlara inin ve projenize uyan bir ürün için detay sayfasını açın."
-  ),
-  catalogSectionTitle: text(
-    "Choisissez une verticale pour commencer",
-    "Choose a vertical to start",
-    "Başlamak için bir dikey seçin"
-  ),
-  catalogCta: text("Voir le catalogue", "View catalog", "Kataloğu gör"),
-  exploreCta: text("Explorer", "Explore", "İncele"),
 }
 
 export const verticals: CatalogVertical[] = [
