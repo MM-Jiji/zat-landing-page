@@ -148,7 +148,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               key={vertical.slug}
               className="overflow-hidden border-border/70"
             >
-              <div className="aspect-[16/9] overflow-hidden bg-muted/30">
+              <div className="aspect-video overflow-hidden bg-muted/30">
                 <img
                   src={vertical.image}
                   alt={localize(vertical.label, language)}
