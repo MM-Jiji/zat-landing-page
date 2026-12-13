@@ -25,17 +25,19 @@ describe("HomePageFeature", () => {
 
     expect(html).toContain('id="home"')
     expect(html).toContain('id="about"')
+    expect(html).toContain('id="catalog"')
     expect(html).toContain('id="services"')
     expect(html).toContain('id="process"')
     expect(html).toContain('id="contact"')
   })
 
-  it("renders the sections in navbar order: home, about, services, process, contact", () => {
+  it("renders the sections in navbar order: home, about, catalog, services, process, contact", () => {
     const html = renderHomepage()
 
     const positions = [
       html.indexOf('id="home"'),
       html.indexOf('id="about"'),
+      html.indexOf('id="catalog"'),
       html.indexOf('id="services"'),
       html.indexOf('id="process"'),
       html.indexOf('id="contact"'),
@@ -46,11 +48,14 @@ describe("HomePageFeature", () => {
     expect(positions).toEqual(sorted)
   })
 
-  it("keeps the catalog-by-vertical block off the homepage", () => {
+  it("previews both verticals in the catalog section with see-more links to their canonical catalog routes", () => {
     const html = renderHomepage()
 
-    expect(html).not.toContain("Catalog by vertical")
-    expect(html).not.toContain("Choose a vertical to start")
+    expect(html).toContain('id="catalog"')
+    expect(html).toContain("Building &amp; Interior Materials")
+    expect(html).toContain("Vehicles")
+    expect(html).toContain('href="/catalog/construction"')
+    expect(html).toContain('href="/catalog/vehicles"')
   })
 
   it("uses the hero headline as the page's single h1 and the about headline as h2", () => {

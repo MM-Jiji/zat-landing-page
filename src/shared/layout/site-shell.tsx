@@ -10,7 +10,6 @@ export type SiteShellProps = {
   language: Language
   onLanguageChange: (language: Language) => void
   homeHref: string
-  catalogHref: string
   contactHref: string
   children: ReactNode
 }
@@ -19,7 +18,6 @@ export function SiteShell({
   language,
   onLanguageChange,
   homeHref,
-  catalogHref,
   contactHref,
   children,
 }: SiteShellProps) {
@@ -44,28 +42,49 @@ export function SiteShell({
           </a>
 
           <nav className="hidden items-center gap-2 md:flex">
-            <a href={homeHref} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a
+              href={homeHref}
+              className={buttonVariants({ variant: "ghost", size: "sm" })}
+            >
               Home
             </a>
-            <a href={`${homeHref}#about`} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a
+              href={`${homeHref}#about`}
+              className={buttonVariants({ variant: "ghost", size: "sm" })}
+            >
               About
             </a>
-            <a href={catalogHref} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a
+              href={`${homeHref}#catalog`}
+              className={buttonVariants({ variant: "ghost", size: "sm" })}
+            >
               Catalog
             </a>
-            <a href={`${homeHref}#services`} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a
+              href={`${homeHref}#services`}
+              className={buttonVariants({ variant: "ghost", size: "sm" })}
+            >
               Services
             </a>
-            <a href={`${homeHref}#process`} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a
+              href={`${homeHref}#process`}
+              className={buttonVariants({ variant: "ghost", size: "sm" })}
+            >
               Our Process
             </a>
-            <a href={contactHref} className={buttonVariants({ variant: "ghost", size: "sm" })}>
+            <a
+              href={contactHref}
+              className={buttonVariants({ variant: "ghost", size: "sm" })}
+            >
               Contact
             </a>
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSwitcher language={language} onLanguageChange={onLanguageChange} />
+            <LanguageSwitcher
+              language={language}
+              onLanguageChange={onLanguageChange}
+            />
           </div>
         </div>
       </header>
@@ -76,12 +95,18 @@ export function SiteShell({
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <img src="/assets/monogram-zat.svg" alt="ZAT.SOURCING" className="h-11 w-9 object-contain" />
+              <img
+                src="/assets/monogram-zat.svg"
+                alt="ZAT.SOURCING"
+                className="h-11 w-9 object-contain"
+              />
               <div>
                 <div className="text-base font-semibold tracking-[0.18em] text-primary">
                   {siteCopy.brandName.en}
                 </div>
-                <p className="text-sm font-medium text-muted-foreground">{siteCopy.slogan.en}</p>
+                <p className="text-sm font-medium text-muted-foreground">
+                  {siteCopy.slogan.en}
+                </p>
               </div>
             </div>
             <p className="max-w-xl text-sm leading-7 text-muted-foreground">
@@ -108,7 +133,10 @@ export function SiteShell({
                   <a
                     key={social.href}
                     href={social.href}
-                    className={buttonVariants({ variant: "outline", size: "sm" })}
+                    className={buttonVariants({
+                      variant: "outline",
+                      size: "sm",
+                    })}
                   >
                     {social.label.en}
                   </a>
@@ -120,7 +148,8 @@ export function SiteShell({
         <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
           <Separator className="mb-6" />
           <p className="text-xs text-muted-foreground">
-            ZAT.SOURCING — public showcase with no public pricing or admin area in V1.
+            ZAT.SOURCING — public showcase with no public pricing or admin area
+            in V1.
           </p>
         </div>
       </footer>

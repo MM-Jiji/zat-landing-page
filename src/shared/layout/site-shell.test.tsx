@@ -10,7 +10,6 @@ describe("SiteShell", () => {
         language="en"
         onLanguageChange={() => {}}
         homeHref="/"
-        catalogHref="/catalog"
         contactHref="/#contact"
       >
         <div>Public content</div>
@@ -41,7 +40,6 @@ describe("SiteShell", () => {
         language="en"
         onLanguageChange={() => {}}
         homeHref="/"
-        catalogHref="/catalog"
         contactHref="/#contact"
       >
         <div>Public content</div>
@@ -49,9 +47,9 @@ describe("SiteShell", () => {
     )
 
     expect(html).toMatch(/href="\/#about"[^>]*>About</)
+    expect(html).toMatch(/href="\/#catalog"[^>]*>Catalog</)
     expect(html).toMatch(/href="\/#services"[^>]*>Services</)
     expect(html).toMatch(/href="\/#process"[^>]*>Our Process</)
-    expect(html).toMatch(/href="\/catalog"[^>]*>Catalog</)
     expect(html).toMatch(/href="\/#contact"[^>]*>Contact</)
   })
 })
