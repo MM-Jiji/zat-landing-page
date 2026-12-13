@@ -20,7 +20,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
 
   return (
     <div className="space-y-20 pb-20">
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+      <section id="home" className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
         <div className="flex flex-col justify-center gap-6">
           <Badge variant="secondary" className="w-fit px-4 py-1 text-xs uppercase tracking-[0.28em]">
             {localize(siteCopy.heroEyebrow, language)}
