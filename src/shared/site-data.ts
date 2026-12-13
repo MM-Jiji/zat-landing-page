@@ -99,6 +99,8 @@ export type SiteCopy = {
   heroBody: LocalizedText
   heroPrimaryCta: LocalizedText
   heroSecondaryCta: LocalizedText
+  bridgeHeadline: LocalizedText
+  bridgeBody: LocalizedText
   contactHeadline: LocalizedText
   contactBody: LocalizedText
   processHeadline: LocalizedText
@@ -159,6 +161,16 @@ export const siteCopy: SiteCopy = {
   ),
   heroPrimaryCta: text("Explore the catalog", "Explore the catalog", "Kataloğu keşfet"),
   heroSecondaryCta: text("Contact us", "Contact us", "Bize ulaşın"),
+  bridgeHeadline: text(
+    "Un pont entre les marchés",
+    "A bridge between markets",
+    "Pazarlar arasında bir köprü"
+  ),
+  bridgeBody: text(
+    "ZAT.SOURCING accompagne les entreprises à la recherche de produits et de connexions fiables avec des fournisseurs en Turquie et sur les marchés internationaux. Nous coordonnons le sourcing, la communication commerciale et les processus d'export selon les exigences de chaque client.",
+    "ZAT.SOURCING supports businesses seeking products and reliable supplier connections in Turkey and across international markets. We coordinate sourcing, commercial communication and export processes according to each client's requirements.",
+    "ZAT.SOURCING, Türkiye'de ve uluslararası pazarlarda ürün ve güvenilir tedarikçi bağlantıları arayan işletmeleri destekler. Tedarik, ticari iletişim ve ihracat süreçlerini her müşterinin gereksinimlerine göre koordine eder."
+  ),
   contactHeadline: text(
     "Talk to ZAT.SOURCING",
     "Talk to ZAT.SOURCING",
