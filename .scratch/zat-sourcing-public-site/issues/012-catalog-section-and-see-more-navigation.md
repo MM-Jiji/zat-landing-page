@@ -1,12 +1,12 @@
 ---
 title: Route the Catalog nav item to a homepage catalog section with see-more links
 labels:
-  - ready-for-agent
+  - done
 ---
 
 # Route the Catalog nav item to a homepage catalog section with see-more links
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Problem Statement
 
