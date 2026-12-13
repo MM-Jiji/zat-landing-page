@@ -1,7 +1,8 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
-import { type Language } from "@/shared/site-data"
+import { localize, verticals, type Language } from "@/shared/site-data"
+import { pathForState } from "@/shared/navigation"
 import { HomePageFeature } from "./homepage-feature"
 
 function renderHomepage(language: Language = "en") {
@@ -54,8 +55,16 @@ describe("HomePageFeature", () => {
     expect(html).toContain('id="catalog"')
     expect(html).toContain("Building &amp; Interior Materials")
     expect(html).toContain("Vehicles")
-    expect(html).toContain('href="/catalog/construction"')
-    expect(html).toContain('href="/catalog/vehicles"')
+    for (const vertical of verticals) {
+      const seeMoreHref = pathForState({
+        kind: "catalog",
+        language: "en",
+        verticalSlug: vertical.slug,
+      })
+      expect(html).toContain(`href="${seeMoreHref}"`)
+      expect(html).toContain(vertical.image)
+      expect(html).toContain(localize(vertical.summary, "en"))
+    }
   })
 
   it("uses the hero headline as the page's single h1 and the about headline as h2", () => {
