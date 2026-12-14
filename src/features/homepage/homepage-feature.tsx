@@ -5,8 +5,10 @@ import {
   servicePillars,
   siteCopy,
   text,
+  verticals,
   type Language,
   type LocalizedText,
+  type VerticalSlug,
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
@@ -15,11 +17,10 @@ type HomePageFeatureProps = {
   language: Language
 }
 
-type CatalogPreviewCard = {
+type CatalogPreviewCopy = {
   label: LocalizedText
   summary: LocalizedText
   image: string
-  verticalSlug: "construction" | "vehicles"
 }
 
 const catalogSectionCopy = {
@@ -41,8 +42,8 @@ const catalogSectionCopy = {
   seeMore: text("See more", "Voir plus", "Daha fazlası"),
 }
 
-const catalogPreviewCards: CatalogPreviewCard[] = [
-  {
+const catalogPreviewCopy: Record<VerticalSlug, CatalogPreviewCopy> = {
+  construction: {
     label: text(
       "Building & Interior Materials",
       "Building & Interior Materials",
@@ -54,9 +55,8 @@ const catalogPreviewCards: CatalogPreviewCard[] = [
       "Fayanslar, kapılar, banyo armatürleri, aynalar, alüminyum sistemler ve mimari kaplamalar."
     ),
     image: "/assets/img3.webp",
-    verticalSlug: "construction",
   },
-  {
+  vehicles: {
     label: text("Vehicles", "Vehicles", "Araçlar"),
     summary: text(
       "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
@@ -64,9 +64,8 @@ const catalogPreviewCards: CatalogPreviewCard[] = [
       "Türkiye pazarından temin edilen binek otomobiller, SUV'lar, van'ler, pickup'lar ve ticari araçlar."
     ),
     image: "/assets/img4.webp",
-    verticalSlug: "vehicles",
   },
-]
+}
 
 export function HomePageFeature({ language }: HomePageFeatureProps) {
   return (
@@ -191,53 +190,57 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
-            {catalogPreviewCards.map((card, index) => (
-              <article
-                key={card.verticalSlug}
-                className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
-              >
-                <img
-                  src={card.image}
-                  alt={localize(card.label, language)}
-                  loading="lazy"
-                  fetchPriority="low"
-                  decoding="async"
-                  className="aspect-4/3 w-full object-cover"
-                />
-                <div className="grid gap-5 p-6 sm:p-7">
-                  <div className="space-y-3">
-                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <h3 className="font-heading text-2xl leading-tight tracking-[-0.03em] text-foreground">
-                      {localize(card.label, language)}
-                    </h3>
-                    <p className="text-sm leading-7 text-foreground/75">
-                      {localize(card.summary, language)}
-                    </p>
+            {verticals.map((vertical, index) => {
+              const card = catalogPreviewCopy[vertical.slug]
+
+              return (
+                <article
+                  key={vertical.slug}
+                  className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
+                >
+                  <img
+                    src={card.image}
+                    alt={localize(card.label, language)}
+                    loading="lazy"
+                    fetchPriority="low"
+                    decoding="async"
+                    className="aspect-4/3 w-full object-cover"
+                  />
+                  <div className="grid gap-5 p-6 sm:p-7">
+                    <div className="space-y-3">
+                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+                        {String(index + 1).padStart(2, "0")}
+                      </p>
+                      <h3 className="font-heading text-2xl leading-tight tracking-[-0.03em] text-foreground">
+                        {localize(card.label, language)}
+                      </h3>
+                      <p className="text-sm leading-7 text-foreground/75">
+                        {localize(card.summary, language)}
+                      </p>
+                    </div>
+                    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
+                      <a
+                        href={pathForState({
+                          kind: "catalog",
+                          language,
+                          verticalSlug: vertical.slug,
+                        })}
+                        className={buttonVariants({
+                          size: "sm",
+                          className:
+                            "bg-brand-forest text-[#f4f4f2] hover:bg-[#21483f]",
+                        })}
+                      >
+                        {localize(catalogSectionCopy.seeMore, language)}
+                      </a>
+                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
+                        Public pricing hidden
+                      </p>
+                    </footer>
                   </div>
-                  <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
-                    <a
-                      href={pathForState({
-                        kind: "catalog",
-                        language,
-                        verticalSlug: card.verticalSlug,
-                      })}
-                      className={buttonVariants({
-                        size: "sm",
-                        className:
-                          "bg-brand-forest text-[#f4f4f2] hover:bg-[#21483f]",
-                      })}
-                    >
-                      {localize(catalogSectionCopy.seeMore, language)}
-                    </a>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
-                      Public pricing hidden
-                    </p>
-                  </footer>
-                </div>
-              </article>
-            ))}
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
