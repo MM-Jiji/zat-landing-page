@@ -164,7 +164,7 @@ export function SiteShell({
             />
             <div className="leading-tight">
               <div className="font-heading text-lg tracking-[0.18em] text-foreground">
-                <span className="text-primary">ZAT.</span>SOURCING
+                ZAT<span className="text-primary">.</span>SOURCING
               </div>
               <div className="text-xs uppercase tracking-[0.24em] text-foreground/70">
                 {siteCopy.slogan.en}
@@ -229,7 +229,7 @@ export function SiteShell({
               />
               <div>
                 <div className="font-heading text-lg tracking-[0.18em] text-brand-offwhite">
-                  <span className="text-primary">ZAT.</span>SOURCING
+                  ZAT<span className="text-primary">.</span>SOURCING
                 </div>
                 <p className="text-xs uppercase tracking-[0.24em] text-brand-offwhite/72">
                   {localize(siteCopy.slogan, language)}
@@ -244,7 +244,7 @@ export function SiteShell({
         <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
           <Separator className="mb-6 bg-brand-gold" />
           <p className="text-xs text-brand-offwhite/72">
-            ©{currentYear} ZAT.SOURCING · Turkey Africa Business Bridge
+            ©{currentYear} ZAT.SOURCING. All rights reserved.
           </p>
         </div>
       </footer>
