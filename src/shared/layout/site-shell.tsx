@@ -9,9 +9,8 @@ import {
   SheetContent,
 } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
-import { ContactButtons } from "./contact-buttons"
 import { LanguageSwitcher } from "./language-switcher"
-import { contact, localize, siteCopy, socialLinks, type Language } from "../site-data"
+import {  localize, siteCopy, type Language } from "../site-data"
 
 export type SiteShellProps = {
   language: Language
