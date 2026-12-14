@@ -4,8 +4,9 @@ import {
   processSteps,
   servicePillars,
   siteCopy,
+  text,
   type Language,
-  verticals,
+  type LocalizedText,
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
@@ -13,6 +14,59 @@ import { pathForState } from "@/shared/navigation"
 type HomePageFeatureProps = {
   language: Language
 }
+
+type CatalogPreviewCard = {
+  label: LocalizedText
+  summary: LocalizedText
+  image: string
+  verticalSlug: "construction" | "vehicles"
+}
+
+const catalogSectionCopy = {
+  eyebrow: text(
+    "TWO COMMERCIAL VERTICALS",
+    "DEUX VERTICALES COMMERCIALES",
+    "İKİ TİCARİ DİKEY"
+  ),
+  title: text(
+    "A preview of the ZAT.SOURCING catalog",
+    "Aperçu du catalogue ZAT.SOURCING",
+    "ZAT.SOURCING kataloğuna bir önizleme"
+  ),
+  body: text(
+    "The site presents both commercial verticals and routes visitors toward qualified contact.",
+    "Le site présente les deux verticales commerciales et oriente les visiteurs vers un contact qualifié.",
+    "Site, her iki ticari dikeyi de sunar ve ziyaretçileri nitelikli iletişime yönlendirir."
+  ),
+  seeMore: text("See more", "Voir plus", "Daha fazlası"),
+}
+
+const catalogPreviewCards: CatalogPreviewCard[] = [
+  {
+    label: text(
+      "Building & Interior Materials",
+      "Building & Interior Materials",
+      "İnşaat ve İç Mekan Malzemeleri"
+    ),
+    summary: text(
+      "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes.",
+      "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes.",
+      "Fayanslar, kapılar, banyo armatürleri, aynalar, alüminyum sistemler ve mimari kaplamalar."
+    ),
+    image: "/assets/img3.webp",
+    verticalSlug: "construction",
+  },
+  {
+    label: text("Vehicles", "Vehicles", "Araçlar"),
+    summary: text(
+      "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
+      "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
+      "Türkiye pazarından temin edilen binek otomobiller, SUV'lar, van'ler, pickup'lar ve ticari araçlar."
+    ),
+    image: "/assets/img4.webp",
+    verticalSlug: "vehicles",
+  },
+]
 
 export function HomePageFeature({ language }: HomePageFeatureProps) {
   return (
@@ -125,26 +179,26 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
           <div className="flex flex-col gap-4 border-b-[3px] border-brand-gold pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-                {localize(siteCopy.catalogHeadline, language)}
+                {localize(catalogSectionCopy.eyebrow, language)}
               </p>
               <h2 className="font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
-                {localize(siteCopy.catalogSectionTitle, language)}
+                {localize(catalogSectionCopy.title, language)}
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-7 text-foreground/72">
-              {localize(siteCopy.showcaseBody, language)}
+              {localize(catalogSectionCopy.body, language)}
             </p>
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
-            {verticals.map((vertical, index) => (
+            {catalogPreviewCards.map((card, index) => (
               <article
-                key={vertical.slug}
+                key={card.verticalSlug}
                 className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
               >
                 <img
-                  src={vertical.image}
-                  alt={localize(vertical.label, language)}
+                  src={card.image}
+                  alt={localize(card.label, language)}
                   loading="lazy"
                   fetchPriority="low"
                   decoding="async"
@@ -156,10 +210,10 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                       {String(index + 1).padStart(2, "0")}
                     </p>
                     <h3 className="font-heading text-2xl leading-tight tracking-[-0.03em] text-foreground">
-                      {localize(vertical.label, language)}
+                      {localize(card.label, language)}
                     </h3>
                     <p className="text-sm leading-7 text-foreground/75">
-                      {localize(vertical.summary, language)}
+                      {localize(card.summary, language)}
                     </p>
                   </div>
                   <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
@@ -167,7 +221,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                       href={pathForState({
                         kind: "catalog",
                         language,
-                        verticalSlug: vertical.slug,
+                        verticalSlug: card.verticalSlug,
                       })}
                       className={buttonVariants({
                         size: "sm",
@@ -175,7 +229,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                           "bg-brand-forest text-[#f4f4f2] hover:bg-[#21483f]",
                       })}
                     >
-                      {localize(siteCopy.catalogSeeMoreCta, language)}
+                      {localize(catalogSectionCopy.seeMore, language)}
                     </a>
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
                       Public pricing hidden
