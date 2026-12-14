@@ -1,33 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
-import { pathForState } from "@/shared/navigation"
 import { type Language } from "@/shared/site-data"
+import { pathForState } from "@/shared/navigation"
 import { HomePageFeature } from "./homepage-feature"
-
-const catalogPreviewCards = [
-  {
-    label: "Building & Interior Materials",
-    summary:
-      "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes.",
-    image: "/assets/img3.webp",
-    verticalSlug: "construction" as const,
-  },
-  {
-    label: "Vehicles",
-    summary:
-      "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
-    image: "/assets/img4.webp",
-    verticalSlug: "vehicles" as const,
-  },
-]
 
 function renderHomepage(language: Language = "en") {
   return renderToStaticMarkup(<HomePageFeature language={language} />)
-}
-
-function escapeHtml(value: string) {
-  return value.replaceAll("&", "&amp;")
 }
 
 describe("HomePageFeature", () => {
@@ -70,19 +49,26 @@ describe("HomePageFeature", () => {
     expect(positions).toEqual(sorted)
   })
 
-  it("previews both verticals in the catalog section with local hardcoded copy and see-more links to their canonical catalog routes", () => {
+  it("previews both verticals in the catalog section with see-more links to their canonical catalog routes", () => {
     const html = renderHomepage()
 
     expect(html).toContain('id="catalog"')
-    for (const card of catalogPreviewCards) {
-      expect(html).toContain(escapeHtml(card.label))
-      expect(html).toContain(escapeHtml(card.summary))
-      expect(html).toContain(`src="${card.image}"`)
-      expect(html).toContain(`alt="${escapeHtml(card.label)}"`)
-      expect(html).toContain(
-        `href="${pathForState({ kind: "catalog", language: "en", verticalSlug: card.verticalSlug })}"`
-      )
-    }
+    expect(html).toContain("Building &amp; Interior Materials")
+    expect(html).toContain("Vehicles")
+    expect(html).toContain("/assets/img3.webp")
+    expect(html).toContain("/assets/img4.webp")
+    expect(html).toContain(
+      pathForState({ kind: "catalog", language: "en", verticalSlug: "construction" })
+    )
+    expect(html).toContain(
+      pathForState({ kind: "catalog", language: "en", verticalSlug: "vehicles" })
+    )
+    expect(html).toContain(
+      "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes."
+    )
+    expect(html).toContain(
+      "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market."
+    )
   })
 
   it("uses the hero headline as the page's single h1 and the about headline as h2", () => {

@@ -5,10 +5,7 @@ import {
   servicePillars,
   siteCopy,
   text,
-  verticals,
   type Language,
-  type LocalizedText,
-  type VerticalSlug,
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
@@ -17,33 +14,19 @@ type HomePageFeatureProps = {
   language: Language
 }
 
-type CatalogPreviewCopy = {
-  label: LocalizedText
-  summary: LocalizedText
-  image: string
-}
-
 const catalogSectionCopy = {
-  eyebrow: text(
-    "TWO COMMERCIAL VERTICALS",
-    "DEUX VERTICALES COMMERCIALES",
-    "İKİ TİCARİ DİKEY"
-  ),
-  title: text(
-    "A preview of the ZAT.SOURCING catalog",
-    "Aperçu du catalogue ZAT.SOURCING",
-    "ZAT.SOURCING kataloğuna bir önizleme"
-  ),
-  body: text(
-    "The site presents both commercial verticals and routes visitors toward qualified contact.",
-    "Le site présente les deux verticales commerciales et oriente les visiteurs vers un contact qualifié.",
-    "Site, her iki ticari dikeyi de sunar ve ziyaretçileri nitelikli iletişime yönlendirir."
-  ),
   seeMore: text("See more", "Voir plus", "Daha fazlası"),
+  pricingNote: text(
+    "Public pricing hidden",
+    "Prix publics masqués",
+    "Halka açık fiyat yok"
+  ),
 }
 
-const catalogPreviewCopy: Record<VerticalSlug, CatalogPreviewCopy> = {
-  construction: {
+const catalogPreviewCards = [
+  {
+    slug: "construction",
+    image: "/assets/img3.webp",
     label: text(
       "Building & Interior Materials",
       "Building & Interior Materials",
@@ -54,18 +37,18 @@ const catalogPreviewCopy: Record<VerticalSlug, CatalogPreviewCopy> = {
       "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes.",
       "Fayanslar, kapılar, banyo armatürleri, aynalar, alüminyum sistemler ve mimari kaplamalar."
     ),
-    image: "/assets/img3.webp",
   },
-  vehicles: {
+  {
+    slug: "vehicles",
+    image: "/assets/img4.webp",
     label: text("Vehicles", "Vehicles", "Araçlar"),
     summary: text(
       "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
       "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
       "Türkiye pazarından temin edilen binek otomobiller, SUV'lar, van'ler, pickup'lar ve ticari araçlar."
     ),
-    image: "/assets/img4.webp",
   },
-}
+] as const
 
 export function HomePageFeature({ language }: HomePageFeatureProps) {
   return (
@@ -85,7 +68,6 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
             decoding="async"
             className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
           />
-          {/* <div className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgba(8,22,18,0.92)_0%,rgba(18,53,44,0.78)_42%,rgba(18,53,44,0.62)_100%)]" /> */}
           <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(196,162,101,0.22),transparent_36%),radial-gradient(circle_at_right_center,rgba(244,244,242,0.08),transparent_32%)]" />
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:min-h-176 lg:px-8 lg:py-24 xl:min-h-192">
             <div className="flex max-w-3xl flex-col justify-end gap-6 rounded-[2rem] border border-brand-gold/30 bg-[rgba(18,53,44,0.56)] p-6 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.7)] backdrop-blur-[2px] sm:p-8 lg:mt-auto lg:max-w-2xl lg:p-10">
@@ -178,69 +160,65 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
           <div className="flex flex-col gap-4 border-b-[3px] border-brand-gold pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-                {localize(catalogSectionCopy.eyebrow, language)}
+                {localize(siteCopy.catalogHeadline, language)}
               </p>
               <h2 className="font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
-                {localize(catalogSectionCopy.title, language)}
+                {localize(siteCopy.catalogSectionTitle, language)}
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-7 text-foreground/72">
-              {localize(catalogSectionCopy.body, language)}
+              {localize(siteCopy.showcaseBody, language)}
             </p>
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
-            {verticals.map((vertical, index) => {
-              const card = catalogPreviewCopy[vertical.slug]
-
-              return (
-                <article
-                  key={vertical.slug}
-                  className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
-                >
-                  <img
-                    src={card.image}
-                    alt={localize(card.label, language)}
-                    loading="lazy"
-                    fetchPriority="low"
-                    decoding="async"
-                    className="aspect-4/3 w-full object-cover"
-                  />
-                  <div className="grid gap-5 p-6 sm:p-7">
-                    <div className="space-y-3">
-                      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                        {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h3 className="font-heading text-2xl leading-tight tracking-[-0.03em] text-foreground">
-                        {localize(card.label, language)}
-                      </h3>
-                      <p className="text-sm leading-7 text-foreground/75">
-                        {localize(card.summary, language)}
-                      </p>
-                    </div>
-                    <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
-                      <a
-                        href={pathForState({
-                          kind: "catalog",
-                          language,
-                          verticalSlug: vertical.slug,
-                        })}
-                        className={buttonVariants({
-                          size: "sm",
-                          className:
-                            "bg-brand-forest text-[#f4f4f2] hover:bg-[#21483f]",
-                        })}
-                      >
-                        {localize(catalogSectionCopy.seeMore, language)}
-                      </a>
-                      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
-                        Public pricing hidden
-                      </p>
-                    </footer>
+            {catalogPreviewCards.map((card, index) => (
+              <article
+                key={card.slug}
+                className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
+              >
+                <img
+                  src={card.image}
+                  alt={localize(card.label, language)}
+                  loading="lazy"
+                  fetchPriority="low"
+                  decoding="async"
+                  className="aspect-4/3 w-full object-cover"
+                />
+                <div className="grid gap-5 p-6 sm:p-7">
+                  <div className="space-y-3">
+                    <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-heading text-2xl leading-tight tracking-[-0.03em] text-foreground">
+                      {localize(card.label, language)}
+                    </h3>
+                    <p className="text-sm leading-7 text-foreground/75">
+                      {localize(card.summary, language)}
+                    </p>
                   </div>
-                </article>
-              )
-            })}
+                  <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
+                    <a
+                      href={pathForState({
+                        kind: "catalog",
+                        language,
+                        verticalSlug: card.slug,
+                      })}
+                      className={buttonVariants({
+                        size: "sm",
+                        className:
+                          "bg-brand-forest text-[#f4f4f2] hover:bg-[#21483f]",
+                      })}
+                    >
+                      {localize(catalogSectionCopy.seeMore, language)}
+                    </a>
+                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
+                      {localize(catalogSectionCopy.pricingNote, language)}
+                    </p>
+                  </footer>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
