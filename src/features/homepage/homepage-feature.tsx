@@ -15,7 +15,7 @@ type HomePageFeatureProps = {
 }
 
 const catalogSectionCopy = {
-  seeMore: text("Voir plus", "See more", "Daha fazla"),
+  seeMore: siteCopy.catalogSeeMoreCta,
   pricingNote: text(
     "Prix publics masqués",
     "Public pricing hidden",
