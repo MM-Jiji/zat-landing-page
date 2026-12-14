@@ -6,7 +6,7 @@ labels:
 
 # Hardcode the homepage catalog cards with direct assets and local copy
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Problem Statement
 
