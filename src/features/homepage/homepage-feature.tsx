@@ -15,10 +15,10 @@ type HomePageFeatureProps = {
 }
 
 const catalogSectionCopy = {
-  seeMore: text("See more", "Voir plus", "Daha fazlası"),
+  seeMore: text("Voir plus", "See more", "Daha fazla"),
   pricingNote: text(
-    "Public pricing hidden",
     "Prix publics masqués",
+    "Public pricing hidden",
     "Halka açık fiyat yok"
   ),
 }
