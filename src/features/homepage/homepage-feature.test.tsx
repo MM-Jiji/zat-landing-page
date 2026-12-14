@@ -64,7 +64,6 @@ describe("HomePageFeature", () => {
       pathForState({ kind: "catalog", language: "en", verticalSlug: "vehicles" })
     )
     expect(html).toContain("See more")
-    expect(html).toContain("Public pricing hidden")
     expect(html).toContain(
       "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes."
     )

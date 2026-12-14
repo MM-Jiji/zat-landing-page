@@ -320,8 +320,8 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               <p className="max-w-2xl text-lg leading-8 text-[#f4f4f2]/82">
                 {localize(siteCopy.contactBody, language)}
               </p>
+              <ContactButtons language={language} />
             </div>
-            <ContactButtons language={language} className="lg:justify-end" />
           </div>
         </div>
       </section>
