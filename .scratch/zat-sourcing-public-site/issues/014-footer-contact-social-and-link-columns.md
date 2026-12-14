@@ -6,7 +6,7 @@ labels:
 
 # Footer contact details, social icons, and link columns
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Problem Statement
 
