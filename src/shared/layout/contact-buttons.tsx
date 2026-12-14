@@ -26,12 +26,10 @@ export function ContactButtons({ language, product, className }: ContactButtonsP
       </a>
       <a
         href={buildMailtoHref(language, product)}
-        className={buttonVariants({
-          variant: "outline",
-          size: "lg",
-          className:
-            "border-brand-gold/55 bg-transparent text-brand-offwhite hover:bg-brand-gold/12 hover:text-brand-offwhite",
-        })}
+        className={cn(
+          buttonVariants({ variant: "outline", size: "lg" }),
+          "border-brand-gold bg-transparent text-brand-offwhite hover:bg-brand-gold/12 hover:text-brand-offwhite"
+        )}
       >
         {emailLabel}
       </a>

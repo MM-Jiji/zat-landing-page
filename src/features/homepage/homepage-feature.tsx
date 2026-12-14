@@ -60,7 +60,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         <div className="relative isolate overflow-hidden bg-brand-forest">
           <img
             src="/assets/hero.webp"
-            alt=""
+            alt="Hero Image"
             width="872"
             height="873"
             fetchPriority="high"
@@ -321,6 +321,17 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                 {localize(siteCopy.contactBody, language)}
               </p>
               <ContactButtons language={language} />
+            </div>
+            <div className="overflow-hidden rounded-[1.5rem] border border-brand-gold/40 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)]">
+              <img
+                src="/assets/img1.webp"
+                alt="Contact Image"
+                width="872"
+                height="873"
+                loading="lazy"
+                decoding="async"
+                className="h-full max-h-80 w-full object-cover object-center lg:h-80 lg:w-72"
+              />
             </div>
           </div>
         </div>
