@@ -58,4 +58,79 @@ describe("SiteShell", () => {
     expect(html).toMatch(/href="\/#process"[^>]*>Our Process</)
     expect(html).toMatch(/href="\/#contact"[^>]*>Contact</)
   })
+
+  it("renders the footer contact details with placeholder values", () => {
+    const html = renderToStaticMarkup(
+      <SiteShell
+        language="en"
+        onLanguageChange={() => {}}
+        homeHref="/"
+        contactHref="/#contact"
+      >
+        <div>Public content</div>
+      </SiteShell>
+    )
+
+    expect(html).toContain("123 Placeholder Street, Şişli, 34394 Istanbul, Türkiye")
+    expect(html).toContain("info@zatsourcing.example.com")
+    expect(html).toContain("+90 555 000 00 00")
+  })
+
+  it("renders footer social links for Instagram and TikTok", () => {
+    const html = renderToStaticMarkup(
+      <SiteShell
+        language="en"
+        onLanguageChange={() => {}}
+        homeHref="/"
+        contactHref="/#contact"
+      >
+        <div>Public content</div>
+      </SiteShell>
+    )
+
+    expect(html).toMatch(/href="https:\/\/instagram\.com\/zat\.sourcing"[^>]*aria-label="Instagram"|aria-label="Instagram"[^>]*href="https:\/\/instagram\.com\/zat\.sourcing"/)
+    expect(html).toMatch(/href="https:\/\/tiktok\.com\/@zat\.sourcing"[^>]*aria-label="TikTok"|aria-label="TikTok"[^>]*href="https:\/\/tiktok\.com\/@zat\.sourcing"/)
+  })
+
+  it("renders a quick links column mirroring the navbar destinations", () => {
+    const html = renderToStaticMarkup(
+      <SiteShell
+        language="en"
+        onLanguageChange={() => {}}
+        homeHref="/"
+        contactHref="/#contact"
+      >
+        <div>Public content</div>
+      </SiteShell>
+    )
+
+    expect(html).toContain("Quick links")
+    const footerStart = html.indexOf("<footer")
+    const footer = html.slice(footerStart)
+
+    expect(footer).toMatch(/href="\/"[^>]*>Home</)
+    expect(footer).toMatch(/href="\/#about"[^>]*>About</)
+    expect(footer).toMatch(/href="\/#catalog"[^>]*>Catalog</)
+    expect(footer).toMatch(/href="\/#services"[^>]*>Services</)
+    expect(footer).toMatch(/href="\/#process"[^>]*>Our Process</)
+    expect(footer).toMatch(/href="\/#contact"[^>]*>Contact</)
+  })
+
+  it("renders a company column with privacy policy and legal notice links", () => {
+    const html = renderToStaticMarkup(
+      <SiteShell
+        language="en"
+        onLanguageChange={() => {}}
+        homeHref="/"
+        contactHref="/#contact"
+      >
+        <div>Public content</div>
+      </SiteShell>
+    )
+
+    expect(html).toContain("Company")
+    expect(html).toContain(">Privacy Policy<")
+    expect(html).toContain(">Legal notice<")
+    expect(html).toContain("ZAT.SOURCING. All rights reserved.")
+  })
 })
