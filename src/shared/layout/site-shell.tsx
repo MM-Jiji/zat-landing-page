@@ -28,6 +28,10 @@ const primaryNavLinks = [
   { href: "process", label: "Our Process" },
 ] as const
 
+function navLinkHref(link: (typeof primaryNavLinks)[number], homeHref: string) {
+  return link.href === "home" ? homeHref : `${homeHref}#${link.href}`
+}
+
 const footerContactDetails = [
   { icon: MapPin, value: "123 Placeholder Street, Şişli, 34394 Istanbul, Türkiye" },
   { icon: Mail, value: "info@zatsourcing.example.com" },
@@ -156,7 +160,7 @@ function MobileNavigation({
               {primaryNavLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href === "home" ? homeHref : `${homeHref}#${link.href}`}
+                  href={navLinkHref(link, homeHref)}
                   className={buttonVariants({
                     variant: "ghost",
                     size: "lg",
@@ -227,7 +231,7 @@ export function SiteShell({
             {primaryNavLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href === "home" ? homeHref : `${homeHref}#${link.href}`}
+                href={navLinkHref(link, homeHref)}
                 className={buttonVariants({
                   variant: "ghost",
                   size: "sm",
@@ -305,7 +309,7 @@ export function SiteShell({
                   target="_blank"
                   rel="noreferrer noopener"
                   aria-label={social.label}
-                  className="flex size-9 items-center justify-center rounded-full border border-brand-gold/55 text-brand-offwhite transition-colors hover:bg-brand-gold/12 hover:text-brand-offwhite"
+                  className="flex size-9 items-center justify-center rounded-full border border-brand-gold/55 text-brand-offwhite transition-colors hover:bg-brand-gold/12 hover:text-brand-offwhite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                 >
                   <social.icon className="size-4" />
                 </a>
@@ -322,8 +326,8 @@ export function SiteShell({
                 {primaryNavLinks.map((link) => (
                   <li key={link.href}>
                     <a
-                      href={link.href === "home" ? homeHref : `${homeHref}#${link.href}`}
-                      className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite"
+                      href={navLinkHref(link, homeHref)}
+                      className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                     >
                       {link.label}
                     </a>
@@ -332,7 +336,7 @@ export function SiteShell({
                 <li>
                   <a
                     href={contactHref}
-                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite"
+                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                   >
                     Contact
                   </a>
@@ -348,7 +352,7 @@ export function SiteShell({
                 <li>
                   <a
                     href="#"
-                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite"
+                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                   >
                     Privacy Policy
                   </a>
@@ -356,7 +360,7 @@ export function SiteShell({
                 <li>
                   <a
                     href="#"
-                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite"
+                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                   >
                     Legal notice
                   </a>
