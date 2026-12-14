@@ -145,6 +145,7 @@ export function SiteShell({
   contactHref,
   children,
 }: SiteShellProps) {
+  const currentYear: number = new Date().getFullYear();
   return (
     <div className="min-h-svh bg-background text-foreground">
       <a
@@ -236,51 +237,15 @@ export function SiteShell({
                 </p>
               </div>
             </a>
-            <p className="max-w-xl text-sm leading-7 text-brand-offwhite/82">
-              {localize(siteCopy.contactBody, language)}
-            </p>
-            <ContactButtons language={language} />
           </div>
 
           <div className="grid gap-4 text-sm">
-            <div className="rounded-[1.5rem] border border-brand-gold/35 bg-[rgba(255,255,255,0.04)] p-6">
-              <div className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                Official contact
-              </div>
-              <div className="space-y-2 text-brand-offwhite/82">
-                <p>{contact.whatsappDisplay}</p>
-                <p>{contact.email}</p>
-                <p>{contact.location[language]}</p>
-              </div>
-            </div>
-            <div className="rounded-[1.5rem] border border-brand-gold/35 bg-[rgba(255,255,255,0.04)] p-6">
-              <div className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                Channels
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.href}
-                    href={social.href}
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "sm",
-                      className:
-                        "border-brand-gold/55 bg-transparent text-brand-offwhite hover:bg-brand-gold/12 hover:text-brand-offwhite",
-                    })}
-                  >
-                    {social.label[language]}
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
         <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
           <Separator className="mb-6 bg-brand-gold" />
           <p className="text-xs text-brand-offwhite/72">
-            ZAT.SOURCING — public showcase with no public pricing or admin area in
-            V1.
+            ©{currentYear} ZAT.SOURCING · Turkey Africa Business Bridge
           </p>
         </div>
       </footer>
