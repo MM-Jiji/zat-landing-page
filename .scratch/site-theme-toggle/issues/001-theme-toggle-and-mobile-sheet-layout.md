@@ -6,7 +6,7 @@ labels:
 
 # Theme toggle and mobile navigation sheet layout
 
-**Status:** in-progress
+**Status:** done
 
 ## Problem Statement
 
