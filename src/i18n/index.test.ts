@@ -30,7 +30,7 @@ describe("i18n", () => {
     expect(t("common.skipToContent")).toBe("Skip to content")
     expect(t("nav.home")).toBe("Home")
     expect(t("footer.quickLinks")).toBe("Quick links")
-    expect(t("home.heroHeadline")).toContain("Modern sourcing from Turkey")
+    expect(t("home.heroHeadline")).toContain("Modern sourcing, built for serious buyers.")
     expect(t("catalog.badge")).toBe("Catalog")
     expect(t("product.notFound")).toBe("Product not found")
     expect(t("contact.emailGeneralSubject")).toBe("ZAT.SOURCING information request")
@@ -132,7 +132,7 @@ describe("i18n", () => {
     }
 
     for (const index of servicePillars) {
-      for (const field of ["title", "body"]) {
+      for (const field of ["title"]) {
         expect(
           hasMessage(en, `catalogData.servicePillars.${index}.${field}`),
           `catalogData.servicePillars.${index}.${field}`

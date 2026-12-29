@@ -84,7 +84,10 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setThemeState] = React.useState<Theme>(() => {
-    const storedTheme = localStorage.getItem(storageKey)
+    const storedTheme =
+      typeof localStorage === "undefined"
+        ? null
+        : localStorage.getItem(storageKey)
     if (isTheme(storedTheme)) {
       return storedTheme
     }
