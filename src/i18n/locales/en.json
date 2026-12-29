@@ -106,6 +106,11 @@
         "label": "Vehicles",
         "summary": "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
         "intro": "A vehicle vertical built for showrooms, field contacts, and qualified export conversations."
+      },
+      "cosmetics": {
+        "label": "Cosmetics",
+        "summary": "Skincare, serums, moisturisers, and body care sourced for beauty and personal-care buyers.",
+        "intro": "A cosmetics vertical covering skincare essentials and premium personal-care products, with inquiries routed to WhatsApp or email."
       }
     },
     "categories": {
@@ -148,6 +153,10 @@
       "commercial-vehicles": {
         "label": "Commercial Vehicles",
         "summary": "Fleet-ready vehicles for transport, logistics, and commercial operations."
+      },
+      "skincare": {
+        "label": "Skincare",
+        "summary": "Cleansers, serums, moisturisers, and body care for daily routines."
       }
     },
     "collections": {
@@ -210,6 +219,14 @@
       "fleet-vehicles": {
         "label": "Fleet Vehicles",
         "summary": "Commercial vehicles suited to logistics and transport operations."
+      },
+      "face-care": {
+        "label": "Face Care",
+        "summary": "Serums, moisturisers, and daily skincare treatments."
+      },
+      "body-care": {
+        "label": "Body Care",
+        "summary": "Rich butters and treatments for daily body care."
       }
     },
     "products": {
@@ -278,6 +295,24 @@
         "excerpt": "Compact passenger vehicle with broad international appeal.",
         "description": "A passenger car positioned for buyers who want a modern model with an easy export profile.",
         "status": "On request"
+      },
+      "vitamin-c-serum-30ml": {
+        "title": "Vitamin C Serum 30 ml",
+        "excerpt": "Brightening antioxidant serum for daily facial care.",
+        "description": "A lightweight Vitamin C serum positioned for buyers who want a high-demand skincare staple with a clear export story.",
+        "status": "On request"
+      },
+      "hyaluronic-moisturiser-50ml": {
+        "title": "Hyaluronic Moisturiser 50 ml",
+        "excerpt": "Hydrating daily moisturiser for a smooth, comfortable finish.",
+        "description": "A daily moisturiser built around hyaluronic acid for hydration-focused skincare routines.",
+        "status": "On request"
+      },
+      "shea-body-butter-200ml": {
+        "title": "Shea Body Butter 200 ml",
+        "excerpt": "Rich nourishing body butter for dry-skin care.",
+        "description": "A classic body-care staple suited to buyers sourcing everyday personal-care products.",
+        "status": "On request"
       }
     },
     "attributes": {
@@ -296,7 +331,8 @@
         "brand": "Brand",
         "model": "Model",
         "year": "Year",
-        "condition": "Condition"
+        "condition": "Condition",
+        "ingredient": "Ingredient"
       },
       "values": {
         "size60x60": "60 × 60 cm",
@@ -328,7 +364,14 @@
         "crafter": "Crafter",
         "year2020": "2020",
         "corollaCross": "Corolla Cross",
-        "year2023": "2023"
+        "year2023": "2023",
+        "serum": "Serum",
+        "moisturiser": "Moisturiser",
+        "bodyButter": "Body butter",
+        "vitaminC": "Vitamin C",
+        "hyaluronicAcid": "Hyaluronic acid",
+        "sheaButter": "Shea butter",
+        "dailySkincare": "Daily skincare"
       }
     },
     "processSteps": {
