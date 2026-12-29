@@ -1,20 +1,29 @@
+import type { ReactNode } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
+import { ThemeProvider } from "@/components/theme-provider"
+
 import { SiteShell } from "./site-shell"
 
-describe("SiteShell", () => {
-  it("renders the monogram, the skip link, and a public shell with a select-style language control", () => {
-    const html = renderToStaticMarkup(
+function renderShell(children: ReactNode = <div>Public content</div>) {
+  return renderToStaticMarkup(
+    <ThemeProvider>
       <SiteShell
         language="en"
         onLanguageChange={() => {}}
         homeHref="/"
         contactHref="/#contact"
       >
-        <div>Public content</div>
+        {children}
       </SiteShell>
-    )
+    </ThemeProvider>
+  )
+}
+
+describe("SiteShell", () => {
+  it("renders the monogram, the skip link, and a public shell with a select-style language control", () => {
+    const html = renderShell()
 
     expect(html).toContain("Skip to content")
     expect(html).toContain("<select")
@@ -40,17 +49,49 @@ describe("SiteShell", () => {
     expect(html).not.toContain("İletişim")
   })
 
-  it("links the navbar items to the homepage section anchors", () => {
-    const html = renderToStaticMarkup(
-      <SiteShell
-        language="en"
-        onLanguageChange={() => {}}
-        homeHref="/"
-        contactHref="/#contact"
-      >
-        <div>Public content</div>
-      </SiteShell>
+  it("renders the theme toggle immediately after the language switcher in the desktop controls", () => {
+    const html = renderShell()
+
+    const languageLabel = html.indexOf('aria-label="Language"')
+    const themeLabel = html.indexOf('aria-label="Switch to dark theme"')
+
+    expect(languageLabel).toBeGreaterThanOrEqual(0)
+    expect(themeLabel).toBeGreaterThan(languageLabel)
+  })
+
+  it("labels the theme toggle for the resolved theme", () => {
+    const lightHtml = renderToStaticMarkup(
+      <ThemeProvider defaultTheme="light">
+        <SiteShell
+          language="en"
+          onLanguageChange={() => {}}
+          homeHref="/"
+          contactHref="/#contact"
+        >
+          <div />
+        </SiteShell>
+      </ThemeProvider>
     )
+    const darkHtml = renderToStaticMarkup(
+      <ThemeProvider defaultTheme="dark">
+        <SiteShell
+          language="en"
+          onLanguageChange={() => {}}
+          homeHref="/"
+          contactHref="/#contact"
+        >
+          <div />
+        </SiteShell>
+      </ThemeProvider>
+    )
+
+    expect(lightHtml).toContain('aria-label="Switch to dark theme"')
+    expect(darkHtml).toContain('aria-label="Switch to light theme"')
+    expect(darkHtml).not.toContain('aria-label="Switch to dark theme"')
+  })
+
+  it("links the navbar items to the homepage section anchors", () => {
+    const html = renderShell()
 
     expect(html).toMatch(/href="\/#about"[^>]*>About</)
     expect(html).toMatch(/href="\/#catalog"[^>]*>Catalog</)
@@ -60,49 +101,24 @@ describe("SiteShell", () => {
   })
 
   it("renders the footer contact details with placeholder values", () => {
-    const html = renderToStaticMarkup(
-      <SiteShell
-        language="en"
-        onLanguageChange={() => {}}
-        homeHref="/"
-        contactHref="/#contact"
-      >
-        <div>Public content</div>
-      </SiteShell>
-    )
+    const html = renderShell()
 
     expect(html).toContain("123 Placeholder Street, Şişli, 34394 Istanbul, Türkiye")
     expect(html).toContain("info@zatsourcing.example.com")
-    expect(html).toContain("+90 555 000 00 00")
+    expect(html).toContain("+90 543 143 88 76")
   })
 
   it("renders footer social links for Instagram and TikTok", () => {
-    const html = renderToStaticMarkup(
-      <SiteShell
-        language="en"
-        onLanguageChange={() => {}}
-        homeHref="/"
-        contactHref="/#contact"
-      >
-        <div>Public content</div>
-      </SiteShell>
-    )
+    const html = renderShell()
 
-    expect(html).toMatch(/href="https:\/\/instagram\.com\/zat\.sourcing"[^>]*aria-label="Instagram"|aria-label="Instagram"[^>]*href="https:\/\/instagram\.com\/zat\.sourcing"/)
-    expect(html).toMatch(/href="https:\/\/tiktok\.com\/@zat\.sourcing"[^>]*aria-label="TikTok"|aria-label="TikTok"[^>]*href="https:\/\/tiktok\.com\/@zat\.sourcing"/)
+    expect(html).toContain("https://www.instagram.com/zat.sourcing.turquie")
+    expect(html).toContain('aria-label="Instagram"')
+    expect(html).toContain("https://www.tiktok.com/@zat.sourcing")
+    expect(html).toContain('aria-label="TikTok"')
   })
 
   it("renders a quick links column mirroring the navbar destinations", () => {
-    const html = renderToStaticMarkup(
-      <SiteShell
-        language="en"
-        onLanguageChange={() => {}}
-        homeHref="/"
-        contactHref="/#contact"
-      >
-        <div>Public content</div>
-      </SiteShell>
-    )
+    const html = renderShell()
 
     expect(html).toContain("Quick links")
     const footerStart = html.indexOf("<footer")
@@ -117,16 +133,7 @@ describe("SiteShell", () => {
   })
 
   it("renders a company column with privacy policy and legal notice links", () => {
-    const html = renderToStaticMarkup(
-      <SiteShell
-        language="en"
-        onLanguageChange={() => {}}
-        homeHref="/"
-        contactHref="/#contact"
-      >
-        <div>Public content</div>
-      </SiteShell>
-    )
+    const html = renderShell()
 
     expect(html).toContain("Company")
     expect(html).toContain(">Privacy Policy<")

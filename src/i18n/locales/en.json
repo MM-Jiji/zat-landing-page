@@ -7,7 +7,11 @@
     "backToCatalog": "Back to catalog",
     "backToVertical": "Back to vertical",
     "backToCategory": "Back to category",
-    "language": "Language"
+    "language": "Language",
+    "theme": {
+      "toggleToDark": "Switch to dark theme",
+      "toggleToLight": "Switch to light theme"
+    }
   },
   "nav": {
     "home": "Home",
@@ -21,7 +25,6 @@
     "primary": "Primary",
     "mobilePrimary": "Mobile primary",
     "sheetTitle": "Navigation",
-    "sheetBody": "Jump to a section or switch language.",
     "sheetLabel": "Primary navigation"
   },
   "footer": {

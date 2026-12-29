@@ -1,0 +1,197 @@
+// @vitest-environment jsdom
+
+import { act } from "react"
+import { createRoot, type Root } from "react-dom/client"
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest"
+
+import { ThemeProvider } from "@/components/theme-provider"
+import { ThemeToggle } from "./theme-toggle"
+import { SiteShell } from "./site-shell"
+
+function mockMatchMedia(matchesDark: boolean) {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches: matchesDark,
+    media: query,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  }))
+}
+
+let container: HTMLDivElement
+let root: Root
+
+async function render(ui: React.ReactElement) {
+  await act(async () => {
+    root.render(ui)
+  })
+}
+
+function click(element: Element) {
+  act(() => {
+    element.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+  })
+}
+
+beforeAll(() => {
+  ;(
+    globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+  ).IS_REACT_ACT_ENVIRONMENT = true
+})
+
+beforeEach(() => {
+  container = document.createElement("div")
+  document.body.appendChild(container)
+  root = createRoot(container)
+  localStorage.clear()
+  document.documentElement.classList.remove("light", "dark")
+  mockMatchMedia(false)
+})
+
+afterEach(async () => {
+  await act(async () => {
+    root.unmount()
+  })
+  container.remove()
+})
+
+function renderShell() {
+  return render(
+    <ThemeProvider disableTransitionOnChange={false}>
+      <SiteShell
+        language="en"
+        onLanguageChange={() => {}}
+        homeHref="/"
+        contactHref="/#contact"
+      >
+        <div>Public content</div>
+      </SiteShell>
+    </ThemeProvider>
+  )
+}
+
+describe("ThemeToggle", () => {
+  it("shows a moon with a 'switch to dark' label in light mode and flips to dark on click", async () => {
+    await render(
+      <ThemeProvider defaultTheme="light" disableTransitionOnChange={false}>
+        <ThemeToggle language="en" />
+      </ThemeProvider>
+    )
+
+    const button = container.querySelector("button")
+    expect(button).not.toBeNull()
+    expect(button!.getAttribute("aria-label")).toBe("Switch to dark theme")
+
+    click(button!)
+
+    expect(localStorage.getItem("theme")).toBe("dark")
+    expect(document.documentElement.classList.contains("dark")).toBe(true)
+    expect(button!.getAttribute("aria-label")).toBe("Switch to light theme")
+  })
+
+  it("shows a sun with a 'switch to light' label in dark mode and flips to light on click", async () => {
+    localStorage.setItem("theme", "dark")
+
+    await render(
+      <ThemeProvider disableTransitionOnChange={false}>
+        <ThemeToggle language="en" />
+      </ThemeProvider>
+    )
+
+    const button = container.querySelector("button")
+    expect(button!.getAttribute("aria-label")).toBe("Switch to light theme")
+
+    click(button!)
+
+    expect(localStorage.getItem("theme")).toBe("light")
+    expect(document.documentElement.classList.contains("light")).toBe(true)
+    expect(document.documentElement.classList.contains("dark")).toBe(false)
+  })
+
+  it("resolves the system theme when no explicit theme is stored", async () => {
+    mockMatchMedia(true)
+
+    await render(
+      <ThemeProvider disableTransitionOnChange={false}>
+        <ThemeToggle language="en" />
+      </ThemeProvider>
+    )
+
+    const button = container.querySelector("button")
+    expect(document.documentElement.classList.contains("dark")).toBe(true)
+    expect(button!.getAttribute("aria-label")).toBe("Switch to light theme")
+
+    click(button!)
+
+    expect(localStorage.getItem("theme")).toBe("light")
+  })
+})
+
+describe("MobileNavigation sheet", () => {
+  it("removes the helper sentence and keeps only the close button in the sheet header", async () => {
+    await renderShell()
+
+    const trigger = container.querySelector(
+      'button[aria-label="Open navigation menu"]'
+    )
+    expect(trigger).not.toBeNull()
+    click(trigger!)
+
+    expect(document.body.textContent).not.toContain(
+      "Jump to a section or switch language."
+    )
+    expect(
+      document.body.querySelector('[aria-label="Close navigation menu"]')
+    ).not.toBeNull()
+  })
+
+  it("places the language switcher and theme toggle after the Contact button with centered button text", async () => {
+    await renderShell()
+
+    const trigger = container.querySelector(
+      'button[aria-label="Open navigation menu"]'
+    )
+    click(trigger!)
+
+    const sheet = document.getElementById("primary-navigation-sheet")
+    expect(sheet).not.toBeNull()
+
+    const contact = Array.from(sheet!.querySelectorAll("a")).find(
+      (link) => link.textContent === "Contact"
+    )
+    expect(contact).not.toBeNull()
+
+    const languageSelect = sheet!.querySelector('select[aria-label="Language"]')
+    const themeButton = sheet!.querySelector(
+      'button[aria-label="Switch to dark theme"], button[aria-label="Switch to light theme"]'
+    )
+    expect(languageSelect).not.toBeNull()
+    expect(themeButton).not.toBeNull()
+
+    expect(
+      contact!.compareDocumentPosition(languageSelect!) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+    expect(
+      languageSelect!.compareDocumentPosition(themeButton!) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy()
+
+    const navLinks = Array.from(sheet!.querySelectorAll("nav a"))
+    expect(navLinks.length).toBeGreaterThan(0)
+    for (const link of navLinks) {
+      expect(link.className).toContain("justify-center")
+    }
+  })
+})
