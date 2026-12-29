@@ -5,23 +5,9 @@ import { Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useTheme } from "@/components/theme-provider"
 import { getT } from "@/i18n"
+import { COLOR_SCHEME_QUERY, getSystemTheme, type ResolvedTheme } from "@/shared/theme"
 
 import { type Language } from "../site-data"
-
-const COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)"
-
-type ResolvedTheme = "dark" | "light"
-
-function readSystemTheme(): ResolvedTheme {
-  if (
-    typeof window === "undefined" ||
-    typeof window.matchMedia !== "function"
-  ) {
-    return "light"
-  }
-
-  return window.matchMedia(COLOR_SCHEME_QUERY).matches ? "dark" : "light"
-}
 
 type ThemeToggleProps = {
   language: Language
@@ -30,7 +16,7 @@ type ThemeToggleProps = {
 export function ThemeToggle({ language }: ThemeToggleProps) {
   const t = getT(language)
   const { theme, setTheme } = useTheme()
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(readSystemTheme)
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme)
 
   useEffect(() => {
     if (
