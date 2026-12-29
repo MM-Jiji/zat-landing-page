@@ -6,7 +6,7 @@ labels:
 
 # Add a Cosmetics catalog vertical with a homepage preview card
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Problem Statement
 
