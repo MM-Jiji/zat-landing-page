@@ -9,8 +9,9 @@ import {
   SheetContent,
 } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
+import { getT } from "@/i18n"
 import { LanguageSwitcher } from "./language-switcher"
-import {  localize, siteCopy, type Language } from "../site-data"
+import { type Language } from "../site-data"
 
 export type SiteShellProps = {
   language: Language
@@ -20,22 +21,16 @@ export type SiteShellProps = {
   children: ReactNode
 }
 
-const primaryNavLinks = [
-  { href: "home", label: "Home" },
-  { href: "about", label: "About" },
-  { href: "catalog", label: "Catalog" },
-  { href: "services", label: "Services" },
-  { href: "process", label: "Our Process" },
-] as const
+const primaryNavLinks = ["home", "about", "catalog", "services", "process"] as const
 
 function navLinkHref(link: (typeof primaryNavLinks)[number], homeHref: string) {
-  return link.href === "home" ? homeHref : `${homeHref}#${link.href}`
+  return link === "home" ? homeHref : `${homeHref}#${link}`
 }
 
 const footerContactDetails = [
-  { icon: MapPin, value: "123 Placeholder Street, Şişli, 34394 Istanbul, Türkiye" },
-  { icon: Mail, value: "info@zatsourcing.example.com" },
-  { icon: Phone, value: "+90 555 000 00 00" },
+  { icon: MapPin, labelKey: "footer.address" },
+  { icon: Mail, labelKey: "footer.email" },
+  { icon: Phone, labelKey: "footer.phone" },
 ] as const
 
 function InstagramIcon({ className }: { className?: string }) {
@@ -72,12 +67,12 @@ function TikTokIcon({ className }: { className?: string }) {
 
 const footerSocialLinks = [
   {
-    label: "Instagram",
+    labelKey: "footer.instagram",
     href: "https://instagram.com/zat.sourcing",
     icon: InstagramIcon,
   },
   {
-    label: "TikTok",
+    labelKey: "footer.tiktok",
     href: "https://tiktok.com/@zat.sourcing",
     icon: TikTokIcon,
   },
@@ -96,6 +91,7 @@ function MobileNavigation({
   homeHref,
   contactHref,
 }: MobileNavigationProps) {
+  const t = getT(language)
   const [open, setOpen] = useState(false)
 
   const handleLanguageChange = (nextLanguage: Language) => {
@@ -113,7 +109,7 @@ function MobileNavigation({
           variant="outline"
           size="icon"
           className="border-brand-gold/55 bg-background text-foreground shadow-sm hover:bg-brand-gold/10"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
           aria-expanded={open}
           aria-controls="primary-navigation-sheet"
           onClick={() => setOpen((value) => !value)}
@@ -124,17 +120,17 @@ function MobileNavigation({
         <SheetContent
           side="top"
           id="primary-navigation-sheet"
-          aria-label="Primary navigation"
+          aria-label={t("nav.sheetLabel")}
           className="rounded-none border-x-0 border-t-0 border-brand-gold px-4 pb-6 pt-4 sm:px-6"
         >
           <div className="mx-auto max-w-7xl">
             <div className="flex items-start justify-between gap-4 border-b-[3px] border-brand-gold pb-4">
               <div className="space-y-1">
                 <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-                  Navigation
+                  {t("nav.sheetTitle")}
                 </p>
                 <p className="max-w-sm text-sm leading-6 text-foreground/72">
-                  Jump to a section or switch language.
+                  {t("nav.sheetBody")}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -149,17 +145,17 @@ function MobileNavigation({
                     className:
                       "border-brand-gold/55 bg-background text-foreground hover:bg-brand-gold/10",
                   })}
-                  aria-label="Close navigation menu"
+                  aria-label={t("nav.closeMenu")}
                 >
                   <X className="size-4" />
                 </SheetClose>
               </div>
             </div>
 
-            <nav aria-label="Mobile primary" className="mt-5 grid gap-2 sm:grid-cols-2">
+            <nav aria-label={t("nav.mobilePrimary")} className="mt-5 grid gap-2 sm:grid-cols-2">
               {primaryNavLinks.map((link) => (
                 <a
-                  key={link.href}
+                  key={link}
                   href={navLinkHref(link, homeHref)}
                   className={buttonVariants({
                     variant: "ghost",
@@ -169,7 +165,7 @@ function MobileNavigation({
                   })}
                   onClick={closeSheet}
                 >
-                  {link.label}
+                  {t(`nav.${link}`)}
                 </a>
               ))}
               <a
@@ -182,7 +178,7 @@ function MobileNavigation({
                 })}
                 onClick={closeSheet}
               >
-                Contact
+                {t("nav.contact")}
               </a>
             </nav>
           </div>
@@ -199,6 +195,7 @@ export function SiteShell({
   contactHref,
   children,
 }: SiteShellProps) {
+  const t = getT(language)
   const currentYear: number = new Date().getFullYear();
   return (
     <div className="min-h-svh bg-background text-foreground">
@@ -206,7 +203,7 @@ export function SiteShell({
         href="#content"
         className="sr-only rounded-full bg-brand-forest px-4 py-2 text-brand-offwhite focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
       >
-        Skip to content
+        {t("common.skipToContent")}
       </a>
 
       <header className="sticky top-0 z-40 border-b-[3px] border-brand-gold bg-background/95 backdrop-blur-sm">
@@ -222,15 +219,15 @@ export function SiteShell({
                 ZAT<span className="text-primary">.</span>SOURCING
               </div>
               <div className="text-xs uppercase tracking-[0.24em] text-foreground/70">
-                {siteCopy.slogan.en}
+                {t("home.slogan")}
               </div>
             </div>
           </a>
 
-          <nav aria-label="Primary" className="hidden items-center gap-2 xl:flex">
+          <nav aria-label={t("nav.primary")} className="hidden items-center gap-2 xl:flex">
             {primaryNavLinks.map((link) => (
               <a
-                key={link.href}
+                key={link}
                 href={navLinkHref(link, homeHref)}
                 className={buttonVariants({
                   variant: "ghost",
@@ -239,7 +236,7 @@ export function SiteShell({
                     "rounded-full px-3 text-xs uppercase tracking-[0.18em] text-foreground hover:bg-brand-gold/12 hover:text-foreground",
                 })}
               >
-                {link.label}
+                {t(`nav.${link}`)}
               </a>
             ))}
             <a
@@ -251,7 +248,7 @@ export function SiteShell({
                   "rounded-full px-3 text-xs uppercase tracking-[0.18em] text-foreground hover:bg-brand-gold/12 hover:text-foreground",
               })}
             >
-              Contact
+              {t("nav.contact")}
             </a>
           </nav>
 
@@ -287,16 +284,16 @@ export function SiteShell({
                   ZAT<span className="text-primary">.</span>SOURCING
                 </div>
                 <p className="text-xs uppercase tracking-[0.24em] text-brand-offwhite/72">
-                  {localize(siteCopy.slogan, language)}
+                  {t("home.slogan")}
                 </p>
               </div>
             </a>
 
             <ul className="space-y-2 text-sm text-brand-offwhite/82">
               {footerContactDetails.map((detail) => (
-                <li key={detail.value} className="flex items-start gap-2.5">
+                <li key={detail.labelKey} className="flex items-start gap-2.5">
                   <detail.icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>{detail.value}</span>
+                  <span>{t(detail.labelKey)}</span>
                 </li>
               ))}
             </ul>
@@ -304,11 +301,11 @@ export function SiteShell({
             <div className="flex items-center gap-2">
               {footerSocialLinks.map((social) => (
                 <a
-                  key={social.label}
+                  key={social.labelKey}
                   href={social.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  aria-label={social.label}
+                  aria-label={t(social.labelKey)}
                   className="flex size-9 items-center justify-center rounded-full border border-brand-gold/55 text-brand-offwhite transition-colors hover:bg-brand-gold/12 hover:text-brand-offwhite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                 >
                   <social.icon className="size-4" />
@@ -318,18 +315,18 @@ export function SiteShell({
           </div>
 
           <div className="grid gap-8 text-sm sm:grid-cols-2">
-            <nav aria-label="Footer quick links">
+            <nav aria-label={t("footer.quickLinksAria")}>
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                Quick links
+                {t("footer.quickLinks")}
               </p>
               <ul className="space-y-2">
                 {primaryNavLinks.map((link) => (
-                  <li key={link.href}>
+                  <li key={link}>
                     <a
                       href={navLinkHref(link, homeHref)}
                       className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                     >
-                      {link.label}
+                      {t(`nav.${link}`)}
                     </a>
                   </li>
                 ))}
@@ -338,15 +335,15 @@ export function SiteShell({
                     href={contactHref}
                     className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                   >
-                    Contact
+                    {t("nav.contact")}
                   </a>
                 </li>
               </ul>
             </nav>
 
-            <nav aria-label="Footer company links">
+            <nav aria-label={t("footer.companyAria")}>
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                Company
+                {t("footer.company")}
               </p>
               <ul className="space-y-2">
                 <li>
@@ -354,7 +351,7 @@ export function SiteShell({
                     href="#"
                     className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                   >
-                    Privacy Policy
+                    {t("footer.privacyPolicy")}
                   </a>
                 </li>
                 <li>
@@ -362,7 +359,7 @@ export function SiteShell({
                     href="#"
                     className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                   >
-                    Legal notice
+                    {t("footer.legalNotice")}
                   </a>
                 </li>
               </ul>
@@ -372,7 +369,7 @@ export function SiteShell({
         <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
           <Separator className="mb-6 bg-brand-gold" />
           <p className="text-xs text-brand-offwhite/72">
-            ©{currentYear} ZAT.SOURCING. All rights reserved.
+            {t("footer.copyright", { year: currentYear })}
           </p>
         </div>
       </footer>

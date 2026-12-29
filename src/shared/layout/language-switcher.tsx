@@ -1,5 +1,6 @@
 import { type ChangeEvent } from "react"
 
+import { getT } from "@/i18n"
 import { cn } from "@/lib/utils"
 
 import { type Language } from "../site-data"
@@ -11,6 +12,8 @@ type LanguageSwitcherProps = {
 }
 
 export function LanguageSwitcher({ language, onLanguageChange, className }: LanguageSwitcherProps) {
+  const t = getT(language)
+
   const handleChange = (event: ChangeEvent<HTMLSelectElement>) => {
     onLanguageChange(event.target.value as Language)
   }
@@ -18,7 +21,7 @@ export function LanguageSwitcher({ language, onLanguageChange, className }: Lang
   return (
     <div className={cn("relative inline-flex items-center", className)}>
       <select
-        aria-label="Language"
+        aria-label={t("common.language")}
         className="h-9 appearance-none rounded-full border border-brand-gold/55 bg-background py-0 pl-4 pr-9 text-sm font-medium tracking-[0.12em] text-foreground shadow-sm outline-none transition focus-visible:border-brand-gold focus-visible:ring-3 focus-visible:ring-brand-gold/20"
         value={language}
         onChange={handleChange}

@@ -1,4 +1,5 @@
 import { buttonVariants } from "@/components/ui/button"
+import { getT } from "@/i18n"
 import { cn } from "@/lib/utils"
 import { type Language, type CatalogProduct } from "../site-data"
 import { buildMailtoHref, buildWhatsAppHref } from "../contact"
@@ -10,7 +11,7 @@ type ContactButtonsProps = {
 }
 
 export function ContactButtons({ language, product, className }: ContactButtonsProps) {
-  const emailLabel = language === "tr" ? "E-posta" : language === "fr" ? "E-mail" : "Email"
+  const t = getT(language)
 
   return (
     <div className={cn("flex flex-wrap gap-3", className)}>
@@ -22,7 +23,7 @@ export function ContactButtons({ language, product, className }: ContactButtonsP
             "bg-brand-gold text-primary-foreground shadow-[0_18px_35px_-24px_rgba(196,162,101,0.9)] hover:bg-[#d1b27a]",
         })}
       >
-        WhatsApp
+        {t("common.whatsapp")}
       </a>
       <a
         href={buildMailtoHref(language, product)}
@@ -31,7 +32,7 @@ export function ContactButtons({ language, product, className }: ContactButtonsP
           "border-brand-gold bg-transparent text-brand-offwhite hover:bg-brand-gold/12 hover:text-brand-offwhite"
         )}
       >
-        {emailLabel}
+        {t("common.email")}
       </a>
     </div>
   )

@@ -1,0 +1,384 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "viewProduct": "View product",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "backToCatalog": "Back to catalog",
+    "backToVertical": "Back to vertical",
+    "backToCategory": "Back to category",
+    "language": "Language"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "catalog": "Catalog",
+    "services": "Services",
+    "process": "Our Process",
+    "contact": "Contact",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "primary": "Primary",
+    "mobilePrimary": "Mobile primary",
+    "sheetTitle": "Navigation",
+    "sheetBody": "Jump to a section or switch language.",
+    "sheetLabel": "Primary navigation"
+  },
+  "footer": {
+    "quickLinks": "Quick links",
+    "quickLinksAria": "Footer quick links",
+    "company": "Company",
+    "companyAria": "Footer company links",
+    "privacyPolicy": "Privacy Policy",
+    "legalNotice": "Legal notice",
+    "copyright": "©{{year}} ZAT.SOURCING. All rights reserved.",
+    "address": "123 Placeholder Street, Şişli, 34394 Istanbul, Türkiye",
+    "email": "info@zatsourcing.example.com",
+    "phone": "+90 555 000 00 00",
+    "instagram": "Instagram",
+    "tiktok": "TikTok"
+  },
+  "home": {
+    "slogan": "Turkey - Africa Business Bridge",
+    "tagline": "Your Trusted Sourcing & Export Partner",
+    "heroEyebrow": "Turkey · Africa · Europe",
+    "heroHeadline": "Modern sourcing from Turkey, built for serious buyers.",
+    "heroBody": "Explore a curated catalog of construction materials and vehicles, then move directly into a qualified WhatsApp or email conversation.",
+    "heroPrimaryCta": "Explore the catalog",
+    "heroSecondaryCta": "Contact us",
+    "showcaseBody": "The site presents both commercial verticals and routes visitors toward qualified contact.",
+    "bridgeHeadline": "A bridge between markets",
+    "bridgeBody": "ZAT.SOURCING supports businesses seeking products and reliable supplier connections in Turkey and across international markets. We coordinate sourcing, commercial communication and export processes according to each client's requirements.",
+    "catalogHeadline": "Two commercial verticals",
+    "catalogSectionTitle": "A preview of the ZAT.SOURCING catalog",
+    "catalogSeeMoreCta": "See more",
+    "pricingNote": "Public pricing hidden",
+    "servicesHeadline": "Six service pillars",
+    "servicesSectionTitle": "The pillars that shape the ZAT.SOURCING offer",
+    "processHeadline": "Export process in five steps",
+    "processSectionTitle": "A clear chain from product choice to export coordination",
+    "processBody": "Each step is designed to reduce noise and keep the contact path direct.",
+    "contactHeadline": "Talk to ZAT.SOURCING",
+    "contactBody": "Use WhatsApp for the fastest reply, or email the team for a more formal request.",
+    "stepLabel": "Step {{step}}"
+  },
+  "catalog": {
+    "badge": "Catalog",
+    "chooseVerticalTitle": "Choose a vertical to start",
+    "chooseVerticalBody": "The catalog starts at the business vertical and then moves down to categories, collections, and products.",
+    "explore": "Explore",
+    "view": "View",
+    "verticalNotFound": "Vertical not found",
+    "verticalNotFoundBody": "Return to the main catalog to continue browsing.",
+    "categoryLabel": "Category",
+    "collectionLabel": "Collection",
+    "productsLabel": "Products",
+    "categoryProductsTitle": "Category products",
+    "seeProducts": "See products",
+    "featuredLabel": "Featured products",
+    "featuredTitle": "Quick picks in this vertical",
+    "noPublicPriceTitle": "No public price: the conversation starts here",
+    "noPublicPriceBody": "Every product routes to WhatsApp or email for a qualified exchange with the team."
+  },
+  "product": {
+    "notFound": "Product not found",
+    "notFoundBody": "Return to the catalog to continue browsing.",
+    "mismatchBody": "The product does not match the requested URL.",
+    "noPublicPriceNote": "No public price is shown. The product card routes directly to qualified contact.",
+    "relatedLabel": "Related products",
+    "relatedTitle": "Continue exploring nearby products"
+  },
+  "contact": {
+    "whatsappGeneral": "Hello ZAT.SOURCING, I would like to learn more about your services.",
+    "whatsappProduct": "Hello ZAT.SOURCING, I am interested in {{productTitle}} (ref. {{reference}}). Please contact me back.",
+    "emailGeneralSubject": "ZAT.SOURCING information request",
+    "emailProductSubject": "Product request: {{productTitle}}",
+    "emailGeneralBody": "Hello ZAT.SOURCING,\n\nI would like to receive more information about your services.",
+    "emailProductBody": "Hello ZAT.SOURCING,\n\nI am interested in {{productTitle}} (ref. {{reference}}).\nPlease contact me back."
+  },
+  "catalogData": {
+    "verticals": {
+      "construction": {
+        "label": "Building & Interior Materials",
+        "summary": "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes.",
+        "intro": "A curated construction vertical with public pricing hidden and product inquiries routed to WhatsApp or email."
+      },
+      "vehicles": {
+        "label": "Vehicles",
+        "summary": "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
+        "intro": "A vehicle vertical built for showrooms, field contacts, and qualified export conversations."
+      }
+    },
+    "categories": {
+      "tiles-ceramics": {
+        "label": "Tiles & Ceramics",
+        "summary": "Tile collections and finishes with marble, wood, and stone effects."
+      },
+      "doors-collection": {
+        "label": "Doors Collection",
+        "summary": "Interior, ISO, and security doors for contemporary projects."
+      },
+      "bathroom-sanitary": {
+        "label": "Bathroom & Sanitary",
+        "summary": "WC, washbasins, faucets, showers, baths, and fitted furniture."
+      },
+      "mirrors-collection": {
+        "label": "Mirrors Collection",
+        "summary": "LED mirrors, round mirrors, rectangular mirrors, and arch mirrors."
+      },
+      "aluminium-systems": {
+        "label": "Aluminium Systems",
+        "summary": "Windows, sliding doors, curtain walls, and aluminium profiles."
+      },
+      "additional-architectural": {
+        "label": "Additional / Architectural",
+        "summary": "Glass accessories, railings, cladding, ceilings, lighting, and decorative panels."
+      },
+      "passenger-cars": {
+        "label": "Passenger Cars",
+        "summary": "Everyday and premium passenger vehicles for export conversations."
+      },
+      "suv-crossovers": {
+        "label": "SUV / Crossovers",
+        "summary": "High-demand SUVs and crossover models sourced through showrooms and field contacts."
+      },
+      "vans-pickups": {
+        "label": "Vans / Pickups",
+        "summary": "Utility vans and pickups for commercial and mixed-use requirements."
+      },
+      "commercial-vehicles": {
+        "label": "Commercial Vehicles",
+        "summary": "Fleet-ready vehicles for transport, logistics, and commercial operations."
+      }
+    },
+    "collections": {
+      "tile-collections": {
+        "label": "Tile Collections",
+        "summary": "Carrara, stone, and cement-look tile selections."
+      },
+      "tile-finishes-effects": {
+        "label": "Tile Finishes & Effects",
+        "summary": "Marble, wood, and textured finishes for interior and exterior use."
+      },
+      "interior-doors": {
+        "label": "Interior Doors",
+        "summary": "Contemporary interior doors for residential and hospitality projects."
+      },
+      "iso-security-doors": {
+        "label": "ISO & Security Doors",
+        "summary": "Reinforced doors for secure and insulated applications."
+      },
+      "wc-washbasins": {
+        "label": "WC & Washbasins",
+        "summary": "Wall-hung WC sets and basin selections."
+      },
+      "faucets-shower-systems": {
+        "label": "Faucets & Shower Systems",
+        "summary": "Chrome mixers, shower columns, enclosures, and bath fittings."
+      },
+      "mirrors": {
+        "label": "Mirrors",
+        "summary": "Round LED mirrors, rectangular mirrors, and arch shapes."
+      },
+      "windows": {
+        "label": "Windows",
+        "summary": "Aluminium windows and frame systems."
+      },
+      "doors-accessories": {
+        "label": "Doors & Accessories",
+        "summary": "Sliding doors, hardware, and related accessories."
+      },
+      "glass-accessories": {
+        "label": "Glass & Accessories",
+        "summary": "Glass balustrades, chrome hardware, and finishing details."
+      },
+      "other-building-materials": {
+        "label": "Other Building Materials",
+        "summary": "Ceilings, lighting, wall panels, and decorative surfaces."
+      },
+      "premium-sedans": {
+        "label": "Premium Sedans",
+        "summary": "Comfort-oriented passenger cars with export appeal."
+      },
+      "premium-suv": {
+        "label": "Premium SUV",
+        "summary": "High-demand SUV models for retail and fleet buyers."
+      },
+      "utility-vans": {
+        "label": "Utility Vans",
+        "summary": "Flexible vans for passengers, cargo, or mixed use."
+      },
+      "fleet-vehicles": {
+        "label": "Fleet Vehicles",
+        "summary": "Commercial vehicles suited to logistics and transport operations."
+      }
+    },
+    "products": {
+      "carrara-white-60x60": {
+        "title": "Carrara White 60×60",
+        "excerpt": "Bright marble-look tile with a calm premium finish.",
+        "description": "A versatile ceramic tile for interior projects that need a clean, reflective, and elegant surface.",
+        "status": "On request"
+      },
+      "grey-cement-60x60": {
+        "title": "Grey Cement 60×60",
+        "excerpt": "Industrial cement look for contemporary interiors.",
+        "description": "A durable large-format tile designed for modern living spaces and architectural projects.",
+        "status": "On request"
+      },
+      "interior-door-1-01": {
+        "title": "Interior Door 1-01",
+        "excerpt": "Contemporary interior door for premium residential spaces.",
+        "description": "A clean-lined door model suited to modern apartments, villas, and hospitality projects.",
+        "status": "On request"
+      },
+      "wall-hung-wc-set": {
+        "title": "Wall-hung WC Set",
+        "excerpt": "Modern sanitary set for clean and compact bathrooms.",
+        "description": "A public-facing sanitary set for projects that need a refined, minimal bathroom specification.",
+        "status": "On request"
+      },
+      "led-arch-mirror": {
+        "title": "LED Arch Mirror",
+        "excerpt": "Soft arch mirror with a premium illuminated edge.",
+        "description": "A decorative mirror option for bathrooms, dressing areas, and hospitality interiors.",
+        "status": "On request"
+      },
+      "aluminium-sliding-door": {
+        "title": "Aluminium Sliding Door",
+        "excerpt": "Large-format sliding system for modern architecture.",
+        "description": "A high-visibility aluminium solution for villas, showrooms, and commercial façades.",
+        "status": "On request"
+      },
+      "glass-guard-rail": {
+        "title": "Glass Guard Rail",
+        "excerpt": "Clean glass balustrade solution for premium finishes.",
+        "description": "Architectural glass hardware for terraces, stairs, balconies, and public spaces.",
+        "status": "On request"
+      },
+      "toyota-land-cruiser-2021": {
+        "title": "Toyota Land Cruiser 2021",
+        "excerpt": "Premium SUV with strong export demand and field-ready appeal.",
+        "description": "A high-demand SUV suitable for buyers looking for a strong marketable vehicle with a clear export story.",
+        "status": "On request"
+      },
+      "hyundai-staria-2022": {
+        "title": "Hyundai Staria 2022",
+        "excerpt": "Large-format utility van for passenger or cargo use.",
+        "description": "A versatile van platform for buyers who need flexible seating, cargo, or mixed-use transport.",
+        "status": "On request"
+      },
+      "volkswagen-crafter-2020": {
+        "title": "Volkswagen Crafter 2020",
+        "excerpt": "Fleet-oriented commercial vehicle for logistics and operations.",
+        "description": "A commercial vehicle option that suits transport, delivery, and business fleet requirements.",
+        "status": "On request"
+      },
+      "toyota-corolla-cross-2023": {
+        "title": "Toyota Corolla Cross 2023",
+        "excerpt": "Compact passenger vehicle with broad international appeal.",
+        "description": "A passenger car positioned for buyers who want a modern model with an easy export profile.",
+        "status": "On request"
+      }
+    },
+    "attributes": {
+      "labels": {
+        "format": "Format",
+        "finish": "Finish",
+        "use": "Use",
+        "style": "Style",
+        "type": "Type",
+        "pairing": "Pairing",
+        "shape": "Shape",
+        "lighting": "Lighting",
+        "system": "System",
+        "frame": "Frame",
+        "material": "Material",
+        "brand": "Brand",
+        "model": "Model",
+        "year": "Year",
+        "condition": "Condition"
+      },
+      "values": {
+        "size60x60": "60 × 60 cm",
+        "marbleEffect": "Marble effect",
+        "indoorOutdoor": "Indoor / outdoor",
+        "cementEffect": "Cement effect",
+        "contemporary": "Contemporary",
+        "interior": "Interior",
+        "customisable": "Customisable",
+        "wallHungWc": "Wall-hung WC",
+        "washbasinSet": "Washbasin set",
+        "chromeDetails": "Chrome details",
+        "arch": "Arch",
+        "ledEdge": "LED edge",
+        "bathroomDecor": "Bathroom / decor",
+        "slidingDoor": "Sliding door",
+        "aluminium": "Aluminium",
+        "facadeInterior": "Façade / interior",
+        "balustrade": "Balustrade",
+        "glassChrome": "Glass + chrome",
+        "toyota": "Toyota",
+        "landCruiser": "Land Cruiser",
+        "year2021": "2021",
+        "usedExportReady": "Used / export-ready",
+        "hyundai": "Hyundai",
+        "staria": "Staria",
+        "year2022": "2022",
+        "volkswagen": "Volkswagen",
+        "crafter": "Crafter",
+        "year2020": "2020",
+        "corollaCross": "Corolla Cross",
+        "year2023": "2023"
+      }
+    },
+    "processSteps": {
+      "1": {
+        "title": "Product selection or custom brief",
+        "body": "Pick from the catalog or share a custom sourcing need."
+      },
+      "2": {
+        "title": "Supplier research and quotation",
+        "body": "The team researches suppliers or showrooms, aligns the quotation, and confirms the request."
+      },
+      "3": {
+        "title": "Production and quality control",
+        "body": "The order is monitored in Turkey with quality follow-up before export."
+      },
+      "4": {
+        "title": "Packaging and export preparation",
+        "body": "Goods are packed and prepared for the export flow."
+      },
+      "5": {
+        "title": "Delivery coordination",
+        "body": "Delivery is coordinated through the buyer's freight partner or a ZAT.SOURCING logistics partner."
+      }
+    },
+    "servicePillars": {
+      "0": {
+        "title": "Product sourcing",
+        "body": "Find the right products for a project or market."
+      },
+      "1": {
+        "title": "Manufacturer and supplier search",
+        "body": "Search Turkish suppliers and suitable showrooms."
+      },
+      "2": {
+        "title": "Commercial intermediation",
+        "body": "Bridge the buyer and supplier conversation with clarity."
+      },
+      "3": {
+        "title": "Private label and OEM",
+        "body": "Support branded and custom production requests."
+      },
+      "4": {
+        "title": "Order and quality follow-up",
+        "body": "Track the request through production and quality control."
+      },
+      "5": {
+        "title": "Export and shipping coordination",
+        "body": "Coordinate the final export and delivery path."
+      }
+    }
+  }
+}
