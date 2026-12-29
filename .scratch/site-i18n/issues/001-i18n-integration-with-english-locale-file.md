@@ -6,7 +6,7 @@ labels:
 
 # i18n integration with English locale file
 
-**Status:** ready-for-agent
+**Status:** done
 
 ## Problem Statement
 
