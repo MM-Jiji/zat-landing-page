@@ -13,11 +13,16 @@ type HomePageFeatureProps = {
   language: Language
 }
 
-const catalogPreviewSlugs = ["construction", "vehicles"] as const satisfies readonly VerticalSlug[]
+const catalogPreviewSlugs = [
+  "construction",
+  "vehicles",
+  "cosmetics",
+] as const satisfies readonly VerticalSlug[]
 
 const catalogPreviewImages: Record<(typeof catalogPreviewSlugs)[number], string> = {
   construction: "/assets/img3.webp",
   vehicles: "/assets/img4.webp",
+  cosmetics: "/assets/cos.webp",
 }
 
 export function HomePageFeature({ language }: HomePageFeatureProps) {
@@ -140,7 +145,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-2">
+          <div className="mt-8 grid gap-5 lg:grid-cols-3">
             {catalogPreviewSlugs.map((slug, index) => (
               <article
                 key={slug}
