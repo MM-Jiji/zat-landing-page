@@ -15,14 +15,14 @@ type HomePageFeatureProps = {
 
 const catalogPreviewSlugs = [
   "construction",
-  "vehicles",
   "cosmetics",
+  "vehicles",
 ] as const satisfies readonly VerticalSlug[]
 
 const catalogPreviewImages: Record<(typeof catalogPreviewSlugs)[number], string> = {
   construction: "/assets/img3.webp",
-  vehicles: "/assets/img4.webp",
   cosmetics: "/assets/cos.webp",
+  vehicles: "/assets/img4.webp",
 }
 
 export function HomePageFeature({ language }: HomePageFeatureProps) {
