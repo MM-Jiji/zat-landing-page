@@ -40,6 +40,10 @@ describe("i18n", () => {
     expect(t("catalogData.products.carrara-white-60x60.title")).toBe(
       "Carrara White 60×60"
     )
+    expect(t("catalogData.verticals.cosmetics.label")).toBe("Cosmetics")
+    expect(t("catalogData.verticals.cosmetics.intro")).toBeTruthy()
+    expect(t("catalogData.categories.skincare.label")).toBe("Skincare")
+    expect(t("catalogData.products.vitamin-c-serum-30ml.title")).toBeTruthy()
   })
 
   it("falls back to English for languages without a locale file", () => {
@@ -49,6 +53,11 @@ describe("i18n", () => {
     expect(getT("tr")("home.heroHeadline")).toBe(expected)
     expect(getT("fr")("catalogData.products.carrara-white-60x60.title")).toBe(
       "Carrara White 60×60"
+    )
+    expect(getT("fr")("catalogData.verticals.cosmetics.label")).toBe("Cosmetics")
+    expect(getT("tr")("catalogData.verticals.cosmetics.label")).toBe("Cosmetics")
+    expect(getT("fr")("catalogData.products.vitamin-c-serum-30ml.title")).toBe(
+      getT("en")("catalogData.products.vitamin-c-serum-30ml.title")
     )
   })
 

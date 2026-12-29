@@ -26,6 +26,17 @@ describe("navigation", () => {
     ).toBe("/catalog/vehicles/suv-crossovers/premium-suv/toyota-land-cruiser-2021")
   })
 
+  it("round-trips the cosmetics vertical route", () => {
+    expect(parseRoute("/catalog/cosmetics")).toEqual({
+      kind: "catalog",
+      language: "en",
+      verticalSlug: "cosmetics",
+    })
+    expect(
+      pathForState({ kind: "catalog", language: "en", verticalSlug: "cosmetics" })
+    ).toBe("/catalog/cosmetics")
+  })
+
   it("defaults to English regardless of browser preferences", () => {
     expect(detectPreferredLanguage("/", ["fr-FR", "en-US"], null)).toBe("en")
   })

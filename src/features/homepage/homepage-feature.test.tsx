@@ -49,19 +49,25 @@ describe("HomePageFeature", () => {
     expect(positions).toEqual(sorted)
   })
 
-  it("previews both verticals in the catalog section with see-more links to their canonical catalog routes", () => {
+  it("previews all three verticals in the catalog section with see-more links to their canonical catalog routes", () => {
     const html = renderHomepage()
 
     expect(html).toContain('id="catalog"')
     expect(html).toContain("Building &amp; Interior Materials")
     expect(html).toContain("Vehicles")
+    expect(html).toContain("Cosmetics")
     expect(html).toContain("/assets/img3.webp")
     expect(html).toContain("/assets/img4.webp")
+    expect(html).toContain("/assets/cos.webp")
+    expect(html).toMatch(/grid gap-5 lg:grid-cols-3/)
     expect(html).toContain(
       pathForState({ kind: "catalog", language: "en", verticalSlug: "construction" })
     )
     expect(html).toContain(
       pathForState({ kind: "catalog", language: "en", verticalSlug: "vehicles" })
+    )
+    expect(html).toContain(
+      pathForState({ kind: "catalog", language: "en", verticalSlug: "cosmetics" })
     )
     expect(html).toContain("See more")
     expect(html).toContain(
@@ -70,6 +76,7 @@ describe("HomePageFeature", () => {
     expect(html).toContain(
       "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market."
     )
+    expect(html).toContain("03")
   })
 
   it("uses the hero headline as the page's single h1 and the about headline as h2", () => {

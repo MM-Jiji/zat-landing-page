@@ -2,7 +2,7 @@ export const languages = ["fr", "en", "tr"] as const
 
 export type Language = (typeof languages)[number]
 
-export type VerticalSlug = "construction" | "vehicles"
+export type VerticalSlug = "construction" | "vehicles" | "cosmetics"
 export type CategorySlug =
   | "tiles-ceramics"
   | "doors-collection"
@@ -14,6 +14,7 @@ export type CategorySlug =
   | "suv-crossovers"
   | "vans-pickups"
   | "commercial-vehicles"
+  | "skincare"
 
 export type CollectionSlug =
   | "tile-collections"
@@ -31,6 +32,8 @@ export type CollectionSlug =
   | "premium-suv"
   | "utility-vans"
   | "fleet-vehicles"
+  | "face-care"
+  | "body-care"
 
 export type ProductSlug =
   | "carrara-white-60x60"
@@ -44,6 +47,9 @@ export type ProductSlug =
   | "hyundai-staria-2022"
   | "volkswagen-crafter-2020"
   | "toyota-corolla-cross-2023"
+  | "vitamin-c-serum-30ml"
+  | "hyaluronic-moisturiser-50ml"
+  | "shea-body-butter-200ml"
 
 export type CatalogKind = VerticalSlug
 
@@ -100,6 +106,10 @@ export const verticals: CatalogVertical[] = [
     slug: "vehicles",
     image: "/assets/catalog/vehicle-suv.svg",
   },
+  {
+    slug: "cosmetics",
+    image: "/assets/cos.webp",
+  },
 ]
 
 export const categories: CatalogCategory[] = [
@@ -113,6 +123,7 @@ export const categories: CatalogCategory[] = [
   { slug: "suv-crossovers", verticalSlug: "vehicles" },
   { slug: "vans-pickups", verticalSlug: "vehicles" },
   { slug: "commercial-vehicles", verticalSlug: "vehicles" },
+  { slug: "skincare", verticalSlug: "cosmetics" },
 ]
 
 export const collections: CatalogCollection[] = [
@@ -190,6 +201,16 @@ export const collections: CatalogCollection[] = [
     slug: "fleet-vehicles",
     verticalSlug: "vehicles",
     categorySlug: "commercial-vehicles",
+  },
+  {
+    slug: "face-care",
+    verticalSlug: "cosmetics",
+    categorySlug: "skincare",
+  },
+  {
+    slug: "body-care",
+    verticalSlug: "cosmetics",
+    categorySlug: "skincare",
   },
 ]
 
@@ -339,6 +360,45 @@ export const products: CatalogProduct[] = [
       { label: "model", value: "corollaCross" },
       { label: "year", value: "year2023" },
       { label: "condition", value: "usedExportReady" },
+    ],
+  },
+  {
+    slug: "vitamin-c-serum-30ml",
+    verticalSlug: "cosmetics",
+    categorySlug: "skincare",
+    collectionSlug: "face-care",
+    image: "/assets/cos.webp",
+    featured: true,
+    attributes: [
+      { label: "type", value: "serum" },
+      { label: "ingredient", value: "vitaminC" },
+      { label: "use", value: "dailySkincare" },
+    ],
+  },
+  {
+    slug: "hyaluronic-moisturiser-50ml",
+    verticalSlug: "cosmetics",
+    categorySlug: "skincare",
+    collectionSlug: "face-care",
+    image: "/assets/cos.webp",
+    featured: true,
+    attributes: [
+      { label: "type", value: "moisturiser" },
+      { label: "ingredient", value: "hyaluronicAcid" },
+      { label: "use", value: "dailySkincare" },
+    ],
+  },
+  {
+    slug: "shea-body-butter-200ml",
+    verticalSlug: "cosmetics",
+    categorySlug: "skincare",
+    collectionSlug: "body-care",
+    image: "/assets/cos.webp",
+    featured: false,
+    attributes: [
+      { label: "type", value: "bodyButter" },
+      { label: "ingredient", value: "sheaButter" },
+      { label: "use", value: "dailySkincare" },
     ],
   },
 ]
