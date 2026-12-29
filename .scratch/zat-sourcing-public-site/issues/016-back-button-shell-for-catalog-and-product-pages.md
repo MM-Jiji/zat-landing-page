@@ -6,7 +6,9 @@ labels:
 
 # Replace the site navbar with a back button on catalog and product pages
 
-**Status:** ready-for-agent
+**Status:** done
+
+Implemented on branch `feat/back-button-shell`.
 
 ## Problem Statement
 
