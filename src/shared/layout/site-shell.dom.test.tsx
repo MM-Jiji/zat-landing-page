@@ -54,7 +54,7 @@ function clickCancelable(element: Element) {
   return defaultPrevented
 }
 
-function mockHistory(length: number) {
+function mockHistory(length: number, referrer = "") {
   const backMock = vi.fn()
   Object.defineProperty(window.history, "back", {
     configurable: true,
@@ -65,6 +65,10 @@ function mockHistory(length: number) {
     configurable: true,
     value: length,
   })
+  Object.defineProperty(document, "referrer", {
+    configurable: true,
+    value: referrer,
+  })
   return backMock
 }
 
@@ -73,6 +77,8 @@ function restoreHistory() {
   delete (window.history as any).back
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   delete (window.history as any).length
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  delete (document as any).referrer
 }
 
 beforeAll(() => {
@@ -277,8 +283,8 @@ describe("SiteShell back chrome", () => {
     expect(findBackLink()).not.toBeNull()
   })
 
-  it("calls history.back() and prevents the fallback navigation when history exists", async () => {
-    const backMock = mockHistory(2)
+  it("calls history.back() and prevents the fallback navigation after an in-site visit", async () => {
+    const backMock = mockHistory(2, `${window.location.origin}/`)
     await renderBackShell()
 
     const backLink = findBackLink()!
@@ -297,5 +303,17 @@ describe("SiteShell back chrome", () => {
 
     expect(defaultPrevented).toBe(false)
     expect(backMock).not.toHaveBeenCalled()
+  })
+
+  it("falls back to the homepage link when the visitor arrived from an external site", async () => {
+    const backMock = mockHistory(2, "https://www.google.com/")
+    await renderBackShell()
+
+    const backLink = findBackLink()!
+    const defaultPrevented = clickCancelable(backLink)
+
+    expect(defaultPrevented).toBe(false)
+    expect(backMock).not.toHaveBeenCalled()
+    expect(backLink.getAttribute("href")).toBe("/")
   })
 })

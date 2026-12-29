@@ -201,7 +201,10 @@ type BackButtonProps = {
 
 function BackButton({ homeHref, label }: BackButtonProps) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (window.history.length > 1) {
+    const cameFromSameOrigin =
+      document.referrer !== "" &&
+      document.referrer.startsWith(window.location.origin)
+    if (cameFromSameOrigin && window.history.length > 1) {
       event.preventDefault()
       window.history.back()
     }
