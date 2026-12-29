@@ -1,13 +1,9 @@
-import { type ReactNode, useState } from "react"
+import { type MouseEvent, type ReactNode, useState } from "react"
 
-import { Mail, MapPin, Menu, Phone, X } from "lucide-react"
+import { ArrowLeft, Mail, MapPin, Menu, Phone, X } from "lucide-react"
 
 import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-} from "@/components/ui/sheet"
+import { Sheet, SheetClose, SheetContent } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
 import { getT } from "@/i18n"
 import { LanguageSwitcher } from "./language-switcher"
@@ -19,10 +15,18 @@ export type SiteShellProps = {
   onLanguageChange: (language: Language) => void
   homeHref: string
   contactHref: string
+  chrome?: "full" | "back"
+  showFooter?: boolean
   children: ReactNode
 }
 
-const primaryNavLinks = ["home", "about", "catalog", "services", "process"] as const
+const primaryNavLinks = [
+  "home",
+  "about",
+  "catalog",
+  "services",
+  "process",
+] as const
 
 function navLinkHref(link: (typeof primaryNavLinks)[number], homeHref: string) {
   return link === "home" ? homeHref : `${homeHref}#${link}`
@@ -122,12 +126,12 @@ function MobileNavigation({
           side="top"
           id="primary-navigation-sheet"
           aria-label={t("nav.sheetLabel")}
-          className="rounded-none border-x-0 border-t-0 border-brand-gold px-4 pb-6 pt-4 sm:px-6"
+          className="rounded-none border-x-0 border-t-0 border-brand-gold px-4 pt-4 pb-6 sm:px-6"
         >
           <div className="mx-auto max-w-7xl">
             <div className="flex items-start justify-between gap-4 border-b-[3px] border-brand-gold pb-4">
               <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
+                <p className="text-xs font-semibold tracking-[0.32em] text-primary uppercase">
                   {t("nav.sheetTitle")}
                 </p>
               </div>
@@ -144,7 +148,10 @@ function MobileNavigation({
               </SheetClose>
             </div>
 
-            <nav aria-label={t("nav.mobilePrimary")} className="mt-5 grid gap-2 sm:grid-cols-2">
+            <nav
+              aria-label={t("nav.mobilePrimary")}
+              className="mt-5 grid gap-2 sm:grid-cols-2"
+            >
               {primaryNavLinks.map((link) => (
                 <a
                   key={link}
@@ -153,7 +160,7 @@ function MobileNavigation({
                     variant: "ghost",
                     size: "lg",
                     className:
-                      "justify-center rounded-[1.1rem] border border-brand-gold/20 bg-[rgba(18,53,44,0.04)] px-4 text-center text-sm uppercase tracking-[0.18em] text-foreground hover:bg-brand-gold/12 hover:text-foreground",
+                      "justify-center rounded-[1.1rem] border border-brand-gold/20 bg-[rgba(18,53,44,0.04)] px-4 text-center text-sm tracking-[0.18em] text-foreground uppercase hover:bg-brand-gold/12 hover:text-foreground",
                   })}
                   onClick={closeSheet}
                 >
@@ -166,7 +173,7 @@ function MobileNavigation({
                   variant: "default",
                   size: "lg",
                   className:
-                    "justify-center rounded-[1.1rem] bg-brand-forest px-4 text-center text-sm uppercase tracking-[0.18em] text-[#f4f4f2] hover:bg-[#21483f]",
+                    "justify-center rounded-[1.1rem] bg-brand-forest px-4 text-center text-sm tracking-[0.18em] text-[#f4f4f2] uppercase hover:bg-[#21483f]",
                 })}
                 onClick={closeSheet}
               >
@@ -187,192 +194,241 @@ function MobileNavigation({
   )
 }
 
+type BackButtonProps = {
+  homeHref: string
+  label: string
+}
+
+function BackButton({ homeHref, label }: BackButtonProps) {
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (window.history.length > 1) {
+      event.preventDefault()
+      window.history.back()
+    }
+  }
+
+  return (
+    <a
+      href={homeHref}
+      onClick={handleClick}
+      className={buttonVariants({
+        variant: "outline",
+        size: "sm",
+        className:
+          "rounded-full border-brand-gold/55 bg-background px-4 text-xs tracking-[0.18em] text-foreground uppercase hover:bg-brand-gold/10",
+      })}
+    >
+      <ArrowLeft className="size-4" aria-hidden="true" />
+      {label}
+    </a>
+  )
+}
+
 export function SiteShell({
   language,
   onLanguageChange,
   homeHref,
   contactHref,
+  chrome = "full",
+  showFooter = true,
   children,
 }: SiteShellProps) {
   const t = getT(language)
-  const currentYear: number = new Date().getFullYear();
+  const currentYear: number = new Date().getFullYear()
   return (
     <div className="min-h-svh bg-background text-foreground">
       <a
         href="#content"
-        className="sr-only rounded-full bg-brand-forest px-4 py-2 text-brand-offwhite focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
+        className="sr-only rounded-full bg-brand-forest px-4 py-2 text-brand-offwhite focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
       >
         {t("common.skipToContent")}
       </a>
 
       <header className="sticky top-0 z-40 border-b-[3px] border-brand-gold bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
-          <a href={homeHref} className="flex items-center gap-3">
-            <img
-              src="/assets/monogram-zat.svg"
-              alt="ZAT.SOURCING"
-              className="h-10 w-8 shrink-0 object-contain"
-            />
-            <div className="leading-tight">
-              <div className="font-heading text-lg tracking-[0.18em] text-foreground">
-                ZAT<span className="text-primary">.</span>SOURCING
-              </div>
-              <div className="text-xs uppercase tracking-[0.24em] text-foreground/70">
-                {t("home.slogan")}
-              </div>
-            </div>
-          </a>
-
-          <nav aria-label={t("nav.primary")} className="hidden items-center gap-2 xl:flex">
-            {primaryNavLinks.map((link) => (
-              <a
-                key={link}
-                href={navLinkHref(link, homeHref)}
-                className={buttonVariants({
-                  variant: "ghost",
-                  size: "sm",
-                  className:
-                    "rounded-full px-3 text-xs uppercase tracking-[0.18em] text-foreground hover:bg-brand-gold/12 hover:text-foreground",
-                })}
-              >
-                {t(`nav.${link}`)}
+          {chrome === "back" ? (
+            <BackButton homeHref={homeHref} label={t("common.back")} />
+          ) : (
+            <>
+              <a href={homeHref} className="flex items-center gap-3">
+                <img
+                  src="/assets/monogram-zat.svg"
+                  alt="ZAT.SOURCING"
+                  className="h-10 w-8 shrink-0 object-contain"
+                />
+                <div className="leading-tight">
+                  <div className="font-heading text-lg tracking-[0.18em] text-foreground">
+                    ZAT<span className="text-primary">.</span>SOURCING
+                  </div>
+                  <div className="text-xs tracking-[0.24em] text-foreground/70 uppercase">
+                    {t("home.slogan")}
+                  </div>
+                </div>
               </a>
-            ))}
-            <a
-              href={contactHref}
-              className={buttonVariants({
-                variant: "ghost",
-                size: "sm",
-                className:
-                  "rounded-full px-3 text-xs uppercase tracking-[0.18em] text-foreground hover:bg-brand-gold/12 hover:text-foreground",
-              })}
-            >
-              {t("nav.contact")}
-            </a>
-          </nav>
 
-          <div className="hidden items-center gap-2 xl:flex">
-            <LanguageSwitcher
-              language={language}
-              onLanguageChange={onLanguageChange}
-            />
-            <ThemeToggle language={language} />
-          </div>
+              <nav
+                aria-label={t("nav.primary")}
+                className="hidden items-center gap-2 xl:flex"
+              >
+                {primaryNavLinks.map((link) => (
+                  <a
+                    key={link}
+                    href={navLinkHref(link, homeHref)}
+                    className={buttonVariants({
+                      variant: "ghost",
+                      size: "sm",
+                      className:
+                        "rounded-full px-3 text-xs tracking-[0.18em] text-foreground uppercase hover:bg-brand-gold/12 hover:text-foreground",
+                    })}
+                  >
+                    {t(`nav.${link}`)}
+                  </a>
+                ))}
+                <a
+                  href={contactHref}
+                  className={buttonVariants({
+                    variant: "ghost",
+                    size: "sm",
+                    className:
+                      "rounded-full px-3 text-xs tracking-[0.18em] text-foreground uppercase hover:bg-brand-gold/12 hover:text-foreground",
+                  })}
+                >
+                  {t("nav.contact")}
+                </a>
+              </nav>
 
-          <MobileNavigation
-            contactHref={contactHref}
-            homeHref={homeHref}
-            language={language}
-            onLanguageChange={onLanguageChange}
-          />
+              <div className="hidden items-center gap-2 xl:flex">
+                <LanguageSwitcher
+                  language={language}
+                  onLanguageChange={onLanguageChange}
+                />
+                <ThemeToggle language={language} />
+              </div>
+
+              <MobileNavigation
+                contactHref={contactHref}
+                homeHref={homeHref}
+                language={language}
+                onLanguageChange={onLanguageChange}
+              />
+            </>
+          )}
         </div>
       </header>
 
       <main id="content">{children}</main>
 
-      <footer className="border-t-[3px] border-brand-gold bg-brand-forest text-brand-offwhite">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
-          <div className="space-y-4">
-            <a href={homeHref} className="flex items-center gap-3">
-              <img
-                src="/assets/monogram-zat.svg"
-                alt="ZAT.SOURCING"
-                className="h-11 w-9 object-contain"
-              />
-              <div>
-                <div className="font-heading text-lg tracking-[0.18em] text-brand-offwhite">
-                  ZAT<span className="text-primary">.</span>SOURCING
+      {showFooter ? (
+        <footer className="border-t-[3px] border-brand-gold bg-brand-forest text-brand-offwhite">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
+            <div className="space-y-4">
+              <a href={homeHref} className="flex items-center gap-3">
+                <img
+                  src="/assets/monogram-zat.svg"
+                  alt="ZAT.SOURCING"
+                  className="h-11 w-9 object-contain"
+                />
+                <div>
+                  <div className="font-heading text-lg tracking-[0.18em] text-brand-offwhite">
+                    ZAT<span className="text-primary">.</span>SOURCING
+                  </div>
+                  <p className="text-xs tracking-[0.24em] text-brand-offwhite/72 uppercase">
+                    {t("home.slogan")}
+                  </p>
                 </div>
-                <p className="text-xs uppercase tracking-[0.24em] text-brand-offwhite/72">
-                  {t("home.slogan")}
-                </p>
-              </div>
-            </a>
+              </a>
 
-            <ul className="space-y-2 text-sm text-brand-offwhite/82">
-              {footerContactDetails.map((detail) => (
-                <li key={detail.labelKey} className="flex items-start gap-2.5">
-                  <detail.icon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span>{t(detail.labelKey)}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex items-center gap-2">
-              {footerSocialLinks.map((social) => (
-                <a
-                  key={social.labelKey}
-                  href={social.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={t(social.labelKey)}
-                  className="flex size-9 items-center justify-center rounded-full border border-brand-gold/55 text-brand-offwhite transition-colors hover:bg-brand-gold/12 hover:text-brand-offwhite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-                >
-                  <social.icon className="size-4" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid gap-8 text-sm sm:grid-cols-2">
-            <nav aria-label={t("footer.quickLinksAria")}>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                {t("footer.quickLinks")}
-              </p>
-              <ul className="space-y-2">
-                {primaryNavLinks.map((link) => (
-                  <li key={link}>
-                    <a
-                      href={navLinkHref(link, homeHref)}
-                      className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-                    >
-                      {t(`nav.${link}`)}
-                    </a>
+              <ul className="space-y-2 text-sm text-brand-offwhite/82">
+                {footerContactDetails.map((detail) => (
+                  <li
+                    key={detail.labelKey}
+                    className="flex items-start gap-2.5"
+                  >
+                    <detail.icon
+                      className="mt-0.5 size-4 shrink-0 text-primary"
+                      aria-hidden="true"
+                    />
+                    <span>{t(detail.labelKey)}</span>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href={contactHref}
-                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-                  >
-                    {t("nav.contact")}
-                  </a>
-                </li>
               </ul>
-            </nav>
 
-            <nav aria-label={t("footer.companyAria")}>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                {t("footer.company")}
-              </p>
-              <ul className="space-y-2">
-                <li>
+              <div className="flex items-center gap-2">
+                {footerSocialLinks.map((social) => (
                   <a
-                    href="#"
-                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                    key={social.labelKey}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={t(social.labelKey)}
+                    className="flex size-9 items-center justify-center rounded-full border border-brand-gold/55 text-brand-offwhite transition-colors hover:bg-brand-gold/12 hover:text-brand-offwhite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                   >
-                    {t("footer.privacyPolicy")}
+                    <social.icon className="size-4" />
                   </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
-                  >
-                    {t("footer.legalNotice")}
-                  </a>
-                </li>
-              </ul>
-            </nav>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid gap-8 text-sm sm:grid-cols-2">
+              <nav aria-label={t("footer.quickLinksAria")}>
+                <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-primary uppercase">
+                  {t("footer.quickLinks")}
+                </p>
+                <ul className="space-y-2">
+                  {primaryNavLinks.map((link) => (
+                    <li key={link}>
+                      <a
+                        href={navLinkHref(link, homeHref)}
+                        className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                      >
+                        {t(`nav.${link}`)}
+                      </a>
+                    </li>
+                  ))}
+                  <li>
+                    <a
+                      href={contactHref}
+                      className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                    >
+                      {t("nav.contact")}
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+
+              <nav aria-label={t("footer.companyAria")}>
+                <p className="mb-3 text-xs font-semibold tracking-[0.28em] text-primary uppercase">
+                  {t("footer.company")}
+                </p>
+                <ul className="space-y-2">
+                  <li>
+                    <a
+                      href="#"
+                      className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                    >
+                      {t("footer.privacyPolicy")}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+                    >
+                      {t("footer.legalNotice")}
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+            </div>
           </div>
-        </div>
-        <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
-          <Separator className="mb-6 bg-brand-gold" />
-          <p className="text-xs text-brand-offwhite/72">
-            {t("footer.copyright", { year: currentYear })}
-          </p>
-        </div>
-      </footer>
+          <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8">
+            <Separator className="mb-6 bg-brand-gold" />
+            <p className="text-xs text-brand-offwhite/72">
+              {t("footer.copyright", { year: currentYear })}
+            </p>
+          </div>
+        </footer>
+      ) : null}
     </div>
   )
 }

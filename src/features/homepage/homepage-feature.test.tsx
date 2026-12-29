@@ -13,10 +13,10 @@ describe("HomePageFeature", () => {
   it("opens with the Home hero before the about block", () => {
     const html = renderHomepage()
 
-    expect(html).toContain("Modern sourcing, built for serious buyers.")
+    expect(html).toContain("Your Trusted Sourcing")
     expect(html).toContain("A bridge between markets")
-    expect(html.indexOf("Modern sourcing, built for serious buyers.")).toBeGreaterThanOrEqual(0)
-    expect(html.indexOf("Modern sourcing, built for serious buyers.")).toBeLessThan(
+    expect(html.indexOf("Your Trusted Sourcing")).toBeGreaterThanOrEqual(0)
+    expect(html.indexOf("Your Trusted Sourcing")).toBeLessThan(
       html.indexOf("A bridge between markets")
     )
   })
@@ -83,7 +83,7 @@ describe("HomePageFeature", () => {
     const html = renderHomepage()
 
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
-    expect(html).toMatch(/<h1[^>]*>Modern sourcing, built for serious buyers./)
+    expect(html).toMatch(/<h1[^>]*>Your Trusted Sourcing/)
     expect(html).toMatch(/<h2[^>]*>A bridge between markets/)
   })
 

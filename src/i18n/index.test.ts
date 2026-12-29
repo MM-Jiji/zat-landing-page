@@ -30,7 +30,7 @@ describe("i18n", () => {
     expect(t("common.skipToContent")).toBe("Skip to content")
     expect(t("nav.home")).toBe("Home")
     expect(t("footer.quickLinks")).toBe("Quick links")
-    expect(t("home.heroHeadline")).toContain("Modern sourcing, built for serious buyers.")
+    expect(t("home.heroHeadline")).toContain("Your Trusted Sourcing & Export Partner")
     expect(t("catalog.badge")).toBe("Catalog")
     expect(t("product.notFound")).toBe("Product not found")
     expect(t("contact.emailGeneralSubject")).toBe("ZAT.SOURCING information request")

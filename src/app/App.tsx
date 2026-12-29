@@ -28,6 +28,9 @@ export function App() {
   const homeHref = "/"
   const contactHref = "/#contact"
 
+  const chrome = parsedRoute && parsedRoute.kind !== "home" ? "back" : "full"
+  const showFooter = parsedRoute?.kind !== "product"
+
   const page = (() => {
     if (!parsedRoute || parsedRoute.kind === "home") {
       return <HomePage language={language} />
@@ -61,6 +64,8 @@ export function App() {
       onLanguageChange={handleLanguageChange}
       homeHref={homeHref}
       contactHref={contactHref}
+      chrome={chrome}
+      showFooter={showFooter}
     >
       {page}
     </SiteShell>

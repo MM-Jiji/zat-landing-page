@@ -6,7 +6,10 @@ import { ThemeProvider } from "@/components/theme-provider"
 
 import { SiteShell } from "./site-shell"
 
-function renderShell(children: ReactNode = <div>Public content</div>) {
+function renderShell(
+  children: ReactNode = <div>Public content</div>,
+  shellProps: { chrome?: "full" | "back"; showFooter?: boolean } = {}
+) {
   return renderToStaticMarkup(
     <ThemeProvider>
       <SiteShell
@@ -14,6 +17,8 @@ function renderShell(children: ReactNode = <div>Public content</div>) {
         onLanguageChange={() => {}}
         homeHref="/"
         contactHref="/#contact"
+        chrome={shellProps.chrome}
+        showFooter={shellProps.showFooter}
       >
         {children}
       </SiteShell>
@@ -103,8 +108,10 @@ describe("SiteShell", () => {
   it("renders the footer contact details with placeholder values", () => {
     const html = renderShell()
 
-    expect(html).toContain("123 Placeholder Street, Şişli, 34394 Istanbul, Türkiye")
-    expect(html).toContain("info@zatsourcing.example.com")
+    expect(html).toContain(
+      "Istanbul, Türkiye"
+    )
+    expect(html).toContain("zatsourcing@gmail.com")
     expect(html).toContain("+90 543 143 88 76")
   })
 
@@ -139,5 +146,35 @@ describe("SiteShell", () => {
     expect(html).toContain(">Privacy Policy<")
     expect(html).toContain(">Legal notice<")
     expect(html).toContain("ZAT.SOURCING. All rights reserved.")
+  })
+
+  it("renders only a Back button in the header for back chrome and keeps the footer by default", () => {
+    const html = renderShell(<div>Catalog content</div>, { chrome: "back" })
+    const header = html.slice(
+      html.indexOf("<header"),
+      html.indexOf("</header>")
+    )
+
+    expect(html).toContain("Skip to content")
+    expect(header).toContain(">Back<")
+    expect(header).toContain('href="/"')
+    expect(header).not.toContain('src="/assets/monogram-zat.svg"')
+    expect(header).not.toContain('aria-label="Primary"')
+    expect(header).not.toContain("Open navigation menu")
+    expect(header).not.toContain("<select")
+    expect(html).toContain('<main id="content">')
+    expect(html).toContain("<footer")
+  })
+
+  it("omits the footer when showFooter is false", () => {
+    const html = renderShell(<div>Product content</div>, {
+      chrome: "back",
+      showFooter: false,
+    })
+
+    expect(html).toContain(">Back<")
+    expect(html).toContain('<main id="content">')
+    expect(html).not.toContain("<footer")
+    expect(html).not.toContain("All rights reserved")
   })
 })
