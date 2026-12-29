@@ -11,6 +11,7 @@ import {
 import { Separator } from "@/components/ui/separator"
 import { getT } from "@/i18n"
 import { LanguageSwitcher } from "./language-switcher"
+import { ThemeToggle } from "./theme-toggle"
 import { type Language } from "../site-data"
 
 export type SiteShellProps = {
@@ -129,27 +130,18 @@ function MobileNavigation({
                 <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
                   {t("nav.sheetTitle")}
                 </p>
-                <p className="max-w-sm text-sm leading-6 text-foreground/72">
-                  {t("nav.sheetBody")}
-                </p>
               </div>
-              <div className="flex items-center gap-2">
-                <LanguageSwitcher
-                  language={language}
-                  onLanguageChange={handleLanguageChange}
-                />
-                <SheetClose
-                  className={buttonVariants({
-                    variant: "outline",
-                    size: "icon",
-                    className:
-                      "border-brand-gold/55 bg-background text-foreground hover:bg-brand-gold/10",
-                  })}
-                  aria-label={t("nav.closeMenu")}
-                >
-                  <X className="size-4" />
-                </SheetClose>
-              </div>
+              <SheetClose
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "icon",
+                  className:
+                    "border-brand-gold/55 bg-background text-foreground hover:bg-brand-gold/10",
+                })}
+                aria-label={t("nav.closeMenu")}
+              >
+                <X className="size-4" />
+              </SheetClose>
             </div>
 
             <nav aria-label={t("nav.mobilePrimary")} className="mt-5 grid gap-2 sm:grid-cols-2">
@@ -161,7 +153,7 @@ function MobileNavigation({
                     variant: "ghost",
                     size: "lg",
                     className:
-                      "justify-start rounded-[1.1rem] border border-brand-gold/20 bg-[rgba(18,53,44,0.04)] px-4 text-left text-sm uppercase tracking-[0.18em] text-foreground hover:bg-brand-gold/12 hover:text-foreground",
+                      "justify-center rounded-[1.1rem] border border-brand-gold/20 bg-[rgba(18,53,44,0.04)] px-4 text-center text-sm uppercase tracking-[0.18em] text-foreground hover:bg-brand-gold/12 hover:text-foreground",
                   })}
                   onClick={closeSheet}
                 >
@@ -174,12 +166,19 @@ function MobileNavigation({
                   variant: "default",
                   size: "lg",
                   className:
-                    "justify-start rounded-[1.1rem] bg-brand-forest px-4 text-left text-sm uppercase tracking-[0.18em] text-[#f4f4f2] hover:bg-[#21483f]",
+                    "justify-center rounded-[1.1rem] bg-brand-forest px-4 text-center text-sm uppercase tracking-[0.18em] text-[#f4f4f2] hover:bg-[#21483f]",
                 })}
                 onClick={closeSheet}
               >
                 {t("nav.contact")}
               </a>
+              <div className="flex items-center justify-center gap-2 sm:col-span-2">
+                <LanguageSwitcher
+                  language={language}
+                  onLanguageChange={handleLanguageChange}
+                />
+                <ThemeToggle language={language} />
+              </div>
             </nav>
           </div>
         </SheetContent>
@@ -257,6 +256,7 @@ export function SiteShell({
               language={language}
               onLanguageChange={onLanguageChange}
             />
+            <ThemeToggle language={language} />
           </div>
 
           <MobileNavigation
