@@ -158,7 +158,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
             {catalogPreviewSlugs.map((slug, index) => (
               <article
                 key={slug}
-                className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
+                className="overflow-hidden rounded-3xl border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]" 
               >
                 <img
                   src={catalogPreviewImages[slug]}
