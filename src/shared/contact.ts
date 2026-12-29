@@ -1,9 +1,6 @@
-import {
-  contact,
-  localize,
-  type Language,
-  type CatalogProduct,
-} from "./site-data"
+import { getT } from "@/i18n"
+
+import { contact, type Language, type CatalogProduct } from "./site-data"
 
 export type ContactIntent = "product" | "general"
 
@@ -26,29 +23,25 @@ export function buildMailtoHref(
   return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
+function productTitle(t: ReturnType<typeof getT>, product: CatalogProduct) {
+  return t(`catalogData.products.${product.slug}.title`)
+}
+
 export function buildWhatsAppMessage(
   language: Language,
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
+  const t = getT(language)
+
   if (intent === "general" || !product) {
-    return language === "fr"
-      ? "Bonjour ZAT.SOURCING, je souhaite en savoir plus sur vos services."
-      : language === "tr"
-        ? "Merhaba ZAT.SOURCING, hizmetleriniz hakkında daha fazla bilgi almak istiyorum."
-        : "Hello ZAT.SOURCING, I would like to learn more about your services."
+    return t("contact.whatsappGeneral")
   }
 
-  const title = localize(product.title, language)
-  const reference = product.slug
-  const body =
-    language === "fr"
-      ? `Bonjour ZAT.SOURCING, je suis intéressé(e) par ${title} (réf. ${reference}). Merci de me recontacter.`
-      : language === "tr"
-        ? `Merhaba ZAT.SOURCING, ${title} (${reference}) ile ilgileniyorum. Lütfen benimle tekrar iletişime geçin.`
-        : `Hello ZAT.SOURCING, I am interested in ${title} (ref. ${reference}). Please contact me back.`
-
-  return body
+  return t("contact.whatsappProduct", {
+    productTitle: productTitle(t, product),
+    reference: product.slug,
+  })
 }
 
 export function buildEmailSubject(
@@ -56,26 +49,15 @@ export function buildEmailSubject(
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
+  const t = getT(language)
+
   if (intent === "general" || !product) {
-    return localize(
-      {
-        fr: "Demande d'information ZAT.SOURCING",
-        en: "ZAT.SOURCING information request",
-        tr: "ZAT.SOURCING bilgi talebi",
-      },
-      language
-    )
+    return t("contact.emailGeneralSubject")
   }
 
-  const title = localize(product.title, language)
-  return localize(
-    {
-      fr: `Demande produit: ${title}`,
-      en: `Product request: ${title}`,
-      tr: `Ürün talebi: ${title}`,
-    },
-    language
-  )
+  return t("contact.emailProductSubject", {
+    productTitle: productTitle(t, product),
+  })
 }
 
 export function buildEmailBody(
@@ -83,25 +65,14 @@ export function buildEmailBody(
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
+  const t = getT(language)
+
   if (intent === "general" || !product) {
-    return localize(
-      {
-        fr: "Bonjour ZAT.SOURCING,\n\nJe souhaite recevoir plus d'informations sur vos services.",
-        en: "Hello ZAT.SOURCING,\n\nI would like to receive more information about your services.",
-        tr: "Merhaba ZAT.SOURCING,\n\nHizmetleriniz hakkında daha fazla bilgi almak istiyorum.",
-      },
-      language
-    )
+    return t("contact.emailGeneralBody")
   }
 
-  const title = localize(product.title, language)
-  const reference = product.slug
-  return localize(
-    {
-      fr: `Bonjour ZAT.SOURCING,\n\nJe suis intéressé(e) par ${title} (réf. ${reference}).\nMerci de me recontacter.`,
-      en: `Hello ZAT.SOURCING,\n\nI am interested in ${title} (ref. ${reference}).\nPlease contact me back.`,
-      tr: `Merhaba ZAT.SOURCING,\n\n${title} (${reference}) ile ilgileniyorum.\nLütfen benimle tekrar iletişime geçin.`,
-    },
-    language
-  )
+  return t("contact.emailProductBody", {
+    productTitle: productTitle(t, product),
+    reference: product.slug,
+  })
 }

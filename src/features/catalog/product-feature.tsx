@@ -2,13 +2,13 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
+import { getT } from "@/i18n"
 import {
   getCategory,
   getCollection,
   getProduct,
   getRelatedProducts,
   getVertical,
-  localize,
   type CategorySlug,
   type CollectionSlug,
   type Language,
@@ -34,6 +34,7 @@ export function ProductPageFeature({
   collectionSlug,
   productSlug,
 }: ProductPageFeatureProps) {
+  const t = getT(language)
   const product = getProduct(productSlug)
   const vertical = getVertical(verticalSlug)
 
@@ -43,19 +44,15 @@ export function ProductPageFeature({
         <Card className="border-border/70">
           <CardHeader>
             <CardTitle>
-              {language === "fr" ? "Produit introuvable" : language === "tr" ? "Ürün bulunamadı" : "Product not found"}
+              {t("product.notFound")}
             </CardTitle>
             <CardDescription>
-              {language === "fr"
-                ? "Retournez au catalogue pour continuer la navigation."
-                : language === "tr"
-                  ? "Gezintiye devam etmek için kataloğa dönün."
-                  : "Return to the catalog to continue browsing."}
+              {t("product.notFoundBody")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <a href={pathForState({ kind: "catalog", language })} className={buttonVariants({ variant: "outline" })}>
-              {language === "fr" ? "Retour au catalogue" : language === "tr" ? "Kataloğa dön" : "Back to catalog"}
+              {t("common.backToCatalog")}
             </a>
           </CardContent>
         </Card>
@@ -74,19 +71,15 @@ export function ProductPageFeature({
         <Card className="border-border/70">
           <CardHeader>
             <CardTitle>
-              {language === "fr" ? "Produit introuvable" : language === "tr" ? "Ürün bulunamadı" : "Product not found"}
+              {t("product.notFound")}
             </CardTitle>
             <CardDescription>
-              {language === "fr"
-                ? "Le produit ne correspond pas à l'URL demandée."
-                : language === "tr"
-                  ? "Ürün istenen URL ile eşleşmiyor."
-                  : "The product does not match the requested URL."}
+              {t("product.mismatchBody")}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <a href={pathForState({ kind: "catalog", language, verticalSlug })} className={buttonVariants({ variant: "outline" })}>
-              {language === "fr" ? "Retour au catalogue" : language === "tr" ? "Kataloğa dön" : "Back to catalog"}
+              {t("common.backToCatalog")}
             </a>
           </CardContent>
         </Card>
@@ -97,23 +90,27 @@ export function ProductPageFeature({
   const category = getCategory(product.categorySlug)
   const collection = getCollection(product.collectionSlug)
   const relatedProducts = getRelatedProducts(product.slug)
+  const title = t(`catalogData.products.${product.slug}.title`)
+  const excerpt = t(`catalogData.products.${product.slug}.excerpt`)
+  const description = t(`catalogData.products.${product.slug}.description`)
+  const status = t(`catalogData.products.${product.slug}.status`)
 
   return (
     <div className="space-y-12 pb-20">
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
         <div className="space-y-6">
           <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary">{localize(vertical.label, language)}</Badge>
-            {category && <Badge variant="outline">{localize(category.label, language)}</Badge>}
-            {collection && <Badge variant="outline">{localize(collection.label, language)}</Badge>}
-            <Badge variant="outline">{localize(product.status, language)}</Badge>
+            <Badge variant="secondary">{t(`catalogData.verticals.${vertical.slug}.label`)}</Badge>
+            {category && <Badge variant="outline">{t(`catalogData.categories.${category.slug}.label`)}</Badge>}
+            {collection && <Badge variant="outline">{t(`catalogData.collections.${collection.slug}.label`)}</Badge>}
+            <Badge variant="outline">{status}</Badge>
           </div>
           <div className="space-y-4">
             <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-              {localize(product.title, language)}
+              {title}
             </h1>
             <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
-              {localize(product.description, language)}
+              {description}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -122,17 +119,17 @@ export function ProductPageFeature({
               href={pathForState({ kind: "catalog", language, verticalSlug })}
               className={buttonVariants({ variant: "ghost" })}
             >
-              {language === "fr" ? "Retour vertical" : language === "tr" ? "Dikeye dön" : "Back to vertical"}
+              {t("common.backToVertical")}
             </a>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {product.attributes.map((attribute) => (
-              <Card key={localize(attribute.label, language)} className="border-border/70 bg-muted/20">
+              <Card key={`${attribute.label}-${attribute.value}`} className="border-border/70 bg-muted/20">
                 <CardContent className="p-4">
                   <div className="text-xs font-semibold uppercase tracking-[0.24em] text-primary">
-                    {localize(attribute.label, language)}
+                    {t(`catalogData.attributes.labels.${attribute.label}`)}
                   </div>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{localize(attribute.value, language)}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{t(`catalogData.attributes.values.${attribute.value}`)}</p>
                 </CardContent>
               </Card>
             ))}
@@ -141,19 +138,15 @@ export function ProductPageFeature({
 
         <Card className="overflow-hidden border-border/70">
           <div className="aspect-4/3 overflow-hidden bg-muted/30">
-            <img src={product.image} alt={localize(product.title, language)} className="h-full w-full object-cover" />
+            <img src={product.image} alt={title} className="h-full w-full object-cover" />
           </div>
           <CardHeader>
-            <CardTitle>{localize(product.title, language)}</CardTitle>
-            <CardDescription className="leading-7">{localize(product.excerpt, language)}</CardDescription>
+            <CardTitle>{title}</CardTitle>
+            <CardDescription className="leading-7">{excerpt}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="rounded-2xl border border-border/60 bg-muted/30 p-4 text-sm leading-7 text-muted-foreground">
-              {language === "fr"
-                ? "Le prix public n'est pas affiché. La fiche renvoie vers un contact direct qualifié."
-                : language === "tr"
-                  ? "Açık fiyat gösterilmez. Kart doğrudan nitelikli iletişime yönlendirir."
-                  : "No public price is shown. The product card routes directly to qualified contact."}
+              {t("product.noPublicPriceNote")}
             </div>
           </CardContent>
         </Card>
@@ -164,14 +157,10 @@ export function ProductPageFeature({
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border/60 pb-5">
           <div>
             <p className="text-sm uppercase tracking-[0.24em] text-primary">
-              {language === "fr" ? "Produits liés" : language === "tr" ? "İlgili ürünler" : "Related products"}
+              {t("product.relatedLabel")}
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              {language === "fr"
-                ? "Continuer à explorer des produits proches"
-                : language === "tr"
-                  ? "Yakın ürünleri keşfetmeye devam edin"
-                  : "Continue exploring nearby products"}
+              {t("product.relatedTitle")}
             </h2>
           </div>
         </div>

@@ -1,11 +1,10 @@
 import { buttonVariants } from "@/components/ui/button"
+import { getT } from "@/i18n"
 import {
-  localize,
   processSteps,
   servicePillars,
-  siteCopy,
-  text,
   type Language,
+  type VerticalSlug,
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
@@ -14,43 +13,16 @@ type HomePageFeatureProps = {
   language: Language
 }
 
-const catalogSectionCopy = {
-  seeMore: siteCopy.catalogSeeMoreCta,
-  pricingNote: text(
-    "Prix publics masqués",
-    "Public pricing hidden",
-    "Halka açık fiyat yok"
-  ),
+const catalogPreviewSlugs = ["construction", "vehicles"] as const satisfies readonly VerticalSlug[]
+
+const catalogPreviewImages: Record<(typeof catalogPreviewSlugs)[number], string> = {
+  construction: "/assets/img3.webp",
+  vehicles: "/assets/img4.webp",
 }
 
-const catalogPreviewCards = [
-  {
-    slug: "construction",
-    image: "/assets/img3.webp",
-    label: text(
-      "Building & Interior Materials",
-      "Building & Interior Materials",
-      "İnşaat ve İç Mekan Malzemeleri"
-    ),
-    summary: text(
-      "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes.",
-      "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes.",
-      "Fayanslar, kapılar, banyo armatürleri, aynalar, alüminyum sistemler ve mimari kaplamalar."
-    ),
-  },
-  {
-    slug: "vehicles",
-    image: "/assets/img4.webp",
-    label: text("Vehicles", "Vehicles", "Araçlar"),
-    summary: text(
-      "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
-      "Passenger cars, SUVs, vans, pickups, and commercial vehicles sourced from the Turkish market.",
-      "Türkiye pazarından temin edilen binek otomobiller, SUV'lar, van'ler, pickup'lar ve ticari araçlar."
-    ),
-  },
-] as const
-
 export function HomePageFeature({ language }: HomePageFeatureProps) {
+  const t = getT(language)
+
   return (
     <div className="bg-background text-foreground">
       <section
@@ -73,13 +45,13 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
             <div className="flex max-w-3xl flex-col justify-end gap-6 rounded-[2rem] border border-brand-gold/30 bg-[rgba(18,53,44,0.56)] p-6 shadow-[0_24px_70px_-40px_rgba(0,0,0,0.7)] backdrop-blur-[2px] sm:p-8 lg:mt-auto lg:max-w-2xl lg:p-10">
               <div className="space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-                  {localize(siteCopy.heroEyebrow, language)}
+                  {t("home.heroEyebrow")}
                 </p>
                 <h1 className="max-w-3xl font-heading text-5xl leading-[0.98] tracking-[-0.04em] text-balance sm:text-6xl lg:text-7xl">
-                  {localize(siteCopy.heroHeadline, language)}
+                  {t("home.heroHeadline")}
                 </h1>
                 <p className="max-w-2xl text-base leading-8 text-[#f4f4f2]/82 sm:text-lg">
-                  {localize(siteCopy.heroBody, language)}
+                  {t("home.heroBody")}
                 </p>
               </div>
 
@@ -92,7 +64,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                       "bg-brand-gold text-primary-foreground shadow-[0_18px_35px_-24px_rgba(196,162,101,0.9)] hover:bg-[#d1b27a]",
                   })}
                 >
-                  {localize(siteCopy.heroPrimaryCta, language)}
+                  {t("home.heroPrimaryCta")}
                 </a>
                 <a
                   href="#contact"
@@ -103,7 +75,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                       "border-brand-gold/60 bg-transparent text-[#f4f4f2] hover:bg-brand-gold/10 hover:text-[#f4f4f2]",
                   })}
                 >
-                  {localize(siteCopy.heroSecondaryCta, language)}
+                  {t("home.heroSecondaryCta")}
                 </a>
               </div>
             </div>
@@ -118,20 +90,20 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[1fr_0.92fr] lg:px-8 lg:py-24">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-              {localize(siteCopy.slogan, language)}
+              {t("home.slogan")}
             </p>
             <h2 className="max-w-3xl font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
-              {localize(siteCopy.bridgeHeadline, language)}
+              {t("home.bridgeHeadline")}
             </h2>
             <p className="max-w-2xl text-lg leading-8 text-foreground/78">
-              {localize(siteCopy.bridgeBody, language)}
+              {t("home.bridgeBody")}
             </p>
             <div className="rounded-[1.5rem] border border-brand-gold/35 bg-brand-forest p-6 text-[#f4f4f2] shadow-[0_16px_42px_-30px_rgba(18,53,44,0.65)]">
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                {localize(siteCopy.tagline, language)}
+                {t("home.tagline")}
               </p>
               <p className="mt-4 text-sm leading-7 text-[#f4f4f2]/82">
-                {localize(siteCopy.showcaseBody, language)}
+                {t("home.showcaseBody")}
               </p>
             </div>
           </div>
@@ -160,26 +132,26 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
           <div className="flex flex-col gap-4 border-b-[3px] border-brand-gold pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-3xl space-y-2">
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-                {localize(siteCopy.catalogHeadline, language)}
+                {t("home.catalogHeadline")}
               </p>
               <h2 className="font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
-                {localize(siteCopy.catalogSectionTitle, language)}
+                {t("home.catalogSectionTitle")}
               </h2>
             </div>
             <p className="max-w-xl text-sm leading-7 text-foreground/72">
-              {localize(siteCopy.showcaseBody, language)}
+              {t("home.showcaseBody")}
             </p>
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
-            {catalogPreviewCards.map((card, index) => (
+            {catalogPreviewSlugs.map((slug, index) => (
               <article
-                key={card.slug}
+                key={slug}
                 className="overflow-hidden border border-brand-gold/40 bg-card shadow-[0_14px_40px_-28px_rgba(18,53,44,0.5)]"
               >
                 <img
-                  src={card.image}
-                  alt={localize(card.label, language)}
+                  src={catalogPreviewImages[slug]}
+                  alt={t(`catalogData.verticals.${slug}.label`)}
                   loading="lazy"
                   fetchPriority="low"
                   decoding="async"
@@ -191,10 +163,10 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                       {String(index + 1).padStart(2, "0")}
                     </p>
                     <h3 className="font-heading text-2xl leading-tight tracking-[-0.03em] text-foreground">
-                      {localize(card.label, language)}
+                      {t(`catalogData.verticals.${slug}.label`)}
                     </h3>
                     <p className="text-sm leading-7 text-foreground/75">
-                      {localize(card.summary, language)}
+                      {t(`catalogData.verticals.${slug}.summary`)}
                     </p>
                   </div>
                   <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
@@ -202,7 +174,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                       href={pathForState({
                         kind: "catalog",
                         language,
-                        verticalSlug: card.slug,
+                        verticalSlug: slug,
                       })}
                       className={buttonVariants({
                         size: "sm",
@@ -210,10 +182,10 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                           "bg-brand-forest text-[#f4f4f2] hover:bg-[#21483f]",
                       })}
                     >
-                      {localize(catalogSectionCopy.seeMore, language)}
+                      {t("home.catalogSeeMoreCta")}
                     </a>
                     <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
-                      {localize(catalogSectionCopy.pricingNote, language)}
+                      {t("home.pricingNote")}
                     </p>
                   </footer>
                 </div>
@@ -230,30 +202,30 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-8 lg:py-24">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-              {localize(siteCopy.servicesHeadline, language)}
+              {t("home.servicesHeadline")}
             </p>
             <h2 className="max-w-2xl font-heading text-4xl leading-tight tracking-[-0.03em] text-foreground text-balance sm:text-5xl">
-              {localize(siteCopy.servicesSectionTitle, language)}
+              {t("home.servicesSectionTitle")}
             </h2>
             <p className="max-w-xl text-lg leading-8 text-foreground/78">
-              {localize(siteCopy.processBody, language)}
+              {t("home.processBody")}
             </p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {servicePillars.map((pillar, index) => (
+            {servicePillars.map((index) => (
               <article
-                key={localize(pillar.title, language)}
+                key={index}
                 className="rounded-[1.5rem] border border-brand-gold/35 bg-card p-5 shadow-[0_12px_30px_-22px_rgba(18,53,44,0.55)]"
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="mt-3 font-heading text-xl leading-tight tracking-[-0.02em] text-foreground">
-                  {localize(pillar.title, language)}
+                  {t(`catalogData.servicePillars.${index}.title`)}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-foreground/75">
-                  {localize(pillar.body, language)}
+                  {t(`catalogData.servicePillars.${index}.body`)}
                 </p>
               </article>
             ))}
@@ -268,13 +240,13 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.78fr_1.22fr] lg:px-8 lg:py-24">
           <div className="space-y-4">
             <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-              {localize(siteCopy.processHeadline, language)}
+              {t("home.processHeadline")}
             </p>
             <h2 className="max-w-2xl font-heading text-4xl leading-tight tracking-[-0.03em] text-balance sm:text-5xl">
-              {localize(siteCopy.processSectionTitle, language)}
+              {t("home.processSectionTitle")}
             </h2>
             <p className="max-w-xl text-lg leading-8 text-[#f4f4f2]/82">
-              {localize(siteCopy.processBody, language)}
+              {t("home.processBody")}
             </p>
           </div>
 
@@ -289,14 +261,14 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                     {String(step.step).padStart(2, "0")}
                   </span>
                   <p className="text-xs font-semibold uppercase tracking-[0.28em] text-primary">
-                    Step {String(step.step).padStart(2, "0")}
+                    {t("home.stepLabel", { step: String(step.step).padStart(2, "0") })}
                   </p>
                 </div>
                 <h3 className="mt-4 font-heading text-xl leading-tight text-[#f4f4f2]">
-                  {localize(step.title, language)}
+                  {t(`catalogData.processSteps.${step.step}.title`)}
                 </h3>
                 <p className="mt-3 text-sm leading-7 text-[#f4f4f2]/80">
-                  {localize(step.body, language)}
+                  {t(`catalogData.processSteps.${step.step}.body`)}
                 </p>
               </li>
             ))}
@@ -312,13 +284,13 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
           <div className="grid gap-8 rounded-[2rem] border-[3px] border-brand-gold bg-brand-forest p-6 text-[#f4f4f2] shadow-[0_30px_80px_-40px_rgba(18,53,44,0.7)] lg:grid-cols-[1fr_auto] lg:items-center lg:p-8">
             <div className="max-w-2xl space-y-4">
               <p className="text-xs font-semibold uppercase tracking-[0.32em] text-primary">
-                {localize(siteCopy.contactHeadline, language)}
+                {t("home.contactHeadline")}
               </p>
               <h2 className="font-heading text-4xl leading-tight tracking-[-0.03em] text-balance sm:text-5xl">
-                {localize(siteCopy.tagline, language)}
+                {t("home.tagline")}
               </h2>
               <p className="max-w-2xl text-lg leading-8 text-[#f4f4f2]/82">
-                {localize(siteCopy.contactBody, language)}
+                {t("home.contactBody")}
               </p>
               <ContactButtons language={language} />
             </div>
