@@ -68,12 +68,12 @@ function TikTokIcon({ className }: { className?: string }) {
 const footerSocialLinks = [
   {
     labelKey: "footer.instagram",
-    href: "https://instagram.com/zat.sourcing",
+    href: "https://www.instagram.com/zat.sourcing.turquie?avpt=MWZuM3VybGduaDV6Mw%3D%3D&utm_source=qr",
     icon: InstagramIcon,
   },
   {
     labelKey: "footer.tiktok",
-    href: "https://tiktok.com/@zat.sourcing",
+    href: "https://www.tiktok.com/@zat.sourcing?_r=1&_t=ZS-9BhRi4YXfxE",
     icon: TikTokIcon,
   },
 ] as const
