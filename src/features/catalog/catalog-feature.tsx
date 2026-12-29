@@ -49,7 +49,7 @@ export function CatalogPageFeature({
             {t("catalog.chooseVerticalBody")}
           </p>
         </div>
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {verticals.map((vertical) => (
             <Card key={vertical.slug} className="overflow-hidden border-border/70">
               <div className="aspect-4/3 overflow-hidden bg-muted/30">
