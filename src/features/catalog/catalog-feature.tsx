@@ -62,7 +62,7 @@ export function CatalogPageFeature({
               </CardHeader>
               <CardContent>
                 <a
-                  href={pathForState({ kind: "catalog", language, verticalSlug: vertical.slug })}
+                  href={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
                   className={buttonVariants({ size: "lg" })}
                 >
                   {t("catalog.explore")}
@@ -89,7 +89,7 @@ export function CatalogPageFeature({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <a href={pathForState({ kind: "catalog", language })} className={buttonVariants({ variant: "outline" })}>
+            <a href={pathForState({ kind: "catalog" })} className={buttonVariants({ variant: "outline" })}>
               {t("common.backToCatalog")}
             </a>
           </CardContent>
@@ -136,7 +136,7 @@ export function CatalogPageFeature({
               </CardHeader>
               <CardContent>
                 <a
-                  href={pathForState({ kind: "catalog", language, verticalSlug: vertical.slug, categorySlug: category.slug })}
+                  href={pathForState({ kind: "catalog", verticalSlug: vertical.slug, categorySlug: category.slug })}
                   className={buttonVariants({ variant: "outline" })}
                 >
                   {t("catalog.view")}
@@ -160,7 +160,7 @@ export function CatalogPageFeature({
               {activeCategory && <p className="mt-2 max-w-2xl text-muted-foreground">{t(`catalogData.categories.${activeCategory.slug}.summary`)}</p>}
             </div>
             <a
-              href={pathForState({ kind: "catalog", language, verticalSlug: vertical.slug })}
+              href={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToVertical")}
@@ -178,7 +178,6 @@ export function CatalogPageFeature({
                   <a
                     href={pathForState({
                       kind: "catalog",
-                      language,
                       verticalSlug: vertical.slug,
                       categorySlug,
                       collectionSlug: collection.slug,
@@ -207,7 +206,7 @@ export function CatalogPageFeature({
               {activeCollection && <p className="mt-2 max-w-2xl text-muted-foreground">{t(`catalogData.collections.${activeCollection.slug}.summary`)}</p>}
             </div>
             <a
-              href={pathForState({ kind: "catalog", language, verticalSlug: vertical.slug, categorySlug })}
+              href={pathForState({ kind: "catalog", verticalSlug: vertical.slug, categorySlug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToCategory")}
@@ -221,7 +220,6 @@ export function CatalogPageFeature({
                 product={product}
                 href={pathForState({
                   kind: "product",
-                  language,
                   verticalSlug: vertical.slug,
                   categorySlug: product.categorySlug,
                   collectionSlug,
@@ -243,7 +241,7 @@ export function CatalogPageFeature({
               </h2>
             </div>
             <a
-              href={pathForState({ kind: "catalog", language, verticalSlug: vertical.slug })}
+              href={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToVertical")}
@@ -257,7 +255,6 @@ export function CatalogPageFeature({
                 product={product}
                 href={pathForState({
                   kind: "product",
-                  language,
                   verticalSlug: vertical.slug,
                   categorySlug: product.categorySlug,
                   collectionSlug: product.collectionSlug,
@@ -287,7 +284,6 @@ export function CatalogPageFeature({
                 product={product}
                 href={pathForState({
                   kind: "product",
-                  language,
                   verticalSlug: vertical.slug,
                   categorySlug: product.categorySlug,
                   collectionSlug: product.collectionSlug,

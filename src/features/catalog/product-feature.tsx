@@ -51,7 +51,7 @@ export function ProductPageFeature({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <a href={pathForState({ kind: "catalog", language })} className={buttonVariants({ variant: "outline" })}>
+            <a href={pathForState({ kind: "catalog" })} className={buttonVariants({ variant: "outline" })}>
               {t("common.backToCatalog")}
             </a>
           </CardContent>
@@ -78,7 +78,7 @@ export function ProductPageFeature({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <a href={pathForState({ kind: "catalog", language, verticalSlug })} className={buttonVariants({ variant: "outline" })}>
+            <a href={pathForState({ kind: "catalog", verticalSlug })} className={buttonVariants({ variant: "outline" })}>
               {t("common.backToCatalog")}
             </a>
           </CardContent>
@@ -116,7 +116,7 @@ export function ProductPageFeature({
           <div className="flex flex-wrap gap-3">
             <ContactButtons language={language} product={product} />
             <a
-              href={pathForState({ kind: "catalog", language, verticalSlug })}
+              href={pathForState({ kind: "catalog", verticalSlug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToVertical")}
@@ -172,7 +172,6 @@ export function ProductPageFeature({
               product={related}
               href={pathForState({
                 kind: "product",
-                language,
                 verticalSlug: related.verticalSlug,
                 categorySlug: related.categorySlug,
                 collectionSlug: related.collectionSlug,

@@ -18,7 +18,7 @@ describe("CatalogPageFeature", () => {
     expect(html).toContain("Cosmetics")
     expect(html).toContain("/assets/cos.webp")
     expect(html).toContain(
-      pathForState({ kind: "catalog", language: "en", verticalSlug: "cosmetics" })
+      pathForState({ kind: "catalog", verticalSlug: "cosmetics" })
     )
   })
 
@@ -34,7 +34,6 @@ describe("CatalogPageFeature", () => {
     expect(html).toContain(
       pathForState({
         kind: "product",
-        language: "en",
         verticalSlug: "cosmetics",
         categorySlug: "skincare",
         collectionSlug: "face-care",

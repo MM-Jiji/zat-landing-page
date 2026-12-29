@@ -1,11 +1,7 @@
 import { useEffect } from "react"
 
 import { SiteShell } from "@/shared/layout/site-shell"
-import {
-  ensureLanguagePath,
-  parseRoute,
-  switchLanguagePath,
-} from "@/shared/navigation"
+import { parseRoute, pathForState } from "@/shared/navigation"
 import { type Language } from "@/shared/site-data"
 import { CatalogPage } from "@/pages/catalog-page"
 import { HomePage } from "@/pages/home-page"
@@ -16,9 +12,7 @@ export function App() {
   const parsedRoute = parseRoute(pathname)
   const language: Language = "en"
 
-  const canonicalPath = parsedRoute
-    ? switchLanguagePath(pathname, language)
-    : ensureLanguagePath(pathname, language)
+  const canonicalPath = parsedRoute ? pathForState(parsedRoute) : pathname
 
   useEffect(() => {
     if (window.location.pathname !== canonicalPath) {
@@ -26,10 +20,9 @@ export function App() {
     }
   }, [canonicalPath])
 
-  const handleLanguageChange = (nextLanguage: Language) => {
-    window.location.assign(
-      switchLanguagePath(window.location.pathname, nextLanguage)
-    )
+  const handleLanguageChange = (_nextLanguage: Language) => {
+    void _nextLanguage
+    window.location.assign(window.location.pathname)
   }
 
   const homeHref = "/"

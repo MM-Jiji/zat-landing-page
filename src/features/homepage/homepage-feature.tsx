@@ -62,7 +62,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={pathForState({ kind: "catalog", language })}
+                  href={pathForState({ kind: "catalog" })}
                   className={buttonVariants({
                     size: "lg",
                     className:
@@ -143,6 +143,15 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                 {t("home.catalogSectionTitle")}
               </h2>
             </div>
+            <p>
+              <a
+                href={pathForState({ kind: "catalog" })}
+                className="inline-flex items-center gap-2  text-sm font-semibold text-brand-gold transition hover:text-brand-gold/80"
+              >
+                {t("home.catalogSeeMoreCta")}
+                <span aria-hidden="true">→</span>
+              </a>
+            </p>
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-3">
@@ -175,7 +184,6 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                     <a
                       href={pathForState({
                         kind: "catalog",
-                        language,
                         verticalSlug: slug,
                       })}
                       className={buttonVariants({

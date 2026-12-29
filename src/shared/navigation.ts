@@ -1,7 +1,5 @@
+import { isLanguage } from "./site-data"
 import {
-  isLanguage,
-  languages,
-  type Language,
   type ProductSlug,
   type VerticalSlug,
   type CategorySlug,
@@ -13,54 +11,22 @@ export type RouteKind = "home" | "catalog" | "product"
 export type RouteState =
   | {
       kind: "home"
-      language: Language
     }
   | {
       kind: "catalog"
-      language: Language
       verticalSlug?: VerticalSlug
       categorySlug?: CategorySlug
       collectionSlug?: CollectionSlug
     }
   | {
       kind: "product"
-      language: Language
       verticalSlug: VerticalSlug
       categorySlug: CategorySlug
       collectionSlug: CollectionSlug
       productSlug: ProductSlug
     }
 
-const ROOTS = new Set(["", "/"])
 const CATALOG_ROOT = "catalog"
-
-export function normalizeLanguage(input: string | null | undefined): Language {
-  if (input && isLanguage(input)) {
-    return input
-  }
-
-  return "en"
-}
-
-export function detectPreferredLanguage(
-  _pathname: string,
-  _navigatorLanguages: readonly string[] = [],
-  _storedLanguage?: string | null
-): Language {
-  void _navigatorLanguages
-  void _storedLanguage
-  return "en"
-}
-
-function stripLanguagePrefix(pathname: string) {
-  const segments = pathname.split("/").filter(Boolean)
-  if (segments.length > 0 && isLanguage(segments[0])) {
-    const stripped = `/${segments.slice(1).join("/")}`
-    return stripped === "/" ? "/" : stripped
-  }
-
-  return pathname.startsWith("/") ? pathname : `/${pathname}`
-}
 
 export function parseRoute(pathname: string): RouteState | null {
   const segments = pathname.split("/").filter(Boolean)
@@ -76,18 +42,17 @@ export function parseRoute(pathname: string): RouteState | null {
   const [section, verticalSlug, categorySlug, collectionSlug, productSlug] = routeSegments
 
   if (!section) {
-    return { kind: "home", language: "en" }
+    return { kind: "home" }
   }
 
   if (section === CATALOG_ROOT) {
     if (!verticalSlug) {
-      return { kind: "catalog", language: "en" }
+      return { kind: "catalog" }
     }
 
     if (!categorySlug) {
       return {
         kind: "catalog",
-        language: "en",
         verticalSlug: verticalSlug as VerticalSlug,
       }
     }
@@ -95,7 +60,6 @@ export function parseRoute(pathname: string): RouteState | null {
     if (!collectionSlug) {
       return {
         kind: "catalog",
-        language: "en",
         verticalSlug: verticalSlug as VerticalSlug,
         categorySlug: categorySlug as CategorySlug,
       }
@@ -104,7 +68,6 @@ export function parseRoute(pathname: string): RouteState | null {
     if (!productSlug) {
       return {
         kind: "catalog",
-        language: "en",
         verticalSlug: verticalSlug as VerticalSlug,
         categorySlug: categorySlug as CategorySlug,
         collectionSlug: collectionSlug as CollectionSlug,
@@ -113,7 +76,6 @@ export function parseRoute(pathname: string): RouteState | null {
 
     return {
       kind: "product",
-      language: "en",
       verticalSlug: verticalSlug as VerticalSlug,
       categorySlug: categorySlug as CategorySlug,
       collectionSlug: collectionSlug as CollectionSlug,
@@ -151,45 +113,3 @@ export function pathForState(state: RouteState): string {
     state.productSlug,
   ].join("/")}`
 }
-
-export function ensureLanguagePath(pathname: string, _language: Language) {
-  void _language
-  const parsed = parseRoute(pathname)
-  if (parsed) {
-    return pathForState(parsed)
-  }
-
-  if (ROOTS.has(pathname)) {
-    return "/"
-  }
-
-  return stripLanguagePrefix(pathname)
-}
-
-export function switchLanguagePath(pathname: string, language: Language) {
-  return ensureLanguagePath(pathname, language)
-}
-
-export function routeFromPath(pathname: string): RouteState {
-  const parsed = parseRoute(pathname)
-  if (parsed) {
-    return parsed
-  }
-
-  return {
-    kind: "home",
-    language: "en",
-  }
-}
-
-export function isCatalogPath(pathname: string) {
-  const segments = pathname.split("/").filter(Boolean)
-  return segments[0] === CATALOG_ROOT || (isLanguage(segments[0]) && segments[1] === CATALOG_ROOT)
-}
-
-export function supportedLanguageFromPath(pathname: string) {
-  const route = parseRoute(pathname)
-  return route?.language ?? null
-}
-
-export { languages }

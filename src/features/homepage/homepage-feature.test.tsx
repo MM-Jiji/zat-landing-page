@@ -61,13 +61,13 @@ describe("HomePageFeature", () => {
     expect(html).toContain("/assets/cos.webp")
     expect(html).toMatch(/grid gap-5 lg:grid-cols-3/)
     expect(html).toContain(
-      pathForState({ kind: "catalog", language: "en", verticalSlug: "construction" })
+      pathForState({ kind: "catalog", verticalSlug: "construction" })
     )
     expect(html).toContain(
-      pathForState({ kind: "catalog", language: "en", verticalSlug: "vehicles" })
+      pathForState({ kind: "catalog", verticalSlug: "vehicles" })
     )
     expect(html).toContain(
-      pathForState({ kind: "catalog", language: "en", verticalSlug: "cosmetics" })
+      pathForState({ kind: "catalog", verticalSlug: "cosmetics" })
     )
     expect(html).toContain("See more")
     expect(html).toContain(
