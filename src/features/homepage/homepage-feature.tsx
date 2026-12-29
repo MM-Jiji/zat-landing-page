@@ -138,9 +138,6 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                 {t("home.catalogSectionTitle")}
               </h2>
             </div>
-            <p className="max-w-xl text-sm leading-7 text-foreground/72">
-              {t("home.showcaseBody")}
-            </p>
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
@@ -184,9 +181,6 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                     >
                       {t("home.catalogSeeMoreCta")}
                     </a>
-                    <p className="text-xs font-semibold uppercase tracking-[0.24em] text-foreground/60">
-                      {t("home.pricingNote")}
-                    </p>
                   </footer>
                 </div>
               </article>
@@ -224,9 +218,6 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                 <h3 className="mt-3 font-heading text-xl leading-tight tracking-[-0.02em] text-foreground">
                   {t(`catalogData.servicePillars.${index}.title`)}
                 </h3>
-                <p className="mt-3 text-sm leading-7 text-foreground/75">
-                  {t(`catalogData.servicePillars.${index}.body`)}
-                </p>
               </article>
             ))}
           </div>

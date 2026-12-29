@@ -34,30 +34,29 @@
     "copyright": "©{{year}} ZAT.SOURCING. All rights reserved.",
     "address": "123 Placeholder Street, Şişli, 34394 Istanbul, Türkiye",
     "email": "info@zatsourcing.example.com",
-    "phone": "+90 555 000 00 00",
+    "phone": "+90 543 143 88 76",
     "instagram": "Instagram",
     "tiktok": "TikTok"
   },
   "home": {
-    "slogan": "Turkey - Africa Business Bridge",
+    "slogan": "Your International Business Bridge",
     "tagline": "Your Trusted Sourcing & Export Partner",
-    "heroEyebrow": "Turkey · Africa · Europe",
-    "heroHeadline": "Modern sourcing from Turkey, built for serious buyers.",
-    "heroBody": "Explore a curated catalog of construction materials and vehicles, then move directly into a qualified WhatsApp or email conversation.",
+    "heroEyebrow": "International Sourcing",
+    "heroHeadline": "Modern sourcing, built for serious buyers.",
+    "heroBody": "Construction materials and furniture from Turkey, vehicles from the United Arab Emirates, and more on request. Contact us on WhatsApp or by email.",
     "heroPrimaryCta": "Explore the catalog",
     "heroSecondaryCta": "Contact us",
-    "showcaseBody": "The site presents both commercial verticals and routes visitors toward qualified contact.",
+    "showcaseBody": "Tell us what you need. We find the right supplier for you.",
     "bridgeHeadline": "A bridge between markets",
     "bridgeBody": "ZAT.SOURCING supports businesses seeking products and reliable supplier connections in Turkey and across international markets. We coordinate sourcing, commercial communication and export processes according to each client's requirements.",
-    "catalogHeadline": "Two commercial verticals",
+    "catalogHeadline": "CATALOG",
     "catalogSectionTitle": "A preview of the ZAT.SOURCING catalog",
     "catalogSeeMoreCta": "See more",
-    "pricingNote": "Public pricing hidden",
     "servicesHeadline": "Six service pillars",
     "servicesSectionTitle": "The pillars that shape the ZAT.SOURCING offer",
     "processHeadline": "Export process in five steps",
     "processSectionTitle": "A clear chain from product choice to export coordination",
-    "processBody": "Each step is designed to reduce noise and keep the contact path direct.",
+    "processBody": "From finding a supplier to shipping, we support you at every step.",
     "contactHeadline": "Talk to ZAT.SOURCING",
     "contactBody": "Use WhatsApp for the fastest reply, or email the team for a more formal request.",
     "stepLabel": "Step {{step}}"
@@ -343,7 +342,7 @@
       },
       "3": {
         "title": "Production and quality control",
-        "body": "The order is monitored in Turkey with quality follow-up before export."
+        "body": "We follow your order closely and check quality before export."
       },
       "4": {
         "title": "Packaging and export preparation",
@@ -356,28 +355,22 @@
     },
     "servicePillars": {
       "0": {
-        "title": "Product sourcing",
-        "body": "Find the right products for a project or market."
+        "title": "Product sourcing"
       },
       "1": {
-        "title": "Manufacturer and supplier search",
-        "body": "Search Turkish suppliers and suitable showrooms."
+        "title": "Manufacturer and supplier search"
       },
       "2": {
-        "title": "Commercial intermediation",
-        "body": "Bridge the buyer and supplier conversation with clarity."
+        "title": "Commercial intermediation"
       },
       "3": {
-        "title": "Private label and OEM",
-        "body": "Support branded and custom production requests."
+        "title": "Private label and OEM"
       },
       "4": {
-        "title": "Order and quality follow-up",
-        "body": "Track the request through production and quality control."
+        "title": "Order and quality follow-up"
       },
       "5": {
-        "title": "Export and shipping coordination",
-        "body": "Coordinate the final export and delivery path."
+        "title": "Export and shipping coordination"
       }
     }
   }
