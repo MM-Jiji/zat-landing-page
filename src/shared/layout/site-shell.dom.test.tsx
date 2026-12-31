@@ -108,8 +108,6 @@ function renderShell() {
   return render(
     <ThemeProvider disableTransitionOnChange={false}>
       <SiteShell
-        language="en"
-        onLanguageChange={() => {}}
         homeHref="/"
         contactHref="/#contact"
       >
@@ -123,7 +121,7 @@ describe("ThemeToggle", () => {
   it("shows a moon with a 'switch to dark' label in light mode and flips to dark on click", async () => {
     await render(
       <ThemeProvider defaultTheme="light" disableTransitionOnChange={false}>
-        <ThemeToggle language="en" />
+        <ThemeToggle />
       </ThemeProvider>
     )
 
@@ -143,7 +141,7 @@ describe("ThemeToggle", () => {
 
     await render(
       <ThemeProvider disableTransitionOnChange={false}>
-        <ThemeToggle language="en" />
+        <ThemeToggle />
       </ThemeProvider>
     )
 
@@ -162,7 +160,7 @@ describe("ThemeToggle", () => {
 
     await render(
       <ThemeProvider disableTransitionOnChange={false}>
-        <ThemeToggle language="en" />
+        <ThemeToggle />
       </ThemeProvider>
     )
 
@@ -239,8 +237,6 @@ describe("SiteShell back chrome", () => {
     return render(
       <ThemeProvider disableTransitionOnChange={false}>
         <SiteShell
-          language="en"
-          onLanguageChange={() => {}}
           homeHref="/"
           contactHref="/#contact"
           chrome="back"

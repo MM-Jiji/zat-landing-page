@@ -3,15 +3,10 @@ import { getT } from "@/i18n"
 import {
   processSteps,
   servicePillars,
-  type Language,
   type VerticalSlug,
 } from "@/shared/site-data"
 import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { pathForState } from "@/shared/navigation"
-
-type HomePageFeatureProps = {
-  language: Language
-}
 
 const catalogPreviewSlugs = [
   "construction",
@@ -25,8 +20,8 @@ const catalogPreviewImages: Record<(typeof catalogPreviewSlugs)[number], string>
   vehicles: "/assets/img4.webp",
 }
 
-export function HomePageFeature({ language }: HomePageFeatureProps) {
-  const t = getT(language)
+export function HomePageFeature() {
+  const t = getT()
 
   return (
     <div className="bg-background text-foreground">
@@ -182,10 +177,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
                   </div>
                   <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
                     <a
-                      href={pathForState({
-                        kind: "catalog",
-                        verticalSlug: slug,
-                      })}
+                      href={pathForState({kind: "catalog"})}
                       className={buttonVariants({
                         size: "sm",
                         className:
@@ -296,7 +288,7 @@ export function HomePageFeature({ language }: HomePageFeatureProps) {
               <p className="max-w-2xl text-lg leading-8 text-[#f4f4f2]/82">
                 {t("home.contactBody")}
               </p>
-              <ContactButtons language={language} />
+              <ContactButtons />
             </div>
             <div className="overflow-hidden rounded-[1.5rem] border border-brand-gold/40 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)]">
               <img

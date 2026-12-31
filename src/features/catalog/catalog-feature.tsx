@@ -13,7 +13,6 @@ import {
   verticals,
   type CategorySlug,
   type CollectionSlug,
-  type Language,
   type VerticalSlug,
 } from "@/shared/site-data"
 import { pathForState } from "@/shared/navigation"
@@ -21,19 +20,17 @@ import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { ProductCard } from "@/shared/product-card"
 
 type CatalogPageFeatureProps = {
-  language: Language
   verticalSlug?: VerticalSlug
   categorySlug?: CategorySlug
   collectionSlug?: CollectionSlug
 }
 
 export function CatalogPageFeature({
-  language,
   verticalSlug,
   categorySlug,
   collectionSlug,
 }: CatalogPageFeatureProps) {
-  const t = getT(language)
+  const t = getT()
 
   if (!verticalSlug) {
     return (
@@ -216,7 +213,6 @@ export function CatalogPageFeature({
             {productsForCollection.map((product) => (
               <ProductCard
                 key={product.slug}
-                language={language}
                 product={product}
                 href={pathForState({
                   kind: "product",
@@ -251,7 +247,6 @@ export function CatalogPageFeature({
             {visibleProducts.map((product) => (
               <ProductCard
                 key={product.slug}
-                language={language}
                 product={product}
                 href={pathForState({
                   kind: "product",
@@ -280,7 +275,6 @@ export function CatalogPageFeature({
             {visibleProducts.map((product) => (
               <ProductCard
                 key={product.slug}
-                language={language}
                 product={product}
                 href={pathForState({
                   kind: "product",
@@ -306,7 +300,7 @@ export function CatalogPageFeature({
                 {t("catalog.noPublicPriceBody")}
               </p>
             </div>
-            <ContactButtons language={language} />
+            <ContactButtons />
           </div>
         </div>
       </section>

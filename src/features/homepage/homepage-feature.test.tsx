@@ -1,12 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
-import { type Language } from "@/shared/site-data"
 import { pathForState } from "@/shared/navigation"
 import { HomePageFeature } from "./homepage-feature"
 
-function renderHomepage(language: Language = "en") {
-  return renderToStaticMarkup(<HomePageFeature language={language} />)
+function renderHomepage() {
+  return renderToStaticMarkup(<HomePageFeature />)
 }
 
 describe("HomePageFeature", () => {

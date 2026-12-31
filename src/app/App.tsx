@@ -2,7 +2,6 @@ import { useEffect } from "react"
 
 import { SiteShell } from "@/shared/layout/site-shell"
 import { parseRoute, pathForState } from "@/shared/navigation"
-import { type Language } from "@/shared/site-data"
 import { CatalogPage } from "@/pages/catalog-page"
 import { HomePage } from "@/pages/home-page"
 import { ProductPage } from "@/pages/product-page"
@@ -10,7 +9,6 @@ import { ProductPage } from "@/pages/product-page"
 export function App() {
   const pathname = window.location.pathname
   const parsedRoute = parseRoute(pathname)
-  const language: Language = "en"
 
   const canonicalPath = parsedRoute ? pathForState(parsedRoute) : pathname
 
@@ -20,11 +18,6 @@ export function App() {
     }
   }, [canonicalPath])
 
-  const handleLanguageChange = (_nextLanguage: Language) => {
-    void _nextLanguage
-    window.location.assign(window.location.pathname)
-  }
-
   const homeHref = "/"
   const contactHref = "/#contact"
 
@@ -33,13 +26,12 @@ export function App() {
 
   const page = (() => {
     if (!parsedRoute || parsedRoute.kind === "home") {
-      return <HomePage language={language} />
+      return <HomePage />
     }
 
     if (parsedRoute.kind === "catalog") {
       return (
         <CatalogPage
-          language={language}
           verticalSlug={parsedRoute.verticalSlug}
           categorySlug={parsedRoute.categorySlug}
           collectionSlug={parsedRoute.collectionSlug}
@@ -49,7 +41,6 @@ export function App() {
 
     return (
       <ProductPage
-        language={language}
         verticalSlug={parsedRoute.verticalSlug}
         categorySlug={parsedRoute.categorySlug}
         collectionSlug={parsedRoute.collectionSlug}
@@ -60,8 +51,6 @@ export function App() {
 
   return (
     <SiteShell
-      language={language}
-      onLanguageChange={handleLanguageChange}
       homeHref={homeHref}
       contactHref={contactHref}
       chrome={chrome}

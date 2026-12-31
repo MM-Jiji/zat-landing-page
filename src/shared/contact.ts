@@ -1,25 +1,23 @@
 import { getT } from "@/i18n"
 
-import { contact, type Language, type CatalogProduct } from "./site-data"
+import { contact, type CatalogProduct } from "./site-data"
 
 export type ContactIntent = "product" | "general"
 
 export function buildWhatsAppHref(
-  language: Language,
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
-  const message = buildWhatsAppMessage(language, product, intent)
+  const message = buildWhatsAppMessage(product, intent)
   return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`
 }
 
 export function buildMailtoHref(
-  language: Language,
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
-  const subject = buildEmailSubject(language, product, intent)
-  const body = buildEmailBody(language, product, intent)
+  const subject = buildEmailSubject(product, intent)
+  const body = buildEmailBody(product, intent)
   return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
@@ -28,11 +26,10 @@ function productTitle(t: ReturnType<typeof getT>, product: CatalogProduct) {
 }
 
 export function buildWhatsAppMessage(
-  language: Language,
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
-  const t = getT(language)
+  const t = getT()
 
   if (intent === "general" || !product) {
     return t("contact.whatsappGeneral")
@@ -45,11 +42,10 @@ export function buildWhatsAppMessage(
 }
 
 export function buildEmailSubject(
-  language: Language,
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
-  const t = getT(language)
+  const t = getT()
 
   if (intent === "general" || !product) {
     return t("contact.emailGeneralSubject")
@@ -61,11 +57,10 @@ export function buildEmailSubject(
 }
 
 export function buildEmailBody(
-  language: Language,
   product?: CatalogProduct,
   intent: ContactIntent = "product"
 ) {
-  const t = getT(language)
+  const t = getT()
 
   if (intent === "general" || !product) {
     return t("contact.emailGeneralBody")

@@ -8,11 +8,8 @@ import { Separator } from "@/components/ui/separator"
 import { getT } from "@/i18n"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
-import { type Language } from "../site-data"
 
 export type SiteShellProps = {
-  language: Language
-  onLanguageChange: (language: Language) => void
   homeHref: string
   contactHref: string
   chrome?: "full" | "back"
@@ -84,25 +81,16 @@ const footerSocialLinks = [
 ] as const
 
 type MobileNavigationProps = {
-  language: Language
-  onLanguageChange: (language: Language) => void
   homeHref: string
   contactHref: string
 }
 
 function MobileNavigation({
-  language,
-  onLanguageChange,
   homeHref,
   contactHref,
 }: MobileNavigationProps) {
-  const t = getT(language)
+  const t = getT()
   const [open, setOpen] = useState(false)
-
-  const handleLanguageChange = (nextLanguage: Language) => {
-    onLanguageChange(nextLanguage)
-    setOpen(false)
-  }
 
   const closeSheet = () => setOpen(false)
 
@@ -180,11 +168,8 @@ function MobileNavigation({
                 {t("nav.contact")}
               </a>
               <div className="flex items-center justify-center gap-2 sm:col-span-2">
-                <LanguageSwitcher
-                  language={language}
-                  onLanguageChange={handleLanguageChange}
-                />
-                <ThemeToggle language={language} />
+                <LanguageSwitcher />
+                <ThemeToggle />
               </div>
             </nav>
           </div>
@@ -228,15 +213,13 @@ function BackButton({ homeHref, label }: BackButtonProps) {
 }
 
 export function SiteShell({
-  language,
-  onLanguageChange,
   homeHref,
   contactHref,
   chrome = "full",
   showFooter = true,
   children,
 }: SiteShellProps) {
-  const t = getT(language)
+  const t = getT()
   const currentYear: number = new Date().getFullYear()
   return (
     <div className="min-h-svh bg-background text-foreground">
@@ -301,18 +284,13 @@ export function SiteShell({
               </nav>
 
               <div className="hidden items-center gap-2 xl:flex">
-                <LanguageSwitcher
-                  language={language}
-                  onLanguageChange={onLanguageChange}
-                />
-                <ThemeToggle language={language} />
+                <LanguageSwitcher />
+                <ThemeToggle />
               </div>
 
               <MobileNavigation
                 contactHref={contactHref}
                 homeHref={homeHref}
-                language={language}
-                onLanguageChange={onLanguageChange}
               />
             </>
           )}

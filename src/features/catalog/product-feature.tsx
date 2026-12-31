@@ -11,7 +11,6 @@ import {
   getVertical,
   type CategorySlug,
   type CollectionSlug,
-  type Language,
   type ProductSlug,
   type VerticalSlug,
 } from "@/shared/site-data"
@@ -20,7 +19,6 @@ import { ContactButtons } from "@/shared/layout/contact-buttons"
 import { ProductCard } from "@/shared/product-card"
 
 type ProductPageFeatureProps = {
-  language: Language
   verticalSlug: VerticalSlug
   categorySlug?: CategorySlug
   collectionSlug?: CollectionSlug
@@ -28,13 +26,12 @@ type ProductPageFeatureProps = {
 }
 
 export function ProductPageFeature({
-  language,
   verticalSlug,
   categorySlug,
   collectionSlug,
   productSlug,
 }: ProductPageFeatureProps) {
-  const t = getT(language)
+  const t = getT()
   const product = getProduct(productSlug)
   const vertical = getVertical(verticalSlug)
 
@@ -114,7 +111,7 @@ export function ProductPageFeature({
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <ContactButtons language={language} product={product} />
+            <ContactButtons product={product} />
             <a
               href={pathForState({ kind: "catalog", verticalSlug })}
               className={buttonVariants({ variant: "ghost" })}
@@ -168,7 +165,6 @@ export function ProductPageFeature({
           {relatedProducts.map((related) => (
             <ProductCard
               key={related.slug}
-              language={language}
               product={related}
               href={pathForState({
                 kind: "product",

@@ -7,14 +7,8 @@ import { useTheme } from "@/components/theme-provider"
 import { getT } from "@/i18n"
 import { COLOR_SCHEME_QUERY, getSystemTheme, type ResolvedTheme } from "@/shared/theme"
 
-import { type Language } from "../site-data"
-
-type ThemeToggleProps = {
-  language: Language
-}
-
-export function ThemeToggle({ language }: ThemeToggleProps) {
-  const t = getT(language)
+export function ThemeToggle() {
+  const t = getT()
   const { theme, setTheme } = useTheme()
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme)
 

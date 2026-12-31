@@ -13,8 +13,6 @@ function renderShell(
   return renderToStaticMarkup(
     <ThemeProvider>
       <SiteShell
-        language="en"
-        onLanguageChange={() => {}}
         homeHref="/"
         contactHref="/#contact"
         chrome={shellProps.chrome}
@@ -68,8 +66,6 @@ describe("SiteShell", () => {
     const lightHtml = renderToStaticMarkup(
       <ThemeProvider defaultTheme="light">
         <SiteShell
-          language="en"
-          onLanguageChange={() => {}}
           homeHref="/"
           contactHref="/#contact"
         >
@@ -80,8 +76,6 @@ describe("SiteShell", () => {
     const darkHtml = renderToStaticMarkup(
       <ThemeProvider defaultTheme="dark">
         <SiteShell
-          language="en"
-          onLanguageChange={() => {}}
           homeHref="/"
           contactHref="/#contact"
         >

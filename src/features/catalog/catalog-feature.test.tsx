@@ -6,7 +6,7 @@ import { pathForState } from "@/shared/navigation"
 import { CatalogPageFeature } from "./catalog-feature"
 
 function renderCatalog(verticalSlug?: VerticalSlug) {
-  return renderToStaticMarkup(<CatalogPageFeature language="en" verticalSlug={verticalSlug} />)
+  return renderToStaticMarkup(<CatalogPageFeature verticalSlug={verticalSlug} />)
 }
 
 describe("CatalogPageFeature", () => {

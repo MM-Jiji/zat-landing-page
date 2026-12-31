@@ -2,18 +2,17 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
 import { getT } from "@/i18n"
-import { getCategory, type CatalogProduct, type Language } from "./site-data"
+import { getCategory, type CatalogProduct } from "./site-data"
 import { ContactButtons } from "./layout/contact-buttons"
 
 type ProductCardProps = {
-  language: Language
   product: CatalogProduct
   href: string
   showExcerpt?: boolean
 }
 
-export function ProductCard({ language, product, href, showExcerpt = true }: ProductCardProps) {
-  const t = getT(language)
+export function ProductCard({ product, href, showExcerpt = true }: ProductCardProps) {
+  const t = getT()
   const category = getCategory(product.categorySlug)
   const title = t(`catalogData.products.${product.slug}.title`)
   const excerpt = t(`catalogData.products.${product.slug}.excerpt`)
@@ -35,7 +34,7 @@ export function ProductCard({ language, product, href, showExcerpt = true }: Pro
           <a href={href} className={buttonVariants({ variant: "outline" })}>
             {t("common.viewProduct")}
           </a>
-          <ContactButtons language={language} product={product} />
+          <ContactButtons product={product} />
         </div>
       </CardContent>
     </Card>
