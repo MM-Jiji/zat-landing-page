@@ -1,3 +1,5 @@
+import { Link } from "react-router"
+
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
@@ -7,11 +9,11 @@ import { ContactButtons } from "./layout/contact-buttons"
 
 type ProductCardProps = {
   product: CatalogProduct
-  href: string
+  to: string
   showExcerpt?: boolean
 }
 
-export function ProductCard({ product, href, showExcerpt = true }: ProductCardProps) {
+export function ProductCard({ product, to, showExcerpt = true }: ProductCardProps) {
   const t = getT()
   const category = getCategory(product.categorySlug)
   const title = t(`catalogData.products.${product.slug}.title`)
@@ -31,9 +33,9 @@ export function ProductCard({ product, href, showExcerpt = true }: ProductCardPr
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap gap-3">
-          <a href={href} className={buttonVariants({ variant: "outline" })}>
+          <Link to={to} className={buttonVariants({ variant: "outline" })}>
             {t("common.viewProduct")}
-          </a>
+          </Link>
           <ContactButtons product={product} />
         </div>
       </CardContent>

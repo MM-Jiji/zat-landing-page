@@ -1,3 +1,5 @@
+import { Link } from "react-router"
+
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
@@ -48,9 +50,9 @@ export function ProductPageFeature({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <a href={pathForState({ kind: "catalog" })} className={buttonVariants({ variant: "outline" })}>
+            <Link to={pathForState({ kind: "catalog" })} className={buttonVariants({ variant: "outline" })}>
               {t("common.backToCatalog")}
-            </a>
+            </Link>
           </CardContent>
         </Card>
       </section>
@@ -75,9 +77,9 @@ export function ProductPageFeature({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <a href={pathForState({ kind: "catalog", verticalSlug })} className={buttonVariants({ variant: "outline" })}>
+            <Link to={pathForState({ kind: "catalog", verticalSlug })} className={buttonVariants({ variant: "outline" })}>
               {t("common.backToCatalog")}
-            </a>
+            </Link>
           </CardContent>
         </Card>
       </section>
@@ -112,12 +114,12 @@ export function ProductPageFeature({
           </div>
           <div className="flex flex-wrap gap-3">
             <ContactButtons product={product} />
-            <a
-              href={pathForState({ kind: "catalog", verticalSlug })}
+            <Link
+              to={pathForState({ kind: "catalog", verticalSlug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToVertical")}
-            </a>
+            </Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {product.attributes.map((attribute) => (
@@ -166,7 +168,7 @@ export function ProductPageFeature({
             <ProductCard
               key={related.slug}
               product={related}
-              href={pathForState({
+              to={pathForState({
                 kind: "product",
                 verticalSlug: related.verticalSlug,
                 categorySlug: related.categorySlug,

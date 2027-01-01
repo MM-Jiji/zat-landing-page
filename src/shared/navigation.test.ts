@@ -1,10 +1,32 @@
 import { describe, expect, it } from "vitest"
 
-import { pathForState, parseRoute } from "./navigation"
+import { pathForState } from "./navigation"
 
 describe("navigation", () => {
-  it("parses legacy locale-prefixed routes as English", () => {
-    expect(parseRoute("/fr")).toEqual({ kind: "home" })
+  it("builds the home path", () => {
+    expect(pathForState({ kind: "home" })).toBe("/")
+  })
+
+  it("builds catalog paths at each taxonomy depth", () => {
+    expect(pathForState({ kind: "catalog" })).toBe("/catalog")
+    expect(
+      pathForState({ kind: "catalog", verticalSlug: "cosmetics" })
+    ).toBe("/catalog/cosmetics")
+    expect(
+      pathForState({
+        kind: "catalog",
+        verticalSlug: "cosmetics",
+        categorySlug: "skincare",
+      })
+    ).toBe("/catalog/cosmetics/skincare")
+    expect(
+      pathForState({
+        kind: "catalog",
+        verticalSlug: "cosmetics",
+        categorySlug: "skincare",
+        collectionSlug: "face-care",
+      })
+    ).toBe("/catalog/cosmetics/skincare/face-care")
   })
 
   it("builds catalog and product paths without locale prefixes", () => {
@@ -17,15 +39,5 @@ describe("navigation", () => {
         productSlug: "toyota-land-cruiser-2021",
       })
     ).toBe("/catalog/vehicles/suv-crossovers/premium-suv/toyota-land-cruiser-2021")
-  })
-
-  it("round-trips the cosmetics vertical route", () => {
-    expect(parseRoute("/catalog/cosmetics")).toEqual({
-      kind: "catalog",
-      verticalSlug: "cosmetics",
-    })
-    expect(
-      pathForState({ kind: "catalog", verticalSlug: "cosmetics" })
-    ).toBe("/catalog/cosmetics")
   })
 })

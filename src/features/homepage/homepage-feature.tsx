@@ -1,3 +1,5 @@
+import { Link } from "react-router"
+
 import { buttonVariants } from "@/components/ui/button"
 import { getT } from "@/i18n"
 import {
@@ -56,8 +58,8 @@ export function HomePageFeature() {
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <a
-                  href={pathForState({ kind: "catalog" })}
+                <Link
+                  to={pathForState({ kind: "catalog" })}
                   className={buttonVariants({
                     size: "lg",
                     className:
@@ -65,9 +67,9 @@ export function HomePageFeature() {
                   })}
                 >
                   {t("home.heroPrimaryCta")}
-                </a>
-                <a
-                  href="#contact"
+                </Link>
+                <Link
+                  to="/#contact"
                   className={buttonVariants({
                     variant: "outline",
                     size: "lg",
@@ -76,7 +78,7 @@ export function HomePageFeature() {
                   })}
                 >
                   {t("home.heroSecondaryCta")}
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -139,13 +141,13 @@ export function HomePageFeature() {
               </h2>
             </div>
             <p>
-              <a
-                href={pathForState({ kind: "catalog" })}
+              <Link
+                to={pathForState({ kind: "catalog" })}
                 className="inline-flex items-center gap-2  text-sm font-semibold text-brand-gold transition hover:text-brand-gold/80"
               >
                 {t("home.catalogSeeMoreCta")}
                 <span aria-hidden="true">→</span>
-              </a>
+              </Link>
             </p>
           </div>
 
@@ -176,8 +178,8 @@ export function HomePageFeature() {
                     </p>
                   </div>
                   <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-gold/25 pt-4">
-                    <a
-                      href={pathForState({kind: "catalog"})}
+                    <Link
+                      to={pathForState({kind: "catalog"})}
                       className={buttonVariants({
                         size: "sm",
                         className:
@@ -185,7 +187,7 @@ export function HomePageFeature() {
                       })}
                     >
                       {t("home.catalogSeeMoreCta")}
-                    </a>
+                    </Link>
                   </footer>
                 </div>
               </article>

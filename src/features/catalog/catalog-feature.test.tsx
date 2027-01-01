@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server"
+import { MemoryRouter } from "react-router"
 import { describe, expect, it } from "vitest"
 
 import { type VerticalSlug } from "@/shared/site-data"
@@ -6,7 +7,11 @@ import { pathForState } from "@/shared/navigation"
 import { CatalogPageFeature } from "./catalog-feature"
 
 function renderCatalog(verticalSlug?: VerticalSlug) {
-  return renderToStaticMarkup(<CatalogPageFeature verticalSlug={verticalSlug} />)
+  return renderToStaticMarkup(
+    <MemoryRouter>
+      <CatalogPageFeature verticalSlug={verticalSlug} />
+    </MemoryRouter>
+  )
 }
 
 describe("CatalogPageFeature", () => {

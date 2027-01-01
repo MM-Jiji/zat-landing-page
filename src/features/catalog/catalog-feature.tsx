@@ -1,3 +1,5 @@
+import { Link } from "react-router"
+
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { buttonVariants } from "@/components/ui/button"
@@ -58,12 +60,12 @@ export function CatalogPageFeature({
                 <CardDescription className="leading-7">{t(`catalogData.verticals.${vertical.slug}.summary`)}</CardDescription>
               </CardHeader>
               <CardContent>
-                <a
-                  href={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
+                <Link
+                  to={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
                   className={buttonVariants({ size: "lg" })}
                 >
                   {t("catalog.explore")}
-                </a>
+                </Link>
               </CardContent>
             </Card>
           ))}
@@ -86,9 +88,9 @@ export function CatalogPageFeature({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <a href={pathForState({ kind: "catalog" })} className={buttonVariants({ variant: "outline" })}>
+            <Link to={pathForState({ kind: "catalog" })} className={buttonVariants({ variant: "outline" })}>
               {t("common.backToCatalog")}
-            </a>
+            </Link>
           </CardContent>
         </Card>
       </section>
@@ -132,12 +134,12 @@ export function CatalogPageFeature({
                 <CardDescription className="leading-7">{t(`catalogData.categories.${category.slug}.summary`)}</CardDescription>
               </CardHeader>
               <CardContent>
-                <a
-                  href={pathForState({ kind: "catalog", verticalSlug: vertical.slug, categorySlug: category.slug })}
+                <Link
+                  to={pathForState({ kind: "catalog", verticalSlug: vertical.slug, categorySlug: category.slug })}
                   className={buttonVariants({ variant: "outline" })}
                 >
                   {t("catalog.view")}
-                </a>
+                </Link>
               </CardContent>
             </Card>
           ))}
@@ -156,12 +158,12 @@ export function CatalogPageFeature({
               </h2>
               {activeCategory && <p className="mt-2 max-w-2xl text-muted-foreground">{t(`catalogData.categories.${activeCategory.slug}.summary`)}</p>}
             </div>
-            <a
-              href={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
+            <Link
+              to={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToVertical")}
-            </a>
+            </Link>
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {collectionsForCategory.map((collection) => (
@@ -172,8 +174,8 @@ export function CatalogPageFeature({
                   <CardDescription className="leading-7">{t(`catalogData.collections.${collection.slug}.summary`)}</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <a
-                    href={pathForState({
+                  <Link
+                    to={pathForState({
                       kind: "catalog",
                       verticalSlug: vertical.slug,
                       categorySlug,
@@ -182,7 +184,7 @@ export function CatalogPageFeature({
                     className={buttonVariants({ variant: "outline" })}
                   >
                     {t("catalog.seeProducts")}
-                  </a>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
@@ -202,19 +204,19 @@ export function CatalogPageFeature({
               </h2>
               {activeCollection && <p className="mt-2 max-w-2xl text-muted-foreground">{t(`catalogData.collections.${activeCollection.slug}.summary`)}</p>}
             </div>
-            <a
-              href={pathForState({ kind: "catalog", verticalSlug: vertical.slug, categorySlug })}
+            <Link
+              to={pathForState({ kind: "catalog", verticalSlug: vertical.slug, categorySlug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToCategory")}
-            </a>
+            </Link>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {productsForCollection.map((product) => (
               <ProductCard
                 key={product.slug}
                 product={product}
-                href={pathForState({
+                to={pathForState({
                   kind: "product",
                   verticalSlug: vertical.slug,
                   categorySlug: product.categorySlug,
@@ -236,19 +238,19 @@ export function CatalogPageFeature({
                 {t("catalog.categoryProductsTitle")}
               </h2>
             </div>
-            <a
-              href={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
+            <Link
+              to={pathForState({ kind: "catalog", verticalSlug: vertical.slug })}
               className={buttonVariants({ variant: "ghost" })}
             >
               {t("common.backToVertical")}
-            </a>
+            </Link>
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {visibleProducts.map((product) => (
               <ProductCard
                 key={product.slug}
                 product={product}
-                href={pathForState({
+                to={pathForState({
                   kind: "product",
                   verticalSlug: vertical.slug,
                   categorySlug: product.categorySlug,
@@ -276,7 +278,7 @@ export function CatalogPageFeature({
               <ProductCard
                 key={product.slug}
                 product={product}
-                href={pathForState({
+                to={pathForState({
                   kind: "product",
                   verticalSlug: vertical.slug,
                   categorySlug: product.categorySlug,

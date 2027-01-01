@@ -1,11 +1,16 @@
 import { renderToStaticMarkup } from "react-dom/server"
+import { MemoryRouter } from "react-router"
 import { describe, expect, it } from "vitest"
 
 import { pathForState } from "@/shared/navigation"
 import { HomePageFeature } from "./homepage-feature"
 
 function renderHomepage() {
-  return renderToStaticMarkup(<HomePageFeature />)
+  return renderToStaticMarkup(
+    <MemoryRouter>
+      <HomePageFeature />
+    </MemoryRouter>
+  )
 }
 
 describe("HomePageFeature", () => {
@@ -59,15 +64,7 @@ describe("HomePageFeature", () => {
     expect(html).toContain("/assets/img4.webp")
     expect(html).toContain("/assets/cos.webp")
     expect(html).toMatch(/grid gap-5 lg:grid-cols-3/)
-    expect(html).toContain(
-      pathForState({ kind: "catalog", verticalSlug: "construction" })
-    )
-    expect(html).toContain(
-      pathForState({ kind: "catalog", verticalSlug: "vehicles" })
-    )
-    expect(html).toContain(
-      pathForState({ kind: "catalog", verticalSlug: "cosmetics" })
-    )
+    expect(html).toContain(pathForState({ kind: "catalog" }))
     expect(html).toContain("See more")
     expect(html).toContain(
       "Tiles, doors, bathroom fixtures, mirrors, aluminium systems, and architectural finishes."

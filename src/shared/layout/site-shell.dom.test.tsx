@@ -54,33 +54,6 @@ function clickCancelable(element: Element) {
   return defaultPrevented
 }
 
-function mockHistory(length: number, referrer = "") {
-  const backMock = vi.fn()
-  Object.defineProperty(window.history, "back", {
-    configurable: true,
-    writable: true,
-    value: backMock,
-  })
-  Object.defineProperty(window.history, "length", {
-    configurable: true,
-    value: length,
-  })
-  Object.defineProperty(document, "referrer", {
-    configurable: true,
-    value: referrer,
-  })
-  return backMock
-}
-
-function restoreHistory() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  delete (window.history as any).back
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  delete (window.history as any).length
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  delete (document as any).referrer
-}
-
 beforeAll(() => {
   ;(
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -97,7 +70,6 @@ beforeEach(() => {
 })
 
 afterEach(async () => {
-  restoreHistory()
   await act(async () => {
     root.unmount()
   })
@@ -233,7 +205,10 @@ describe("MobileNavigation sheet", () => {
 })
 
 describe("SiteShell back chrome", () => {
-  function renderBackShell(showFooter = false) {
+  function renderBackShell(
+    showFooter = false,
+    backProps: { canGoBack?: boolean; onNavigateBack?: () => void } = {}
+  ) {
     return render(
       <ThemeProvider disableTransitionOnChange={false}>
         <SiteShell
@@ -241,6 +216,8 @@ describe("SiteShell back chrome", () => {
           contactHref="/#contact"
           chrome="back"
           showFooter={showFooter}
+          canGoBack={backProps.canGoBack}
+          onNavigateBack={backProps.onNavigateBack}
         >
           <div>Catalog content</div>
         </SiteShell>
@@ -279,37 +256,36 @@ describe("SiteShell back chrome", () => {
     expect(findBackLink()).not.toBeNull()
   })
 
-  it("calls history.back() and prevents the fallback navigation after an in-site visit", async () => {
-    const backMock = mockHistory(2, `${window.location.origin}/`)
-    await renderBackShell()
+  it("calls the injected back handler and prevents the fallback navigation when canGoBack is true", async () => {
+    const onNavigateBack = vi.fn()
+    await renderBackShell(false, { canGoBack: true, onNavigateBack })
 
     const backLink = findBackLink()!
     const defaultPrevented = clickCancelable(backLink)
 
     expect(defaultPrevented).toBe(true)
-    expect(backMock).toHaveBeenCalledTimes(1)
+    expect(onNavigateBack).toHaveBeenCalledTimes(1)
   })
 
-  it("lets the link navigate to the homepage when there is no usable history", async () => {
-    const backMock = mockHistory(1)
+  it("lets the link navigate to the homepage when canGoBack is false", async () => {
+    const onNavigateBack = vi.fn()
+    await renderBackShell(false, { canGoBack: false, onNavigateBack })
+
+    const backLink = findBackLink()!
+    const defaultPrevented = clickCancelable(backLink)
+
+    expect(defaultPrevented).toBe(false)
+    expect(onNavigateBack).not.toHaveBeenCalled()
+    expect(backLink.getAttribute("href")).toBe("/")
+  })
+
+  it("lets the link navigate to the homepage when no back handler is provided", async () => {
     await renderBackShell()
 
     const backLink = findBackLink()!
     const defaultPrevented = clickCancelable(backLink)
 
     expect(defaultPrevented).toBe(false)
-    expect(backMock).not.toHaveBeenCalled()
-  })
-
-  it("falls back to the homepage link when the visitor arrived from an external site", async () => {
-    const backMock = mockHistory(2, "https://www.google.com/")
-    await renderBackShell()
-
-    const backLink = findBackLink()!
-    const defaultPrevented = clickCancelable(backLink)
-
-    expect(defaultPrevented).toBe(false)
-    expect(backMock).not.toHaveBeenCalled()
     expect(backLink.getAttribute("href")).toBe("/")
   })
 })

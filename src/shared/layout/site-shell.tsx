@@ -1,4 +1,10 @@
-import { type MouseEvent, type ReactNode, useState } from "react"
+import {
+  type ComponentType,
+  type MouseEvent,
+  type MouseEventHandler,
+  type ReactNode,
+  useState,
+} from "react"
 
 import { ArrowLeft, Mail, MapPin, Menu, Phone, X } from "lucide-react"
 
@@ -9,11 +15,27 @@ import { getT } from "@/i18n"
 import { LanguageSwitcher } from "./language-switcher"
 import { ThemeToggle } from "./theme-toggle"
 
+export type ShellLinkProps = {
+  to: string
+  className?: string
+  onClick?: MouseEventHandler<HTMLAnchorElement>
+  children?: ReactNode
+}
+
+export type ShellLinkComponent = ComponentType<ShellLinkProps>
+
+function DefaultShellLink({ to, ...props }: ShellLinkProps) {
+  return <a href={to} {...props} />
+}
+
 export type SiteShellProps = {
   homeHref: string
   contactHref: string
   chrome?: "full" | "back"
   showFooter?: boolean
+  linkComponent?: ShellLinkComponent
+  canGoBack?: boolean
+  onNavigateBack?: () => void
   children: ReactNode
 }
 
@@ -83,11 +105,13 @@ const footerSocialLinks = [
 type MobileNavigationProps = {
   homeHref: string
   contactHref: string
+  linkComponent: ShellLinkComponent
 }
 
 function MobileNavigation({
   homeHref,
   contactHref,
+  linkComponent: LinkComponent,
 }: MobileNavigationProps) {
   const t = getT()
   const [open, setOpen] = useState(false)
@@ -141,9 +165,9 @@ function MobileNavigation({
               className="mt-5 grid gap-2 sm:grid-cols-2"
             >
               {primaryNavLinks.map((link) => (
-                <a
+                <LinkComponent
                   key={link}
-                  href={navLinkHref(link, homeHref)}
+                  to={navLinkHref(link, homeHref)}
                   className={buttonVariants({
                     variant: "ghost",
                     size: "lg",
@@ -153,10 +177,10 @@ function MobileNavigation({
                   onClick={closeSheet}
                 >
                   {t(`nav.${link}`)}
-                </a>
+                </LinkComponent>
               ))}
-              <a
-                href={contactHref}
+              <LinkComponent
+                to={contactHref}
                 className={buttonVariants({
                   variant: "default",
                   size: "lg",
@@ -166,7 +190,7 @@ function MobileNavigation({
                 onClick={closeSheet}
               >
                 {t("nav.contact")}
-              </a>
+              </LinkComponent>
               <div className="flex items-center justify-center gap-2 sm:col-span-2">
                 <LanguageSwitcher />
                 <ThemeToggle />
@@ -182,22 +206,28 @@ function MobileNavigation({
 type BackButtonProps = {
   homeHref: string
   label: string
+  linkComponent: ShellLinkComponent
+  canGoBack?: boolean
+  onNavigateBack?: () => void
 }
 
-function BackButton({ homeHref, label }: BackButtonProps) {
+function BackButton({
+  homeHref,
+  label,
+  linkComponent: LinkComponent,
+  canGoBack,
+  onNavigateBack,
+}: BackButtonProps) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    const cameFromSameOrigin =
-      document.referrer !== "" &&
-      document.referrer.startsWith(window.location.origin)
-    if (cameFromSameOrigin && window.history.length > 1) {
+    if (canGoBack && onNavigateBack) {
       event.preventDefault()
-      window.history.back()
+      onNavigateBack()
     }
   }
 
   return (
-    <a
-      href={homeHref}
+    <LinkComponent
+      to={homeHref}
       onClick={handleClick}
       className={buttonVariants({
         variant: "outline",
@@ -208,7 +238,7 @@ function BackButton({ homeHref, label }: BackButtonProps) {
     >
       <ArrowLeft className="size-4" aria-hidden="true" />
       {label}
-    </a>
+    </LinkComponent>
   )
 }
 
@@ -217,26 +247,36 @@ export function SiteShell({
   contactHref,
   chrome = "full",
   showFooter = true,
+  linkComponent,
+  canGoBack,
+  onNavigateBack,
   children,
 }: SiteShellProps) {
   const t = getT()
+  const LinkComponent = linkComponent ?? DefaultShellLink
   const currentYear: number = new Date().getFullYear()
   return (
     <div className="min-h-svh bg-background text-foreground">
-      <a
-        href="#content"
+      <LinkComponent
+        to="#content"
         className="sr-only rounded-full bg-brand-forest px-4 py-2 text-brand-offwhite focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50"
       >
         {t("common.skipToContent")}
-      </a>
+      </LinkComponent>
 
       <header className="sticky top-0 z-40 border-b-[3px] border-brand-gold bg-background/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           {chrome === "back" ? (
-            <BackButton homeHref={homeHref} label={t("common.back")} />
+            <BackButton
+              homeHref={homeHref}
+              label={t("common.back")}
+              linkComponent={LinkComponent}
+              canGoBack={canGoBack}
+              onNavigateBack={onNavigateBack}
+            />
           ) : (
             <>
-              <a href={homeHref} className="flex items-center gap-3">
+              <LinkComponent to={homeHref} className="flex items-center gap-3">
                 <img
                   src="/assets/monogram-zat.svg"
                   alt="ZAT.SOURCING"
@@ -250,16 +290,16 @@ export function SiteShell({
                     {t("home.slogan")}
                   </div>
                 </div>
-              </a>
+              </LinkComponent>
 
               <nav
                 aria-label={t("nav.primary")}
                 className="hidden items-center gap-2 xl:flex"
               >
                 {primaryNavLinks.map((link) => (
-                  <a
+                  <LinkComponent
                     key={link}
-                    href={navLinkHref(link, homeHref)}
+                    to={navLinkHref(link, homeHref)}
                     className={buttonVariants({
                       variant: "ghost",
                       size: "sm",
@@ -268,10 +308,10 @@ export function SiteShell({
                     })}
                   >
                     {t(`nav.${link}`)}
-                  </a>
+                  </LinkComponent>
                 ))}
-                <a
-                  href={contactHref}
+                <LinkComponent
+                  to={contactHref}
                   className={buttonVariants({
                     variant: "ghost",
                     size: "sm",
@@ -280,7 +320,7 @@ export function SiteShell({
                   })}
                 >
                   {t("nav.contact")}
-                </a>
+                </LinkComponent>
               </nav>
 
               <div className="hidden items-center gap-2 xl:flex">
@@ -291,6 +331,7 @@ export function SiteShell({
               <MobileNavigation
                 contactHref={contactHref}
                 homeHref={homeHref}
+                linkComponent={LinkComponent}
               />
             </>
           )}
@@ -303,7 +344,7 @@ export function SiteShell({
         <footer className="border-t-[3px] border-brand-gold bg-brand-forest text-brand-offwhite">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
             <div className="space-y-4">
-              <a href={homeHref} className="flex items-center gap-3">
+              <LinkComponent to={homeHref} className="flex items-center gap-3">
                 <img
                   src="/assets/monogram-zat.svg"
                   alt="ZAT.SOURCING"
@@ -317,7 +358,7 @@ export function SiteShell({
                     {t("home.slogan")}
                   </p>
                 </div>
-              </a>
+              </LinkComponent>
 
               <ul className="space-y-2 text-sm text-brand-offwhite/82">
                 {footerContactDetails.map((detail) => (
@@ -358,21 +399,21 @@ export function SiteShell({
                 <ul className="space-y-2">
                   {primaryNavLinks.map((link) => (
                     <li key={link}>
-                      <a
-                        href={navLinkHref(link, homeHref)}
+                      <LinkComponent
+                        to={navLinkHref(link, homeHref)}
                         className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                       >
                         {t(`nav.${link}`)}
-                      </a>
+                      </LinkComponent>
                     </li>
                   ))}
                   <li>
-                    <a
-                      href={contactHref}
+                    <LinkComponent
+                      to={contactHref}
                       className="text-brand-offwhite/82 transition-colors hover:text-brand-offwhite focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
                     >
                       {t("nav.contact")}
-                    </a>
+                    </LinkComponent>
                   </li>
                 </ul>
               </nav>
