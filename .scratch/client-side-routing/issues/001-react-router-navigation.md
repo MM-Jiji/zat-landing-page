@@ -6,7 +6,9 @@ labels:
 
 # Replace the custom navigation layer with React Router
 
-**Status:** ready-for-agent
+**Status:** done
+
+Implemented on branch `feat/react-router-navigation`.
 
 ## Problem Statement
 

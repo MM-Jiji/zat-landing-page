@@ -58,6 +58,21 @@ function header() {
   return container.querySelector("header")!
 }
 
+function click(element: Element | null | undefined) {
+  expect(element).not.toBeNull()
+  act(() => {
+    element!.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true })
+    )
+  })
+}
+
+function findBackLink() {
+  return Array.from(header().querySelectorAll("a")).find((link) =>
+    link.textContent?.includes("Back")
+  )
+}
+
 beforeAll(() => {
   ;(
     globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -153,6 +168,26 @@ describe("routed app", () => {
     expect(container.textContent).toContain(
       "Your Trusted Sourcing & Export Partner"
     )
+    expect(currentPath()).toBe("/")
+  })
+
+  it("returns to the previous in-app page via the Back button", async () => {
+    await renderAt("/")
+
+    const catalogLink = Array.from(container.querySelectorAll("a")).find(
+      (link) => link.getAttribute("href") === "/catalog"
+    )
+    click(catalogLink)
+    expect(currentPath()).toBe("/catalog")
+
+    click(findBackLink())
+    expect(currentPath()).toBe("/")
+  })
+
+  it("sends direct entries on catalog pages back to the homepage", async () => {
+    await renderAt("/catalog")
+
+    click(findBackLink())
     expect(currentPath()).toBe("/")
   })
 })
